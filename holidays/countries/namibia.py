@@ -45,53 +45,6 @@ class Namibia(ObservedHolidayBase, ChristianHolidays, InternationalHolidays, Sta
         kwargs.setdefault("observed_rule", SUN_TO_NEXT_MON)
         super().__init__(*args, **kwargs)
 
-    def _populate_public_holidays(self):
-        # New Year's Day.
-        self._add_observed(self._add_new_years_day(tr("New Year's Day")))
-
-        # Independence Day.
-        self._add_observed(self._add_holiday_mar_21(tr("Independence Day")))
-
-        # Good Friday.
-        self._add_good_friday(tr("Good Friday"))
-
-        # Easter Monday.
-        self._add_easter_monday(tr("Easter Monday"))
-
-        # Workers' Day.
-        self._add_observed(self._add_labor_day(tr("Workers' Day")))
-
-        # Cassinga Day.
-        self._add_observed(self._add_holiday_may_4(tr("Cassinga Day")))
-
-        # Africa Day.
-        self._add_observed(self._add_africa_day(tr("Africa Day")))
-
-        if self._year >= 2025:
-            # Genocide Remembrance Day.
-            self._add_holiday_may_28(tr("Genocide Remembrance Day"))
-
-        # Ascension Day.
-        self._add_ascension_thursday(tr("Ascension Day"))
-
-        # Heroes' Day.
-        self._add_observed(self._add_holiday_aug_26(tr("Heroes' Day")))
-
-        self._add_observed(
-            self._add_holiday_sep_10(
-                # Day of the Namibian Women and International Human Rights Day.
-                tr("Day of the Namibian Women and International Human Rights Day")
-                if self._year >= 2005
-                # International Human Rights Day.
-                else tr("International Human Rights Day")
-            )
-        )
-
-        # Christmas Day.
-        self._add_christmas_day(tr("Christmas Day"))
-
-        # Family Day.
-        self._add_observed(self._add_christmas_day_two(tr("Family Day")))
 
 
 class NA(Namibia):

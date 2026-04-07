@@ -34,20 +34,7 @@ class EasternCalendarHolidays:
 
         Adds customizable estimation label to holiday name if holiday date is an estimation.
         """
-        dt, is_estimated = dt_estimated
-        if days_delta and dt:
-            dt = _timedelta(dt, days_delta)
-
-        return (
-            self._add_holiday(
-                self.tr(self.estimated_label) % self.tr(name)
-                if is_estimated and show_estimated
-                else name,
-                dt,
-            )
-            if dt
-            else None
-        )
+        pass
 
     def _add_eastern_calendar_holiday_set(
         self,
@@ -62,13 +49,4 @@ class EasternCalendarHolidays:
 
         Adds customizable estimation label to holiday name if holiday date is an estimation.
         """
-
-        return {
-            dt
-            for dt_estimated in dts_estimated
-            if (
-                dt := self._add_eastern_calendar_holiday(
-                    name, dt_estimated, show_estimated=show_estimated, days_delta=days_delta
-                )
-            )
-        }
+        pass

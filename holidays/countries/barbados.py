@@ -45,46 +45,6 @@ class Barbados(ObservedHolidayBase, ChristianHolidays, InternationalHolidays, St
         kwargs.setdefault("observed_rule", SUN_TO_NEXT_MON)
         super().__init__(*args, **kwargs)
 
-    def _populate_public_holidays(self):
-        # New Year's Day
-        self._add_observed(self._add_new_years_day("New Year's Day"))
-
-        # Errol Barrow Day
-        if self._year >= 1989:
-            self._add_observed(self._add_holiday_jan_21("Errol Barrow Day"))
-
-        # Good Friday
-        self._add_good_friday("Good Friday")
-
-        # Easter Monday
-        self._add_easter_monday("Easter Monday")
-
-        # National Heroes Day
-        if self._year >= 1998:
-            self._add_observed(self._add_holiday_apr_28("National Heroes Day"))
-
-        # May Day
-        self._add_observed(self._add_labor_day("May Day"))
-
-        # Whit Monday
-        self._add_whit_monday("Whit Monday")
-
-        # Emancipation Day
-        name = "Emancipation Day"
-        # If Aug 1 is Kadooment Day (i.e. Monday), observed on Tuesday.
-        self._add_observed(self._add_holiday_aug_1(name), rule=SUN_TO_NEXT_TUE + MON_TO_NEXT_TUE)
-
-        # Kadooment Day
-        self._add_holiday_1st_mon_of_aug("Kadooment Day")
-
-        # Independence Day
-        self._add_observed(self._add_holiday_nov_30("Independence Day"))
-
-        # Christmas
-        self._add_observed(self._add_christmas_day("Christmas Day"), rule=SUN_TO_NEXT_TUE)
-
-        # Boxing Day
-        self._add_observed(self._add_christmas_day_two("Boxing Day"))
 
 
 class BB(Barbados):

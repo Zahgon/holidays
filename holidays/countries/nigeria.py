@@ -82,64 +82,6 @@ class Nigeria(
         kwargs.setdefault("observed_since", 2010)
         super().__init__(*args, **kwargs)
 
-    def _populate_public_holidays(self):
-        dts_observed = set()
-
-        # New Year's Day.
-        dts_observed.add(self._add_new_years_day(tr("New Year's Day")))
-
-        # Good Friday.
-        self._add_good_friday(tr("Good Friday"))
-
-        # Easter Monday.
-        self._add_easter_monday(tr("Easter Monday"))
-
-        # Added via Public Holidays (Amendment) Decree 1984 on August 28th, 1984.
-        if self._year >= 1985:
-            # Workers' Day.
-            dts_observed.add(self._add_labor_day(tr("Workers' Day")))
-
-        # Added via Public Holidays (Amendment) Decree 2000.
-        # Changed to June 12th for 2019 onwards on July 6th, 2018.
-        if self._year >= 2000:
-            # Democracy Day.
-            name = tr("Democracy Day")
-            dts_observed.add(
-                self._add_holiday_jun_12(name)
-                if self._year >= 2019
-                else self._add_holiday_may_29(name)
-            )
-
-        if self._year >= 1999 and self._year % 4 == 3:
-            # Presidential Inauguration Day.
-            self._add_holiday_may_29(tr("Presidential Inauguration Day"))
-
-        # National Day.
-        dts_observed.add(self._add_holiday_oct_1(tr("National Day")))
-
-        # Christmas Day.
-        dts_observed.add(self._add_christmas_day(tr("Christmas Day")))
-
-        # Boxing Day.
-        dts_observed.add(self._add_christmas_day_two(tr("Boxing Day")))
-
-        # Prophet's Birthday.
-        dts_observed.update(self._add_mawlid_day(tr("Id el Maulud")))
-
-        # Eid al-Fitr.
-        dts_observed.update(self._add_eid_al_fitr_day(tr("Id el Fitr")))
-
-        # Eid al-Fitr Holiday.
-        dts_observed.update(self._add_eid_al_fitr_day_two(tr("Id el Fitr Holiday")))
-
-        # Eid al-Adha.
-        dts_observed.update(self._add_eid_al_adha_day(tr("Id el Kabir")))
-
-        # Eid al-Adha Holiday.
-        dts_observed.update(self._add_eid_al_adha_day_two(tr("Id el Kabir Holiday")))
-
-        if self.observed:
-            self._populate_observed(dts_observed)
 
 
 class NG(Nigeria):

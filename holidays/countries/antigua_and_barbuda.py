@@ -51,60 +51,6 @@ class AntiguaAndBarbuda(
         kwargs.setdefault("observed_rule", SUN_TO_NEXT_MON)
         super().__init__(*args, **kwargs)
 
-    def _populate_public_holidays(self):
-        # New Year's Day.
-        self._add_observed(self._add_new_years_day("New Year's Day"))
-
-        # Good Friday.
-        self._add_good_friday("Good Friday")
-
-        # Easter Monday.
-        self._add_easter_monday("Easter Monday")
-
-        # Labour Day.
-        self._add_holiday_1st_mon_of_may("Labour Day")
-
-        # Whit Monday.
-        self._add_whit_monday("Whit Monday")
-
-        if self._year <= 2005:
-            # Caribbean Community (Caricom) Day.
-            self._add_holiday_1st_mon_of_jul("Caribbean Community (Caricom) Day")
-
-        # Carnival Monday.
-        self._add_holiday_1st_mon_of_aug("Carnival Monday")
-
-        if self._year >= 2006:
-            # Carnival Tuesday.
-            self._add_holiday_1_day_past_1st_mon_of_aug("Carnival Tuesday")
-
-        # Independence Day.
-        dt = self._add_holiday_nov_1("Independence Day")
-        if self._year >= 2005:
-            self._add_observed(dt, rule=SAT_SUN_TO_NEXT_MON)
-
-        if self._year >= 2005:
-            name = (
-                # Sir Vere Cornwall Bird Snr. Day.
-                "Sir Vere Cornwall Bird Snr. Day"
-                if self._year >= 2014
-                # National Heroes Day.
-                else "National Heroes Day"
-            )
-            if self._year == 2006:
-                self._add_holiday_dec_11(name)
-            elif self._year == 2012:
-                self._add_holiday_dec_10(name)
-            else:
-                dt = self._add_holiday_dec_9(name)
-                if self._year >= 2020:
-                    self._add_observed(dt, rule=SAT_SUN_TO_NEXT_MON)
-
-        # Christmas Day.
-        self._add_observed(self._add_christmas_day("Christmas Day"), rule=SAT_SUN_TO_NEXT_MON_TUE)
-
-        # Boxing Day.
-        self._add_observed(self._add_christmas_day_two("Boxing Day"), rule=SAT_SUN_TO_NEXT_MON_TUE)
 
 
 class AG(AntiguaAndBarbuda):

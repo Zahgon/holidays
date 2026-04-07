@@ -93,57 +93,6 @@ class Singapore(
         kwargs.setdefault("observed_since", 1998)
         super().__init__(*args, **kwargs)
 
-    def _populate_public_holidays(self) -> None:
-        dts_observed = set()
-
-        # New Year's Day.
-        dts_observed.add(self._add_new_years_day(tr("New Year's Day")))
-
-        # Chinese New Year.
-        name = tr("Chinese New Year")
-        dts_observed.add(self._add_chinese_new_years_day(name))  # type: ignore[arg-type]
-        dts_observed.add(self._add_chinese_new_years_day_two(name))  # type: ignore[arg-type]
-
-        # Eid al-Fitr.
-        dts_observed.update(self._add_eid_al_fitr_day(tr("Hari Raya Puasa")))
-        if self._year <= 1968:
-            # Second Day of Eid al-Fitr.
-            self._add_eid_al_fitr_day_two(tr("Second Day of Hari Raya Puasa"))
-
-        # Eid al-Adha.
-        dts_observed.update(self._add_eid_al_adha_day(tr("Hari Raya Haji")))
-
-        # Good Friday.
-        self._add_good_friday(tr("Good Friday"))
-
-        if self._year <= 1968:
-            # Holy Saturday.
-            self._add_holy_saturday(tr("Holy Saturday"))
-
-            # Easter Monday.
-            self._add_easter_monday(tr("Easter Monday"))
-
-        # Labor Day.
-        dts_observed.add(self._add_labor_day(tr("Labour Day")))
-
-        # Vesak Day.
-        dts_observed.add(self._add_vesak(tr("Vesak Day")))  # type: ignore[arg-type]
-
-        # National Day.
-        dts_observed.add(self._add_holiday_aug_9(tr("National Day")))
-
-        # Deepavali.
-        dts_observed.add(self._add_diwali(tr("Deepavali")))  # type: ignore[arg-type]
-
-        # Christmas Day.
-        dts_observed.add(self._add_christmas_day(tr("Christmas Day")))
-
-        if self._year <= 1968:
-            # Boxing Day.
-            self._add_christmas_day_two(tr("Boxing Day"))
-
-        if self.observed:
-            self._populate_observed(dts_observed)
 
 
 class SG(Singapore):

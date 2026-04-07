@@ -76,77 +76,7 @@ class Vietnam(ObservedHolidayBase, ChineseCalendarHolidays, InternationalHoliday
         kwargs.setdefault("observed_since", 1995)
         super().__init__(*args, **kwargs)
 
-    def _add_lunar_new_year_observed(self, dt_lny: date) -> None:
-        if self._year <= 1994:
-            return None
 
-        day_names = {
-            # 29 of Lunar New Year.
-            -2: tr("29 Tết"),
-            # Fourth Day of Lunar New Year.
-            3: tr("Mùng bốn Tết Nguyên Đán"),
-            # Fifth Day of Lunar New Year.
-            4: tr("Mùng năm Tết Nguyên Đán"),
-            # Sixth Day of Lunar New Year.
-            5: tr("Mùng sáu Tết Nguyên Đán"),
-        }
-        for delta in range(-1, 4 if self._year >= 2013 else 3):
-            dt = _timedelta(dt_lny, delta)
-            dt_observed = self._get_observed_date(
-                dt,
-                rule=(
-                    SAT_TO_PREV_WORKDAY + SUN_TO_NEXT_WORKDAY
-                    if self._year >= 2014
-                    else SAT_SUN_TO_NEXT_WORKDAY
-                ),
-            )
-            if dt_observed != dt:
-                self._add_holiday(
-                    day_names[(dt_observed - dt_lny).days],  # type: ignore[operator]
-                    dt_observed,
-                )
-
-    def _populate_public_holidays(self):
-        dts_observed = set()
-
-        # New Year's Day.
-        dts_observed.add(self._add_new_years_day(tr("Tết Dương lịch")))
-
-        # Lunar New Year's Eve.
-        self._add_chinese_new_years_eve(tr("Giao thừa Tết Nguyên Đán"))
-
-        # Lunar New Year.
-        lny = self._add_chinese_new_years_day(tr("Tết Nguyên Đán"))
-
-        # Second Day of Lunar New Year.
-        self._add_chinese_new_years_day_two(tr("Mùng hai Tết Nguyên Đán"))
-
-        # Third Day of Lunar New Year.
-        self._add_chinese_new_years_day_three(tr("Mùng ba Tết Nguyên Đán"))
-
-        if self._year >= 2013:
-            # Fourth Day of Lunar New Year.
-            self._add_chinese_new_years_day_four(tr("Mùng bốn Tết Nguyên Đán"))
-
-        if self._year >= 2007:
-            # Hung Kings' Commemoration Day.
-            dts_observed.add(self._add_hung_kings_day(tr("Ngày Giỗ Tổ Hùng Vương")))
-
-        # Liberation Day/Reunification Day.
-        dts_observed.add(self._add_holiday_apr_30(tr("Ngày Chiến thắng")))
-
-        # International Labor Day.
-        dts_observed.add(self._add_labor_day(tr("Ngày Quốc tế Lao động")))
-
-        # National Day.
-        name = tr("Quốc khánh")
-        dts_observed.add(sep_2 := self._add_holiday_sep_2(name))
-        if self._year >= 2021:
-            self._add_holiday(name, self._get_observed_date(sep_2, NATIONAL_DAY_RULE))
-
-        if self.observed:
-            self._add_lunar_new_year_observed(lny)
-            self._populate_observed(dts_observed)
 
 
 class VN(Vietnam):

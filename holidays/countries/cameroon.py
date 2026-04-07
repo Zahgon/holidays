@@ -58,46 +58,6 @@ class Cameroon(
         kwargs.setdefault("observed_rule", SUN_TO_NEXT_WORKDAY)
         super().__init__(*args, **kwargs)
 
-    def _populate_public_holidays(self):
-        dts_observed = set()
-
-        # New Year's Day.
-        dts_observed.add(self._add_new_years_day("New Year's Day"))
-
-        # Youth Day.
-        if self._year >= 1966:
-            dts_observed.add(self._add_holiday_feb_11("Youth Day"))
-
-        # Good Friday.
-        self._add_good_friday("Good Friday")
-
-        # Labour Day.
-        dts_observed.add(self._add_labor_day("Labour Day"))
-
-        # National Day.
-        if self._year >= 1972:
-            dts_observed.add(self._add_holiday_may_20("National Day"))
-
-        # Ascension Day.
-        self._add_ascension_thursday("Ascension Day")
-
-        # Assumption Day.
-        dts_observed.add(self._add_assumption_of_mary_day("Assumption Day"))
-
-        # Christmas Day.
-        dts_observed.add(self._add_christmas_day("Christmas Day"))
-
-        # Eid al-Fitr.
-        dts_observed.update(self._add_eid_al_fitr_day("Eid al-Fitr"))
-
-        # Eid al-Adha.
-        dts_observed.update(self._add_eid_al_adha_day("Eid al-Adha"))
-
-        # Mawlid.
-        dts_observed.update(self._add_mawlid_day("Mawlid"))
-
-        if self.observed:
-            self._populate_observed(dts_observed)
 
 
 class CM(Cameroon):

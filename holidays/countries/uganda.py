@@ -46,51 +46,6 @@ class Uganda(HolidayBase, ChristianHolidays, InternationalHolidays, IslamicHolid
         IslamicHolidays.__init__(self, show_estimated=islamic_show_estimated)
         super().__init__(*args, **kwargs)
 
-    def _populate_public_holidays(self):
-        # New Year's Day.
-        self._add_new_years_day("New Year's Day")
-
-        if self._year >= 1987:
-            # NRM Liberation Day.
-            self._add_holiday_jan_26("NRM Liberation Day")
-
-        if self._year >= 2016:
-            # Archbishop Janani Luwum Day.
-            self._add_holiday_feb_16("Archbishop Janani Luwum Day")
-
-        # Women's Day.
-        self._add_womens_day("Women's Day")
-
-        # Good Friday.
-        self._add_good_friday("Good Friday")
-
-        # Easter Monday.
-        self._add_easter_monday("Easter Monday")
-
-        # Labor Day.
-        self._add_labor_day("Labour Day")
-
-        # Uganda Martyrs' Day.
-        self._add_holiday_jun_3("Uganda Martyrs' Day")
-
-        if self._year >= 2001:
-            # National Heroes' Day.
-            self._add_holiday_jun_9("National Heroes' Day")
-
-        # Independence Day.
-        self._add_holiday_oct_9("Independence Day")
-
-        # Christmas Day.
-        self._add_christmas_day("Christmas Day")
-
-        # Boxing Day.
-        self._add_christmas_day_two("Boxing Day")
-
-        # Eid al-Fitr.
-        self._add_eid_al_fitr_day("Eid al-Fitr")
-
-        # Eid al-Adha.
-        self._add_eid_al_adha_day("Eid al-Adha")
 
 
 class UG(Uganda):

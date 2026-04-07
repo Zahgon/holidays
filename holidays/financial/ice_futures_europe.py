@@ -33,12 +33,6 @@ class IceFuturesEurope(ObservedHolidayBase, ChristianHolidays, InternationalHoli
         kwargs.setdefault("observed_rule", SAT_TO_NONE + SUN_TO_NEXT_MON)
         super().__init__(*args, **kwargs)
 
-    def _populate_public_holidays(self):
-        self._move_holiday(self._add_new_years_day("New Year's Day"))
-
-        self._add_good_friday("Good Friday")
-
-        self._move_holiday(self._add_christmas_day("Christmas Day"))
 
 
 class ICEFuturesEurope(IceFuturesEurope):

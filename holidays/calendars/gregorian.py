@@ -38,8 +38,7 @@ def _timedelta(dt: date, days: int = 0) -> date:
     """
     Return date that is `days` days after (days > 0) or before (days < 0) specified date.
     """
-
-    return date.fromordinal(dt.toordinal() + days)
+    pass
 
 
 def _get_nth_weekday_from(n: int, weekday: int, from_dt: date) -> date:
@@ -50,15 +49,7 @@ def _get_nth_weekday_from(n: int, weekday: int, from_dt: date) -> date:
     if n is positive.
     Examples: 1st Monday, 2nd Saturday, etc).
     """
-
-    return _timedelta(
-        from_dt,
-        (
-            (n - 1) * 7 + (weekday - from_dt.weekday()) % 7
-            if n > 0
-            else (n + 1) * 7 - (from_dt.weekday() - weekday) % 7
-        ),
-    )
+    pass
 
 
 def _get_nth_weekday_of_month(n: int, weekday: int, month: int, year: int) -> date:
@@ -68,28 +59,6 @@ def _get_nth_weekday_of_month(n: int, weekday: int, month: int, year: int) -> da
     If n is negative the countdown starts at the end of month
     (i.e. -1 is last).
     """
-
-    requested_year_month = (year, month)
-
-    if n < 0:
-        month += 1
-        if month > 12:
-            month = 1
-            year += 1
-        start_date = _timedelta(date(year, month, 1), -1)
-    else:
-        start_date = date(year, month, 1)
-
-    dt = _get_nth_weekday_from(n, weekday, start_date)
-    dt_year_month = (dt.year, dt.month)
-
-    if dt_year_month != requested_year_month:
-        raise ValueError(f"{dt_year_month} returned for {requested_year_month}")
-
-    return dt
+    pass
 
 
-def _get_all_sundays(year):
-    first_sunday = _get_nth_weekday_of_month(1, SUN, JAN, year)
-    for n in range(0, (date(year, DEC, 31) - first_sunday).days + 1, 7):
-        yield _timedelta(first_sunday, n)

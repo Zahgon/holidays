@@ -49,52 +49,6 @@ class Mali(HolidayBase, ChristianHolidays, InternationalHolidays, IslamicHoliday
         InternationalHolidays.__init__(self)
         super().__init__(*args, **kwargs)
 
-    def _populate_public_holidays(self):
-        # New Year's Day.
-        self._add_new_years_day(tr("Jour de l'An"))
-
-        if self._year >= 1965:
-            # Armed Forces Day.
-            self._add_holiday_jan_20(tr("Journée de l'Armée"))
-
-        if self._year >= 1992:
-            # Martyrs' Day.
-            self._add_holiday_mar_26(tr("Journée du 26 mars"))
-
-        if self._year >= 2006:
-            # Easter Monday.
-            self._add_easter_monday(tr("Lundi de Pâques"))
-
-        # Labor Day.
-        self._add_labor_day(tr("Fête du Travail"))
-
-        if self._year >= 1965:
-            # Africa Day.
-            self._add_africa_day(tr("Journée de l'Afrique"))
-
-        # National Day of the Republic of Mali.
-        self._add_holiday_sep_22(tr("Fête Nationale de la République du Mali"))
-
-        # Christmas Day.
-        self._add_christmas_day(tr("Fête de Noël"))
-
-        self._add_mawlid_day(
-            # Prophet's Birthday.
-            tr("Journée du Maouloud (Naissance du Prophète)")
-            if self._year >= 2006
-            # Prophet's Birthday.
-            else tr("Journée du Mawloud")
-        )
-
-        if self._year >= 2006:
-            # Prophet's Baptism.
-            self._add_prophet_baptism_day(tr("Journée du Maouloud (Baptême du Prophète)"))
-
-        # Eid al-Fitr.
-        self._add_eid_al_fitr_day(tr("Journée de la Fête du Ramadan"))
-
-        # Eid al-Adha.
-        self._add_eid_al_adha_day(tr("Journée de la Tabaski"))
 
 
 class ML(Mali):

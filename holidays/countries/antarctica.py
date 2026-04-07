@@ -31,23 +31,6 @@ class Antarctica(HolidayBase, ChristianHolidays, InternationalHolidays):
         InternationalHolidays.__init__(self)
         super().__init__(*args, **kwargs)
 
-    def _populate_public_holidays(self):
-        # New Year's Day.
-        self._add_new_years_day("New Year's Day")
-
-        # Midwinter Day.
-        name = "Midwinter Day"
-        if self._is_leap_year():
-            self._add_holiday_jun_20(name)
-        else:
-            self._add_holiday_jun_21(name)
-
-        if self._year >= 2010:
-            # Antarctica Day.
-            self._add_holiday_dec_1("Antarctica Day")
-
-        # Christmas Day.
-        self._add_christmas_day("Christmas Day")
 
 
 class AQ(Antarctica):

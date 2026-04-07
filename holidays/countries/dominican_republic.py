@@ -41,47 +41,6 @@ class DominicanRepublic(ObservedHolidayBase, ChristianHolidays, InternationalHol
         kwargs.setdefault("observed_rule", TUE_WED_TO_PREV_MON + THU_FRI_TO_NEXT_MON)
         super().__init__(*args, **kwargs)
 
-    def _populate_public_holidays(self):
-        # New Year's Day.
-        self._add_new_years_day(tr("Año Nuevo"))
-
-        # Epiphany.
-        self._move_holiday(self._add_epiphany_day(tr("Día de los Santos Reyes")))
-
-        # Lady of Altagracia.
-        self._add_holiday_jan_21(tr("Día de la Altagracia"))
-
-        # Juan Pablo Duarte Day.
-        self._move_holiday(self._add_holiday_jan_26(tr("Día de Duarte")))
-
-        # Independence Day.
-        self._add_holiday_feb_27(tr("Día de Independencia"))
-
-        # Good Friday.
-        self._add_good_friday(tr("Viernes Santo"))
-
-        self._move_holiday(
-            # Labor Day.
-            self._add_labor_day(tr("Día del Trabajo")),
-            rule=TUE_WED_TO_PREV_MON + THU_FRI_SUN_TO_NEXT_MON,
-        )
-
-        # Corpus Christi.
-        self._add_corpus_christi_day(tr("Corpus Christi"))
-
-        # Restoration Day.
-        aug_16 = self._add_holiday_aug_16(tr("Día de la Restauración"))
-        if self._year % 4 != 0:
-            self._move_holiday(aug_16)
-
-        # Our Lady of Mercedes Day.
-        self._add_holiday_sep_24(tr("Día de las Mercedes"))
-
-        # Constitution Day.
-        self._move_holiday(self._add_holiday_nov_6(tr("Día de la Constitución")))
-
-        # Christmas Day.
-        self._add_christmas_day(tr("Día de Navidad"))
 
 
 class DO(DominicanRepublic):

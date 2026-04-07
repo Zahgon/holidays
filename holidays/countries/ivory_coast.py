@@ -76,60 +76,6 @@ class IvoryCoast(
         kwargs.setdefault("observed_rule", SUN_TO_NEXT_MON)
         super().__init__(*args, **kwargs)
 
-    def _populate_public_holidays(self):
-        # New Year's Day.
-        self._add_new_years_day(tr("1er janvier"))
-
-        # Easter Monday.
-        self._add_easter_monday(tr("Lundi de Pâques"))
-
-        # Labor Day.
-        self._add_observed(self._add_labor_day(tr("Fête du travail")))
-
-        # Ascension Day.
-        self._add_ascension_thursday(tr("Jour de l'Ascension"))
-
-        # Whit Monday.
-        self._add_whit_monday(tr("Lundi de Pentecôte"))
-
-        # Independence Day.
-        self._add_observed(self._add_holiday_aug_7(tr("Fête Nationale")))
-
-        # Assumption Day.
-        self._add_assumption_of_mary_day(tr("Fête de l'Assomption"))
-
-        # National Peace Day.
-        self._add_holiday_nov_15(tr("Journée Nationale de la Paix"))
-
-        # All Saints' Day.
-        self._add_all_saints_day(tr("Fête de la Toussaint"))
-
-        if self._year <= 2000:
-            self._add_holiday_dec_7(
-                # Anniversary of death of President Felix Houphouet-Boigny.
-                tr("Anniversaire du décès du Président Felix Houphouet-Boigny")
-            )
-
-        # Christmas Day.
-        dt = self._add_christmas_day(tr("Fête de Noël"))
-        if self._year >= 2011:
-            self._add_observed(dt)
-
-        # Day after Prophet's Birthday.
-        self._add_mawlid_day(tr("Lendemain de l'Anniversaire de la Naissance du Prophète Mahomet"))
-
-        # Day after Night of Power.
-        self._add_laylat_al_qadr_day(tr("Lendemain de la Nuit du Destin"))
-
-        # Eid al-Fitr.
-        for dt in self._add_eid_al_fitr_day(tr("Fête de fin du Ramadan")):
-            if self._year >= 2012:
-                self._add_observed(dt)
-
-        # Eid al-Adha.
-        for dt in self._add_eid_al_adha_day(tr("Fête de la Tabaski")):
-            if self._year >= 2012:
-                self._add_observed(dt)
 
 
 class CI(IvoryCoast):

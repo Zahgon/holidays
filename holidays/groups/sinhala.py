@@ -44,9 +44,7 @@ class SinhalaCalendarHolidays(EasternCalendarHolidays):
         Adds customizable estimation label to holiday name if holiday date
         is an estimation.
         """
-        return self._add_eastern_calendar_holiday(
-            name, dt_estimated, show_estimated=self._sinhala_calendar_show_estimated
-        )
+        pass
 
     def _add_sinhala_calendar_holiday_set(
         self, name: str, dts_estimated: Iterable[tuple[date, bool]], days_delta: int = 0
@@ -57,12 +55,7 @@ class SinhalaCalendarHolidays(EasternCalendarHolidays):
         Adds customizable estimation label to holiday name if holiday date
         is an estimation.
         """
-        return self._add_eastern_calendar_holiday_set(
-            name,
-            dts_estimated,
-            show_estimated=self._sinhala_calendar_show_estimated,
-            days_delta=days_delta,
-        )
+        pass
 
     def _add_bak_poya(self, name) -> date | None:
         """
@@ -70,9 +63,7 @@ class SinhalaCalendarHolidays(EasternCalendarHolidays):
 
         https://web.archive.org/web/20250417183100/https://us.lakpura.com/pages/bak-poya
         """
-        return self._add_sinhala_calendar_holiday(
-            name, self._sinhala_calendar.bak_poya_date(self._year)
-        )
+        pass
 
     def _add_binara_poya(self, name) -> date | None:
         """
@@ -80,9 +71,7 @@ class SinhalaCalendarHolidays(EasternCalendarHolidays):
 
         https://web.archive.org/web/20250415144613/https://us.lakpura.com/pages/binara-poya
         """
-        return self._add_sinhala_calendar_holiday(
-            name, self._sinhala_calendar.binara_poya_date(self._year)
-        )
+        pass
 
     def _add_duruthu_poya(self, name) -> set[date]:
         """
@@ -90,9 +79,7 @@ class SinhalaCalendarHolidays(EasternCalendarHolidays):
 
         https://web.archive.org/web/20250417123343/https://us.lakpura.com/pages/duruthu-poya
         """
-        return self._add_sinhala_calendar_holiday_set(
-            name, self._sinhala_calendar.duruthu_poya_date(self._year)
-        )
+        pass
 
     def _add_esala_poya(self, name) -> date | None:
         """
@@ -100,9 +87,7 @@ class SinhalaCalendarHolidays(EasternCalendarHolidays):
 
         https://web.archive.org/web/20250415231927/https://us.lakpura.com/pages/esala-poya
         """
-        return self._add_sinhala_calendar_holiday(
-            name, self._sinhala_calendar.esala_poya_date(self._year)
-        )
+        pass
 
     def _add_il_poya(self, name) -> date | None:
         """
@@ -111,9 +96,7 @@ class SinhalaCalendarHolidays(EasternCalendarHolidays):
         Also known as "Ill Poya"
         https://web.archive.org/web/20250415054940/https://us.lakpura.com/pages/il-poya
         """
-        return self._add_sinhala_calendar_holiday(
-            name, self._sinhala_calendar.il_poya_date(self._year)
-        )
+        pass
 
     def _add_medin_poya(self, name) -> date | None:
         """
@@ -121,9 +104,7 @@ class SinhalaCalendarHolidays(EasternCalendarHolidays):
 
         https://web.archive.org/web/20250415154545/https://us.lakpura.com/pages/medin-poya
         """
-        return self._add_sinhala_calendar_holiday(
-            name, self._sinhala_calendar.medin_poya_date(self._year)
-        )
+        pass
 
     def _add_nawam_poya(self, name) -> date | None:
         """
@@ -132,9 +113,7 @@ class SinhalaCalendarHolidays(EasternCalendarHolidays):
         Also known as "Navam Poya" and "Magha Puja".
         https://web.archive.org/web/20250416122014/https://us.lakpura.com/pages/navam-poya
         """
-        return self._add_sinhala_calendar_holiday(
-            name, self._sinhala_calendar.nawam_poya_date(self._year)
-        )
+        pass
 
     def _add_nikini_poya(self, name) -> date | None:
         """
@@ -142,9 +121,7 @@ class SinhalaCalendarHolidays(EasternCalendarHolidays):
 
         https://web.archive.org/web/20241204065104/https://us.lakpura.com/pages/nikini-poya
         """
-        return self._add_sinhala_calendar_holiday(
-            name, self._sinhala_calendar.nikini_poya_date(self._year)
-        )
+        pass
 
     def _add_poson_poya(self, name) -> date | None:
         """
@@ -152,9 +129,7 @@ class SinhalaCalendarHolidays(EasternCalendarHolidays):
 
         https://web.archive.org/web/20250416105848/https://us.lakpura.com/pages/poson
         """
-        return self._add_sinhala_calendar_holiday(
-            name, self._sinhala_calendar.poson_poya_date(self._year)
-        )
+        pass
 
     def _add_unduvap_poya(self, name) -> date | None:
         """
@@ -163,9 +138,7 @@ class SinhalaCalendarHolidays(EasternCalendarHolidays):
         Also known as "Undawap Poya".
         https://web.archive.org/web/20250413191847/https://us.lakpura.com/pages/unduvap-poya
         """
-        return self._add_sinhala_calendar_holiday(
-            name, self._sinhala_calendar.unduvap_poya_date(self._year)
-        )
+        pass
 
     def _add_vap_poya(self, name) -> date | None:
         """
@@ -173,9 +146,7 @@ class SinhalaCalendarHolidays(EasternCalendarHolidays):
 
         https://web.archive.org/web/20250418083429/https://us.lakpura.com/pages/vap-poya
         """
-        return self._add_sinhala_calendar_holiday(
-            name, self._sinhala_calendar.vap_poya_date(self._year)
-        )
+        pass
 
     def _add_vesak_poya(self, name) -> date | None:
         """
@@ -184,6 +155,4 @@ class SinhalaCalendarHolidays(EasternCalendarHolidays):
         Also known as "Wesak Poya".
         https://web.archive.org/web/20250419054525/https://us.lakpura.com/pages/vesak
         """
-        return self._add_sinhala_calendar_holiday(
-            name, self._sinhala_calendar.vesak_poya_date(self._year)
-        )
+        pass

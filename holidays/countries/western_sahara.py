@@ -46,42 +46,6 @@ class WesternSahara(HolidayBase, IslamicHolidays):
         IslamicHolidays.__init__(self, show_estimated=islamic_show_estimated)
         super().__init__(*args, **kwargs)
 
-    def _populate_public_holidays(self):
-        # Proclamation of the SADR.
-        self._add_holiday_feb_27(tr("إعلان الجمهورية العربية الصحراوية الديمقراطية"))
-
-        # First Martyr.
-        self._add_holiday_mar_8(tr("يوم الشهيد الأول"))
-
-        # Creation of the Polisario Front.
-        self._add_holiday_may_10(tr("تأسيس الجبهة الشعبية لتحرير الساقية الحمراء ووادي الذهب"))
-
-        # Commencement of the Armed Struggle.
-        self._add_holiday_may_20(tr("اندلاع الكفاح المسلح"))
-
-        # Martyrs' Day.
-        self._add_holiday_jun_9(tr("يوم الشهداء"))
-
-        # Uprising Day.
-        self._add_holiday_jun_17(tr("يوم الانتفاضة"))
-
-        # National Unity Day.
-        self._add_holiday_oct_12(tr("عيد الوحدة الوطنية"))
-
-        # Added in the 2003 Constitution on October 19th, 2003.
-        if self._year >= 2003:
-            # Eid al-Fitr.
-            self._add_eid_al_fitr_day(tr("عيد الفطر المبارك"))
-
-            if self._year >= 2004:
-                # Islamic New Year.
-                self._add_islamic_new_year_day(tr("رأس السنة الهجرية"))
-
-                # Prophet's Birthday.
-                self._add_mawlid_day(tr("المولد النبوي الشريف"))
-
-                # Eid al-Adha.
-                self._add_eid_al_adha_day(tr("عيد الأضحى المبارك"))
 
 
 class EH(WesternSahara):

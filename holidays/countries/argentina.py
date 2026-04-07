@@ -229,548 +229,63 @@ class Argentina(
         kwargs.setdefault("observed_since", 1988)
         super().__init__(*args, **kwargs)
 
-    def _populate_public_holidays(self):
-        # New Year's Day.
-        self._add_new_years_day(tr("Año Nuevo"))
-
-        # Established in 1957 by Decree-Law 2446.
-        # Abolished in 1977 by Law 21329.
-
-        if self._year <= 1976:
-            # Epiphany.
-            self._add_epiphany_day(tr("Día de Reyes"))
-
-        # Established in 1956 by Decree-Law 2446.
-        # Abolished in 1977 by Law 21329.
-        # Restored in 2011 by Decree 1584/2010.
-
-        if self._year <= 1976 or self._year >= 2011:
-            # Carnival Monday.
-            self._add_carnival_monday(tr("Lunes de Carnaval"))
-
-            # Carnival Tuesday.
-            self._add_carnival_tuesday(tr("Martes de Carnaval"))
-
-        # Established in 2006 by Law 26085.
-
-        if self._year >= 2006:
-            self._add_holiday_mar_24(
-                # National Day of Remembrance for Truth and Justice.
-                tr("Día Nacional de la Memoria por la Verdad y la Justicia")
-            )
-
-        # Established in 1993 by Law 24160.
-        # Merged in 2001 with "Day of Affirmation of Argentine Rights..." by Law 25370.
-        # Made fixed in 2007 by Law 26110.
-        # Got moved temporary in 2020 (Decree 297/2020).
-
-        if self._year >= 1993:
-            name = (
-                # War Veteran's Day.
-                tr("Día del Veterano de Guerra")
-                if self._year <= 2000
-                # Veteran's Day and the Fallen in the Malvinas War.
-                else tr("Día del Veterano y de los Caidos en la Guerra de Malvinas")
-            )
-            if self._year == 2020:
-                self._add_holiday_mar_31(name)
-            else:
-                apr_2 = self._add_holiday_apr_2(name)
-                if self._year <= 2006:
-                    self._move_holiday(apr_2, show_observed_label=False)
-
-        # Established in 1957 by Decree-Law 2446.
-        # Abolished in 1977 by Law 21329.
-        # Restored in 2011 by Decree 1584/2010 (as non-working day).
-
-        if self._year <= 1976 or self._year >= 2011:
-            # Maundy Thursday.
-            self._add_holy_thursday(tr("Jueves Santo"))
-
-        # Established in 1977 by Law 21329.
-
-        if self._year >= 1977:
-            # Good Friday.
-            self._add_good_friday(tr("Viernes Santo"))
-
-        # Labor Day.
-        self._add_labor_day(tr("Día del Trabajo"))
-
-        # May Revolution Day.
-        self._add_holiday_may_25(tr("Día de la Revolución de Mayo"))
-
-        # Established in 1957 by Decree-Law 2446.
-        # Abolished in 1976 by Law 21329.
-
-        if self._year <= 1975:
-            # Corpus Christi.
-            self._add_corpus_christi_day(tr("Corpus Christi"))
-
-        # Established in 1983 on April 2 by Law 22769.
-        # Moved to June 10 by Decree 901/1984.
-        # Made movable in 1988 by Law 23555.
-        # Abandoned in 2001 (superseded by "Veterans Day and the Fallen in the Malvinas War").
-
-        if 1983 <= self._year <= 2000:
-            # Day of Affirmation of Argentine Rights over the Malvinas, Islands and
-            # Antarctic Sector.
-            name = tr(
-                "Día de la Afirmación de los Derechos Argentinos sobre las Malvinas, "
-                "Islas y Sector Antártico"
-            )
-            if self._year == 1983:
-                self._add_holiday_apr_2(name)
-            else:
-                self._move_holiday(self._add_holiday_jun_10(name), show_observed_label=False)
-
-        # Established in 2016 by Law 27258.
-
-        if self._year >= 2016:
-            # If Jun 17 is Friday, then it should move to Mon, Jun 20
-            # but Jun 20 is Gen. Belgrano holiday.
-            self._move_holiday(
-                self._add_holiday_jun_17(
-                    # Pass to the Immortality of General Don Martín Miguel de Güemes.
-                    tr("Paso a la Inmortalidad del General Don Martín Miguel de Güemes")
-                ),
-                rule=TUE_WED_TO_PREV_MON + THU_TO_NEXT_MON,
-                show_observed_label=False,
-            )
-
-        # Established in 1938 as fixed by Law 12361.
-        # Made movable in 1988 by Law 23555.
-        # Made fixed in 1992 by Law 24023.
-        # Set as 3rd MON of JUN in 1995 by Law 24445.
-        # Made fixed in 2011 by Decree 1584/2010.
-        # Also called "National Flag Day" (Día de la Bandera Nacional).
-
-        # Pass to the Immortality of General Don Manuel Belgrano.
-        name = tr("Paso a la Inmortalidad del General Don Manuel Belgrano")
-
-        if 1995 <= self._year <= 2010:
-            self._add_holiday_3rd_mon_of_jun(name)
-        else:
-            jun_20 = self._add_holiday_jun_20(name)
-            if self._year <= 1991:
-                self._move_holiday(jun_20, show_observed_label=False)
-
-        # Independence Day.
-        self._add_holiday_jul_9(tr("Día de la Independencia"))
-
-        # Established in 1957 by Decree-Law 2446.
-        # Abolished in 1976 by Law 21329.
-
-        # Established in 1938 as fixed by Law 12387.
-        # Made movable in 1988 by Law 23555.
-        # Set as 3rd MON of AUG in 1995 by Law 24445.
-        # Moved to Aug 22 for 2011 (election interfere) by Decree 521/2011.
-        # Made movable in 2017 by Decree 52/2017.
-
-        # Pass to the Immortality of General Don José de San Martín.
-        name = tr("Paso a la Inmortalidad del General Don José de San Martín")
-        if self._year <= 1994 or self._year >= 2017:
-            self._move_holiday(self._add_holiday_aug_17(name), show_observed_label=False)
-        elif self._year == 2011:
-            self._add_holiday_aug_22(name)
-        else:
-            self._add_holiday_3rd_mon_of_aug(name)
-
-        # Established in 1957 by Decree-Law 2446.
-        # Abolished in 1977 by Law 21329.
-
-        if self._year <= 1975:
-            # Assumption Day.
-            self._add_assumption_of_mary_day(tr("Día de la Asunción"))
-
-        # Established in 1917.
-        # Abolished in 1976 by Law 21329.
-        # Restored in 1982 by Law 22655.
-        # Made movable in 1988 by Law 23555.
-        # Observed on Oct 8 in 2001 by Law 25442.
-        # Observed on Oct 14 in 2002 by Decree 1932/2002.
-        # Changed moving rule in 2008 by Law 26146
-        # 2008-2009 actual dates match the dates by the 2010 rule, so code is simplified.
-        # Changed name and moving rule in 2010 by Decree 1584/2010.
-        # Changed moving rule in 2017 by Decree 52/2017.
-
-        if self._year <= 1975 or self._year >= 1982:
-            name = (
-                # Respect for Cultural Diversity Day.
-                tr("Día del Respeto a la Diversidad Cultural")
-                if self._year >= 2010
-                # Columbus Day.
-                else tr("Día de la Raza")
-            )
-            if self._year == 2001:
-                self._add_holiday_oct_8(name)
-            elif self._year == 2002:
-                self._add_holiday_oct_14(name)
-            elif 2008 <= self._year <= 2016:
-                self._add_holiday_2nd_mon_of_oct(name)
-            else:
-                self._move_holiday(self._add_columbus_day(name), show_observed_label=False)
-
-        # Established in 1957 by Decree-Law 2446.
-        # Abolished in 1977 by Law 21329.
-
-        if self._year <= 1975:
-            # All Saints' Day.
-            self._add_all_saints_day(tr("Todos Los Santos"))
-
-        # First observed with no holiday in 1974 by Law 20770.
-        # Established in 2010 as 4th MON of NOV by Decree 1584/2010.
-        # Moved to Nov 27 in 2015 by Decree 2226/2015.
-        # Moved to Nov 28 again for 2016.
-
-        if self._year >= 2010:
-            # National Sovereignty Day.
-            name = tr("Día de la Soberanía Nacional")
-            if self._year >= 2017:
-                self._move_holiday(self._add_holiday_nov_20(name), show_observed_label=False)
-            elif self._year == 2016:
-                self._add_holiday_nov_28(name)
-            elif self._year == 2015:
-                self._add_holiday_nov_27(name)
-            else:
-                self._add_holiday_4th_mon_of_nov(name)
-
-        # Established in 1957 by Decree-Law 2446.
-        # Abolished in 1976 by Law 21329.
-        # Restored in 1995 by Law 24445.
-
-        if self._year <= 1975 or self._year >= 1995:
-            # Immaculate Conception.
-            self._add_immaculate_conception_day(tr("Inmaculada Concepción de María"))
-
-        # Christmas Day.
-        self._add_christmas_day(tr("Navidad"))
 
     def _populate_subdiv_a_public_holidays(self):
         """Salta holidays."""
-
-        # Law 5032.
-        if self._year >= 1977:
-            # Anniversary of the Battle of Salta.
-            self._add_holiday_feb_20(tr("Aniversario de la Batalla de Salta"))
-
-            self._add_holiday_jun_17(
-                # Day of Memory of General Don Martín Miguel de Güemes.
-                tr(
-                    "Dia de la memoria del Guerrero de la Independencia y Gobernador "
-                    "de la Provincia de Salta General Don Martín Miguel de Güemes"
-                )
-            )
-
-            # Feasts of the Lord and the Virgin of Miracle.
-            name = tr("Festividades del Señor y de la Virgen del Milagro")
-            self._add_holiday_sep_13(name)
-            self._add_holiday_sep_14(name)
-            self._add_holiday_sep_15(name)
+        pass
 
     def _populate_subdiv_d_public_holidays(self):
         """San Luis holidays."""
-
-        # Law II-0046-2004.
-        if self._year >= 2004:
-            # Exaltation of the Holy Cross Day.
-            self._add_holiday_may_3(tr("Día de la Exaltación de la Santa Cruz"))
-
-            # Saint Louis the King of France's Day.
-            self._add_holiday_aug_25(tr("Día de San Luis Rey de Francia"))
+        pass
 
     def _populate_subdiv_e_public_holidays(self):
         """Entre Ríos holidays."""
-
-        # Law 10541.
-        if self._year >= 2018:
-            self._add_holiday_mar_24(
-                # Provincial Day of Remembrance for Truth and Justice.
-                tr("Día Provincial de la Memoria por la Verdad y la Justicia")
-            )
-
-        # Law 7285/84.
-        if self._year >= 1984:
-            # Commemoration of the Battle of Caseros.
-            self._add_holiday_feb_3(tr("Conmemoración de la Batalla de Caseros"))
-
-        # Decree 216/2003.
-        if self._year >= 2004:
-            # State Worker's Day.
-            self._add_holiday_jun_27(tr("Día del Trabajador Estatal"))
-
-        # Decree 4359/93.
-        if self._year >= 1993:
-            # Saint Michael the Archangel's Day.
-            self._add_holiday_sep_29(tr("San Miguel Arcángel"))
+        pass
 
     def _populate_subdiv_f_public_holidays(self):
         """La Rioja holidays."""
-
-        # Law 1035.
-        if self._year >= 2021:
-            # Day of the Death of Juan Facundo Quiroga.
-            self._add_holiday_feb_16(tr("Día del fallecimiento de Juan Facundo Quiroga"))
-
-        # Law 10242.
-        if self._year >= 2020:
-            # Provincial Autonomy Day.
-            self._add_holiday_mar_1(tr("Día de la Autonomía Provincial"))
-
-        # Law 9955.
-        if self._year >= 2017:
-            # Day of Remembrance for Truth and Justice.
-            self._add_holiday_mar_24(tr("Día de la Memoria por la Verdad y la Justicia"))
-
-        # Established by Law 9955.
-        # Abolished by Law 10298.
-        if 2017 <= self._year <= 2020:
-            # Malvinas Memorial Day.
-            self._add_holiday_apr_2(tr("Día de los Caídos en Malvinas"))
-
-        # Law 6886.
-        if self._year >= 2000:
-            # La Rioja Foundation Day.
-            self._add_holiday_may_20(tr("Día de la fundación de La Rioja"))
-
-        # Law 9844.
-        if self._year >= 2016:
-            self._add_holiday_aug_4(
-                # Anniversary of the Death of Enrique Angelelli.
-                tr("Día del Aniversario del Fallecimiento de Monseñor Enrique Angelelli")
-            )
-
-        # Law 10298.
-        if self._year >= 2020:
-            self._add_holiday_nov_12(
-                # Anniversary of the Death of Ángel Vicente Peñaloza.
-                tr("Día del Aniversario del Fallecimiento de Ángel Vicente Peñaloza")
-            )
-
-        # Law 6886.
-        if self._year >= 2000:
-            # Tinkunaco Festival.
-            self._add_holiday_dec_31(tr("Día del Tinkunaco Riojano"))
+        pass
 
     def _populate_subdiv_j_public_holidays(self):
         """San Juan holidays."""
-
-        # Law 14-P.
-        if self._year >= 2015:
-            # Teacher's Day.
-            self._add_holiday_sep_11(tr("Día del Maestro"))
+        pass
 
     def _populate_subdiv_k_public_holidays(self):
         """Catamarca holidays."""
-
-        # Law 4553.
-        if self._year >= 1990:
-            # Birthday of Mamerto Esquiú.
-            self._add_holiday_may_11(tr("Natalicio de Fray Mamerto Esquiú"))
-
-            # Catamarca Autonomy Day.
-            self._add_holiday_aug_25(tr("Autonomía de Catamarca"))
-
-        # Law 5525.
-        if self._year >= 2018:
-            # Miracle Day.
-            self._add_holiday_sep_7(tr("Día del Milagro"))
-
-        # Law 4553.
-        if self._year >= 1989:
-            # Immaculate Conception.
-            self._add_immaculate_conception_day(tr("Inmaculada Concepción de María"))
+        pass
 
     def _populate_subdiv_m_public_holidays(self):
         """Mendoza holidays."""
-
-        # Law 4081.
-        if self._year >= 1977:
-            # Saint James' Day.
-            self._add_saint_james_day(tr("Día del Apóstol Santiago"))
+        pass
 
     def _populate_subdiv_t_public_holidays(self):
         """Tucumán holidays."""
-
-        # Law 1765.
-
-        # Anniversary of the Battle of Tucumán.
-        self._add_holiday_sep_24(tr("Aniversario de la Batalla de Tucumán"))
+        pass
 
     def _populate_subdiv_u_public_holidays(self):
         """Chubut holidays."""
-
-        # Law I-85.
-        if self._year >= 1984:
-            # Plebiscite 1902 Trevelin.
-            self._add_holiday_apr_30(tr("Plebiscito 1902 Trevelin"))
-
-            self._add_holiday_jul_28(
-                # Anniversary of the arrival of the first Welsh settlers.
-                tr("Aniversario del arribo de los primeros colonizadores galeses")
-            )
-
-            # National Petroleum Day.
-            self._add_holiday_dec_13(tr("Día del Petróleo Nacional"))
-
-        # Law I-547.
-        if self._year >= 2015:
-            self._add_holiday_nov_3(
-                # Tehuelches and Mapuches declare loyalty to the Argentine flag.
-                tr("Tehuelches y Mapuches declaran lealtad a la bandera Argentina")
-            )
+        pass
 
     def _populate_subdiv_v_public_holidays(self):
         """Tierra del Fuego holidays."""
-
-        # Law 7/92.
-        if self._year >= 1992:
-            self._add_holiday_jun_1(
-                # Day of the Province of Tierra del Fuego, Antarctica
-                # and the South Atlantic Islands.
-                tr("Día de la Provincia de Tierra del Fuego, Antártida e Islas del Atlántico Sur")
-            )
-
-        # Law 1389/2021.
-        if self._year >= 2021:
-            # Selk'Nam Genocide Day.
-            self._add_holiday_nov_25(tr("Día del Genocidio Selk'Nam"))
+        pass
 
     def _populate_subdiv_w_public_holidays(self):
         """Corrientes holidays."""
-
-        if self._year >= 2009:
-            # Law 5884.
-            self._add_holiday_jun_20(
-                # Anniversary of the Death of General Manuel Belgrano.
-                tr(
-                    "Día del Aniversario del Fallecimiento del General Manuel José Joaquín "
-                    "del Corazón de Jesús Belgrano"
-                )
-            )
-
-            # Law 5874.
-            self._add_holiday_aug_17(
-                # Anniversary of the Death of General José Francisco de San Martín.
-                tr(
-                    "Día del Aniversario del Fallecimiento del General José Francisco "
-                    "de San Martín"
-                )
-            )
+        pass
 
     def _populate_subdiv_y_public_holidays(self):
         """Jujuy holidays."""
-
-        # Law 4059.
-        if self._year >= 1984:
-            # Carnival Monday.
-            self._add_carnival_monday(tr("Lunes de Carnaval"))
-
-            # Carnival Tuesday.
-            self._add_carnival_tuesday(tr("Martes de Carnaval"))
-
-            # Jujuy Exodus Day.
-            self._add_holiday_aug_23(tr("Día del Éxodo Jujeño"))
-
-            # Jujuy Political Autonomy Day.
-            self._add_holiday_nov_18(tr("Autonomía Política de Jujuy"))
-
-        # Law 4927.
-        if self._year >= 1996:
-            # Pachamama Day.
-            self._add_holiday_aug_1(tr("Día de la Pachamama"))
-
-        # Law 5005.
-        if self._year >= 1997:
-            # Day of the Virgin of the Rosary of Río Blanco and Paypaya.
-            self._add_holiday_oct_7(tr("Día de la Virgen del Rosario de Río Blanco y Paypaya"))
-
-        # Law 6197.
-        if self._year >= 2021:
-            # Great Day of Jujuy.
-            self._add_holiday_apr_27(tr("Día Grande de Jujuy"))
+        pass
 
     def _populate_subdiv_z_public_holidays(self):
         """Santa Cruz holidays."""
+        pass
 
-        # Law 2882, Law 3419.
-        if self._year >= 2007:
-            # Saint John Bosco's Day.
-            name = tr("Homenaje al Patrono de la Provincia San Juan Bosco")
-            if self._year >= 2015:
-                self._add_holiday_aug_16(name)
-            else:
-                self._add_holiday_jan_31(name)
 
-        # Law 3342.
-        if self._year >= 2014:
-            self._add_holiday_oct_27(
-                # Anniversary of the Death of Néstor Carlos Kirchner.
-                tr(
-                    "Día del Aniversario del Fallecimiento del ex Presidente de la Nación "
-                    "Doctor Néstor Carlos Kirchner"
-                )
-            )
 
-        # Law 3669.
-        if self._year >= 2019:
-            self._add_holiday_dec_7(
-                # Commemoration of the workers shot in the Patagonian Strikes.
-                tr("Conmemoración a los obreros fusilados en las Huelgas Patagónicas")
-            )
 
-    def _populate_armenian_holidays(self):
-        # Established in 2007 by Law 26199.
 
-        if self._year >= 2007:
-            self._add_holiday_apr_24(
-                # Day of Action for Tolerance and Respect among Peoples.
-                tr("Día de acción por la tolerancia y el respeto entre los pueblos")
-            )
-
-    def _populate_bank_holidays(self):
-        # Established in 1975 by Collective Agreement 18/75, Art. 50.
-
-        if self._year >= 1975:
-            # Bankers' Day.
-            self._add_holiday_nov_6(tr("Día del Bancario"))
-
-    def _populate_government_holidays(self):
-        # Established in 2014 by Law 26876.
-
-        if self._year >= 2014:
-            # State Worker's Day.
-            self._add_holiday_jun_27(tr("Día del Trabajador del Estado"))
-
-    def _populate_hebrew_holidays(self):
-        # Established in 1996 by Law 24571.
-
-        if self._year >= 1996:
-            # Rosh Hashanah.
-            self._add_rosh_hashanah(tr("Año Nuevo Judío (Rosh Hashana)"), range(2))
-
-            # Yom Kippur.
-            self._add_yom_kippur(tr("Día del Perdón (Iom Kipur)"))
-
-        # Established in 2007 by Law 26089.
-
-        if self._year >= 2007:
-            # Pesach.
-            name = tr("Pascua Judía (Pésaj)")
-            self._add_passover(name, range(2))
-            self._add_passover(name, range(6, 8))
-
-    def _populate_islamic_holidays(self):
-        # Established in 1997 by Law 24757.
-
-        if self._year >= 1997:
-            # Islamic New Year.
-            self._add_islamic_new_year_day(tr("Año Nuevo Musulmán (Hégira)"))
-
-            # Eid al-Fitr.
-            self._add_eid_al_fitr_day(tr("Día posterior a la culminación del ayuno (Id Al-Fitr)"))
-
-            # Eid al-Adha.
-            self._add_eid_al_adha_day(tr("Día de la Fiesta del Sacrificio (Id Al-Adha)"))
 
 
 class AR(Argentina):

@@ -39,39 +39,6 @@ class GermanyStockExchange(HolidayBase, ChristianHolidays, InternationalHolidays
         StaticHolidays.__init__(self, GermanyStockExchangeStaticHolidays)
         super().__init__(*args, **kwargs)
 
-    def _populate_public_holidays(self):
-        # New Year's Day.
-        self._add_new_years_day(tr("Neujahr"))
-
-        # Good Friday.
-        self._add_good_friday(tr("Karfreitag"))
-
-        # Easter Monday.
-        self._add_easter_monday(tr("Ostermontag"))
-
-        # Labor Day.
-        self._add_labor_day(tr("Erster Mai"))
-
-        # Pfingstmontag (Whit Monday) and German Unity Day (Tag der Deutschen Einheit)
-        # stop being market holidays from 2022 onwards.
-        if self._year <= 2021:
-            # Whit Monday.
-            self._add_whit_monday(tr("Pfingstmontag"))
-
-            # German Unity Day.
-            self._add_holiday_oct_3(tr("Tag der Deutschen Einheit"))
-
-        # Christmas Eve.
-        self._add_christmas_eve(tr("Heiligabend"))
-
-        # Christmas Day.
-        self._add_christmas_day(tr("Erster Weihnachtstag"))
-
-        # Second Day of Christmas.
-        self._add_christmas_day_two(tr("Zweiter Weihnachtstag"))
-
-        # New Year's Eve.
-        self._add_new_years_eve(tr("Silvester"))
 
 
 class XETR(GermanyStockExchange):

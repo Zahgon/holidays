@@ -49,60 +49,6 @@ class SaintVincentAndTheGrenadines(
         kwargs.setdefault("observed_rule", SUN_TO_NEXT_MON)
         super().__init__(*args, **kwargs)
 
-    def _populate_public_holidays(self):
-        # New Year's Day.
-        self._add_observed(self._add_new_years_day(tr("New Year's Day")))
-
-        # National Heroes' Day.
-        self._add_observed(self._add_holiday_mar_14(tr("National Heroes' Day")))
-
-        # Good Friday.
-        self._add_good_friday(tr("Good Friday"))
-
-        # Easter Monday.
-        self._add_easter_monday(tr("Easter Monday"))
-
-        # National Workers' Day.
-        self._add_observed(self._add_labor_day(tr("National Workers' Day")))
-
-        if self._year >= 2025:
-            # National Spiritual Baptist Day.
-            self._add_holiday_may_21(tr("National Spiritual Baptist Day"))
-
-        # Whit Monday.
-        self._add_whit_monday(tr("Whit Monday"))
-
-        # Carnival Monday.
-        name = tr("Carnival Monday")
-        carnival_monday_dates = {
-            2013: (JUL, 8),
-            2018: (JUL, 9),
-            2019: (JUL, 8),
-            2020: (AUG, 3),
-            2021: (SEP, 6),
-            2023: (JUL, 10),
-            2024: (JUL, 8),
-        }
-        dt = (
-            self._add_holiday(name, dt)
-            if (dt := carnival_monday_dates.get(self._year))
-            else self._add_holiday_1st_mon_of_jul(name)
-        )
-
-        # Carnival Tuesday.
-        self._add_holiday(tr("Carnival Tuesday"), _timedelta(dt, +1))
-
-        # Emancipation Day.
-        self._add_observed(self._add_holiday_aug_1(tr("Emancipation Day")))
-
-        # Independence Day.
-        self._add_observed(self._add_holiday_oct_27(tr("Independence Day")))
-
-        # Christmas Day.
-        self._add_observed(self._add_christmas_day(tr("Christmas Day")), rule=SUN_TO_NEXT_TUE)
-
-        # Boxing Day.
-        self._add_observed(self._add_christmas_day_two(tr("Boxing Day")))
 
 
 class VC(SaintVincentAndTheGrenadines):

@@ -42,65 +42,6 @@ class Mongolia(HolidayBase, InternationalHolidays, MongolianCalendarHolidays):
         MongolianCalendarHolidays.__init__(self)
         super().__init__(*args, **kwargs)
 
-    def _populate_public_holidays(self):
-        # New Year's Day.
-        self._add_new_years_day(tr("Шинэ жил"))
-
-        # Lunar New Year.
-        name = tr("Цагаан сар")
-        self._add_tsagaan_sar(name)
-        self._add_tsagaan_sar_day_2(name)
-        # Expanded on November 28th, 2013.
-        if self._year >= 2014:
-            self._add_tsagaan_sar_day_3(name)
-
-        # International Women's Day.
-        self._add_womens_day(tr("Олон улсын эмэгтэйчүүдийн өдөр"))
-
-        # Children's Day.
-        self._add_childrens_day(tr("Хүүхдийн баяр"))
-
-        # Established on December 20th, 2019.
-        if self._year >= 2020:
-            # The Buddha's Birthday.
-            self._add_buddha_day(tr("Бурхан багшийн Их дүйчин өдөр"))
-
-        # National Festival and People's Revolution Anniversary.
-        name = tr("Үндэсний их баяр наадам, Ардын хувьсгалын ойн баяр")
-        # Expanded to July 10 on July 7th, 2023.
-        if self._year >= 2023:
-            self._add_holiday_jul_10(name)
-        self._add_holiday_jul_11(name)
-        self._add_holiday_jul_12(name)
-        self._add_holiday_jul_13(name)
-        # Expanded to July 14-15 on July 1st, 2014.
-        if self._year >= 2014:
-            self._add_holiday_jul_14(name)
-            self._add_holiday_jul_15(name)
-
-        # Established on November 8th, 2012.
-        if self._year >= 2012:
-            # Genghis Khan's Birthday.
-            self._add_genghis_khan_day(tr("Их Эзэн Чингис хааны өдөр"))
-
-        # Repealed on November 8th, 2012.
-        # Re-established again on November 18th, 2016.
-        if self._year <= 2011 or self._year >= 2016:
-            self._add_holiday_nov_26(
-                # Republic Day.
-                tr("Бүгд Найрамдах Улс тунхагласан өдөр")
-                if self._year >= 2016
-                # Republic Holiday.
-                else tr("Бүгд Найрамдах Улс тунхагласны баяр")
-            )
-
-        # Established on August 16th, 2007.
-        # Renamed and considered a Public Holiday on December 23rd, 2011.
-        if self._year >= 2011:
-            self._add_holiday_dec_29(
-                # National Freedom and Independence Day.
-                tr("Үндэсний эрх чөлөө, тусгаар тогтнолоо сэргээсний баярын өдөр")
-            )
 
     def _populate_workday_holidays(self):
         """
@@ -122,74 +63,7 @@ class Mongolia(HolidayBase, InternationalHolidays, MongolianCalendarHolidays):
         See:
         https://github.com/vacanza/holidays/issues/2672
         """
-
-        # Constitution Day.
-        self._add_holiday_jan_13(tr("Монгол Улсын Үндсэн хуулийн өдөр"))
-
-        # Established on December 9th, 2004.
-        if self._year >= 2005:
-            # Patriots' Day.
-            self._add_holiday_mar_1(tr("Эх орончдын өдөр"))
-
-        # Renamed on February 9th, 2011.
-        self._add_holiday_mar_18(
-            # Military Day.
-            tr("Монгол цэргийн өдөр")
-            if self._year >= 2011
-            # Armed Forces Day.
-            else tr("Зэвсэгт хүчний өдөр")
-        )
-
-        # Health Protection Day.
-        self._add_holiday_apr_7(tr("Эрүүл мэндийг хамгаалах өдөр"))
-
-        # Intellectual Property Protection Day.
-        self._add_holiday_apr_26(tr("Оюуны өмчийг хамгаалах өдөр"))
-
-        # Family Day.
-        self._add_holiday_may_15(tr("Гэр бүлийн өдөр"))
-
-        # Established on June 11th, 2009.
-        if self._year >= 2009:
-            # National Flag Day.
-            self._add_holiday_jul_10(tr("Монгол Улсын төрийн далбааны өдөр"))
-
-        # Youth Day.
-        self._add_holiday_aug_25(tr("Залуучуудын өдөр"))
-
-        if self._year >= 2007:
-            # New Harvest Days.
-            self._add_multiday_holiday(self._add_holiday_sep_5(tr("Шинэ ургацын өдрүүд")), 45)
-
-        # Memorial Day of Political Victims.
-        self._add_holiday_sep_10(tr("Улс төрийн хэлмэгдэгсдийн дурсгалын өдөр"))
-
-        # Elders' Day.
-        self._add_holiday_oct_1(tr("Ахмадын өдөр"))
-
-        # Renamed on July 7th, 2021.
-        self._add_holiday_oct_29(
-            # Capital City Day.
-            tr("Монгол Улсын нийслэл хотын өдөр")
-            if self._year >= 2021
-            # Capital Day.
-            else tr("Монгол Улсын Нийслэлийн өдөр")
-        )
-
-        # Established on November 8th, 2012 after the old one was repealed.
-        # Made a Public Holiday again on November 8th, 2016.
-        if 2012 <= self._year <= 2015:
-            # Republic Day.
-            self._add_holiday_nov_26(tr("Бүгд Найрамдах Улс тунхагласан өдөр"))
-
-        # Democracy and Human Rights Day.
-        self._add_holiday_dec_10(tr("Ардчилал, хүний эрхийн өдөр"))
-
-        # Established on August 16th, 2007.
-        # Renamed and considered a Public Holiday on December 23rd, 2011.
-        if 2007 <= self._year <= 2010:
-            # National Freedom Day.
-            self._add_holiday_dec_29(tr("Үндэсний эрх чөлөөний өдөр"))
+        pass
 
 
 class MN(Mongolia):

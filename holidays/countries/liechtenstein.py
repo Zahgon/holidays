@@ -35,73 +35,7 @@ class Liechtenstein(HolidayBase, ChristianHolidays, InternationalHolidays):
         InternationalHolidays.__init__(self)
         super().__init__(*args, **kwargs)
 
-    def _populate_public_holidays(self):
-        # New Year's Day.
-        self._add_new_years_day(tr("Neujahr"))
 
-        # Epiphany.
-        self._add_epiphany_day(tr("Heilige Drei Könige"))
-
-        # Candlemas.
-        self._add_candlemas(tr("Mariä Lichtmess"))
-
-        # Saint Joseph's Day.
-        self._add_saint_josephs_day(tr("Josefstag"))
-
-        # Easter Sunday.
-        self._add_easter_sunday(tr("Ostersonntag"))
-
-        # Easter Monday.
-        self._add_easter_monday(tr("Ostermontag"))
-
-        # Labor Day.
-        self._add_labor_day(tr("Tag der Arbeit"))
-
-        # Ascension Day.
-        self._add_ascension_thursday(tr("Auffahrt"))
-
-        # Whit Sunday.
-        self._add_whit_sunday(tr("Pfingstsonntag"))
-
-        # Whit Monday.
-        self._add_whit_monday(tr("Pfingstmontag"))
-
-        # Corpus Christi.
-        self._add_corpus_christi_day(tr("Fronleichnam"))
-
-        # National Day.
-        self._add_assumption_of_mary_day(tr("Staatsfeiertag"))
-
-        # Nativity of Mary.
-        self._add_nativity_of_mary_day(tr("Mariä Geburt"))
-
-        # All Saints' Day.
-        self._add_all_saints_day(tr("Allerheiligen"))
-
-        # Immaculate Conception.
-        self._add_immaculate_conception_day(tr("Mariä Empfängnis"))
-
-        # Christmas Day.
-        self._add_christmas_day(tr("Weihnachten"))
-
-        # Saint Stephen's Day.
-        self._add_christmas_day_two(tr("Stephanstag"))
-
-    def _populate_bank_holidays(self):
-        # Saint Berchtold's Day.
-        self._add_new_years_day_two(tr("Berchtoldstag"))
-
-        # Shrove Tuesday.
-        self._add_carnival_tuesday(tr("Fasnachtsdienstag"))
-
-        # Good Friday.
-        self._add_good_friday(tr("Karfreitag"))
-
-        # Christmas Eve.
-        self._add_christmas_eve(tr("Heiligabend"))
-
-        # New Year's Eve.
-        self._add_new_years_eve(tr("Silvester"))
 
 
 class LI(Liechtenstein):

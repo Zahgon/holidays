@@ -29,10 +29,6 @@ class JapanExchange(Japan):
     parent_entity = Japan  # JP catalogs as gettext fallback (HolidayBase._init_translation).
     supported_categories = (PUBLIC,)
 
-    def _populate_public_holidays(self):
-        super()._populate_public_holidays()
-
-        self._populate_bank_holidays()
 
 
 class XJPX(JapanExchange):

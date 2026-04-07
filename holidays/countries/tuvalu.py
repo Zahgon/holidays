@@ -73,98 +73,14 @@ class Tuvalu(ObservedHolidayBase, ChristianHolidays, InternationalHolidays):
         kwargs.setdefault("observed_rule", SAT_SUN_TO_NEXT_MON)
         super().__init__(*args, **kwargs)
 
-    def _populate_public_holidays(self):
-        # New Year's Day.
-        self._add_observed(self._add_new_years_day(tr("Tausaga Fou")))
 
-        if self._year <= 2020:
-            # Commonwealth Day.
-            self._add_holiday_2nd_mon_of_mar(tr("Aso Atefenua"))
 
-        # Good Friday.
-        self._add_good_friday(tr("Aso toe tu"))
 
-        # Easter Monday.
-        self._add_easter_monday(tr("Toe Tu aso gafua"))
 
-        # Gospel Day.
-        self._add_holiday_1_day_past_2nd_sun_of_may(tr("Te Aso o te Tala Lei"))
 
-        self._add_holiday_2nd_sat_of_jun(
-            # King's Birthday.
-            tr("Asofanau Tupu")
-            if self._year >= 2023
-            # Queen's Birthday.
-            else tr("Asofanau Fafine")
-        )
 
-        # National Children's Day.
-        name = tr("Aso Tamaliki")
-        if self._year >= 2019:
-            # National Youth Day.
-            self._add_holiday_1st_mon_of_aug(tr("Aso tupulaga"))
 
-            # National Children's Day.
-            self._add_holiday_1_day_past_2nd_sun_of_oct(name)
-        else:
-            # National Children's Day.
-            self._add_holiday_1st_mon_of_aug(name)
 
-        # Tuvalu Day.
-        name = tr("Tutokotasi")
-        self._add_observed(self._add_holiday_oct_1(name), rule=SAT_SUN_TO_NEXT_MON_TUE)
-        self._add_observed(self._add_holiday_oct_2(name), rule=SAT_SUN_TO_NEXT_MON_TUE)
-
-        # https://en.wikipedia.org/wiki/King's_Official_Birthday#Tuvalu
-        if self._year <= 2022:
-            # Heir to the Throne's Birthday.
-            self._add_holiday_2nd_mon_of_nov(tr("Aso fanau o te sui ote Tupu"))
-
-        # Christmas Day.
-        self._add_observed(self._add_christmas_day(tr("Kilisimasi")), rule=SAT_SUN_TO_NEXT_MON_TUE)
-        self._add_observed(
-            # Boxing Day.
-            self._add_christmas_day_two(tr("Aso Faipele")),
-            rule=SAT_SUN_TO_NEXT_MON_TUE,
-        )
-
-    def _populate_subdiv_fun_public_holidays(self):
-        # The Day of the Bombing.
-        self._add_holiday_apr_23(tr("Te Aso o te Paula"))
-
-        # Cyclone Day.
-        self._add_holiday_oct_21(tr("Aso o te matagi"))
-
-    def _populate_subdiv_nit_public_holidays(self):
-        # Niutao Day.
-        self._add_holiday_sep_17(tr("Te Aso o te Setema"))
-
-    def _populate_subdiv_nkf_public_holidays(self):
-        # Nukufetau Day.
-        self._add_holiday_feb_11(tr("Te Aso O Tutasi"))
-
-    def _populate_subdiv_nkl_public_holidays(self):
-        # Gospel Day.
-        self._add_holiday_may_10(tr("Te Aso o te Tala Lei"))
-
-    def _populate_subdiv_nma_public_holidays(self):
-        # Golden Jubilee.
-        self._add_holiday_jan_8(tr("Te Po o Tefolaha"))
-
-        # Big Day.
-        self._add_holiday_feb_3(tr("Po Lahi"))
-
-    def _populate_subdiv_nmg_public_holidays(self):
-        # Nanumaga Day.
-        self._add_holiday_apr_15(tr("Aho o te Fakavae"))
-
-    def _populate_subdiv_nui_public_holidays(self):
-        # Day of the Flood.
-        self._add_holiday_feb_16(tr("Bogin te Ieka"))
-
-    def _populate_subdiv_vai_public_holidays(self):
-        # Happy Day.
-        self._add_holiday_nov_25(tr("Te Aso Fiafia"))
 
 
 class TV(Tuvalu):

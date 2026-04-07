@@ -44,48 +44,7 @@ class Sudan(HolidayBase, ChristianHolidays, IslamicHolidays):
         )
         super().__init__(*args, **kwargs)
 
-    def _get_weekend(self, dt: date) -> set[int]:
-        # The resting days are Friday and Saturday since January 26th, 2008.
-        # https://sudantribune.com/article/25544
-        return {FRI, SAT} if dt >= date(2008, JAN, 26) else {FRI}
 
-    def _populate_public_holidays(self):
-        # Independence Day.
-        self._add_holiday_jan_1(tr("عيد الإستقلال"))
-
-        # Christian public holidays were suspended 2011–2018 and reinstated in 2019.
-        if self._year <= 2010 or self._year >= 2019:
-            # Coptic Christmas Day.
-            self._add_christmas_day(tr("عيد الميلاد المجيد"), calendar=JULIAN_CALENDAR)
-
-            # Coptic Easter.
-            self._add_easter_sunday(tr("عيد الفصح القبطي"), calendar=JULIAN_CALENDAR)
-
-            # Christmas Day.
-            self._add_christmas_day(tr("عيد الميلاد"))
-
-        # Islamic New Year.
-        self._add_islamic_new_year_day(tr("رأس السنة الهجرية"))
-
-        # Prophet's Birthday.
-        self._add_mawlid_day(tr("المولد النبوي الشريف"))
-
-        # Eid al-Fitr.
-        name = tr("عيد الفطر المبارك")
-        self._add_eid_al_fitr_day(name)
-        self._add_eid_al_fitr_day_two(name)
-        self._add_eid_al_fitr_day_three(name)
-
-        if self._year >= 2020:
-            self._add_eid_al_fitr_day_four(name)
-
-        # Eid al-Adha.
-        name = tr("عيد الأضحى المبارك")
-        self._add_arafah_day(name)
-        self._add_eid_al_adha_day(name)
-        self._add_eid_al_adha_day_two(name)
-        self._add_eid_al_adha_day_three(name)
-        self._add_eid_al_adha_day_four(name)
 
 
 class SD(Sudan):

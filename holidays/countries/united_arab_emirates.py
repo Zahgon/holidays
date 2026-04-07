@@ -85,59 +85,7 @@ class UnitedArabEmirates(HolidayBase, InternationalHolidays, IslamicHolidays, St
         StaticHolidays.__init__(self, UnitedArabEmiratesStaticHolidays)
         super().__init__(*args, **kwargs)
 
-    def _get_weekend(self, dt: date) -> set[int]:
-        # The resting days are Saturday and Sunday since Jan 1, 2022.
-        # https://web.archive.org/web/20250216144205/https://time.com/6126260/uae-working-days-weekend/
-        return {SAT, SUN} if dt.year >= 2022 else {FRI, SAT}
 
-    def _populate_public_holidays(self):
-        # New Year's Day.
-        self._add_new_years_day(tr("رأس السنة الميلادية"))
-
-        if 2015 <= self._year <= 2023:
-            # Commemoration Day.
-            name = tr("يوم الشهيد")
-            if self._year >= 2019:
-                self._add_holiday_dec_1(name)
-            else:
-                self._add_holiday_nov_30(name)
-
-        # National Day.
-        national_day = tr("اليوم الوطني")
-        self._add_holiday_dec_2(national_day)
-        self._add_holiday_dec_3(national_day)
-
-        # Eid al-Fitr.
-        self._add_eid_al_fitr_day(tr("عيد الفطر"))
-
-        # Eid al-Fitr Holiday.
-        eid_al_fitr_holiday = tr("عطلة عيد الفطر")
-        self._add_eid_al_fitr_day_two(eid_al_fitr_holiday)
-        self._add_eid_al_fitr_day_three(eid_al_fitr_holiday)
-        if 2019 <= self._year <= 2024:
-            # Ramadan 30 not confirmed yet for 2025 onwards.
-            self._add_eid_al_fitr_eve(eid_al_fitr_holiday)
-
-        # Arafat Day.
-        self._add_arafah_day(tr("وقفة عرفة"))
-
-        # Eid al-Adha.
-        self._add_eid_al_adha_day(tr("عيد الأضحى"))
-
-        # Eid al-Adha Holiday.
-        eid_al_adha_holiday = tr("عطلة عيد الأضحى")
-        self._add_eid_al_adha_day_two(eid_al_adha_holiday)
-        self._add_eid_al_adha_day_three(eid_al_adha_holiday)
-
-        # Islamic New Year.
-        self._add_islamic_new_year_day(tr("رأس السنة الهجرية"))
-
-        if self._year <= 2018:
-            # Isra' and Mi'raj.
-            self._add_isra_and_miraj_day(tr("ليلة المعراج"))
-
-        # Prophet's Birthday.
-        self._add_mawlid_day(tr("عيد المولد النبوي"))
 
 
 class AE(UnitedArabEmirates):

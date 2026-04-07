@@ -115,144 +115,22 @@ class ObservedHolidayBase(HolidayBase):
         self._observed_since = observed_since
         super().__init__(*args, **kwargs)
 
-    def _is_observed(self, *args, **kwargs) -> bool:
-        return self._observed_since is None or self._year >= self._observed_since
 
-    def _get_next_workday(self, dt: date, delta: int = +1) -> date:
-        dt_work = _timedelta(dt, delta)
-        while dt_work.year == self._year:
-            if dt_work in self or self._is_weekend(dt_work):  # type: ignore[operator]
-                dt_work = _timedelta(dt_work, delta)
-            else:
-                return dt_work
-        return dt
 
-    def _get_observed_date(self, dt: date, rule: ObservedRule) -> date | None:
-        delta = rule.get(dt.weekday(), 0)
-        if delta:
-            return (
-                self._get_next_workday(dt, delta // 7)
-                if abs(delta) == 7
-                else _timedelta(dt, delta)
-            )
-        # Goes after `if delta` case as a less probable.
-        elif delta is None:
-            return None
 
-        return dt
 
-    def _add_observed(
-        self,
-        dt: DateArg | None = None,
-        name: str | None = None,
-        *,
-        rule: ObservedRule | None = None,
-        force_observed: bool = False,
-        show_observed_label: bool = True,
-    ) -> tuple[bool, date | None]:
-        if dt is None:
-            return False, None
 
-        # Use as is if already a date.
-        # Convert to date: (m, d) → use self._year; (y, m, d) → use directly.
-        dt = dt if isinstance(dt, date) else date(self._year, *dt) if len(dt) == 2 else date(*dt)
-
-        if not (force_observed or (self.observed and self._is_observed(dt))):
-            return False, dt
-
-        dt_observed = self._get_observed_date(dt, rule or self._observed_rule)
-        if dt_observed == dt:
-            return False, dt
-
-        # SAT_TO_NONE and similar cases.
-        if dt_observed is None:
-            self.pop(dt)
-            return False, None
-
-        if show_observed_label:
-            estimated_label = self.tr(getattr(self, "estimated_label", ""))
-            observed_label = self.tr(
-                getattr(
-                    self,
-                    "observed_label_before" if dt_observed < dt else "observed_label",
-                    self.observed_label,
-                )
-            )
-
-            estimated_label_text = estimated_label.strip("%s ()（）")
-            # Use observed_estimated_label instead of observed_label for estimated dates.
-            for name in (name,) if name else self.get_list(dt):
-                holiday_name = self.tr(name)
-                observed_estimated_label = None
-                if estimated_label_text and estimated_label_text in holiday_name:
-                    holiday_name = holiday_name.replace(f"({estimated_label_text})", "").strip()
-                    observed_estimated_label = self.tr(getattr(self, "observed_estimated_label"))
-
-                super()._add_holiday(
-                    (observed_estimated_label or observed_label) % holiday_name, dt_observed
-                )
-        else:
-            for name in (name,) if name else self.get_list(dt):
-                super()._add_holiday(name, dt_observed)
-
-        return True, dt_observed
-
-    def _move_holiday(
-        self,
-        dt: date,
-        *,
-        rule: ObservedRule | None = None,
-        force_observed: bool = False,
-        show_observed_label: bool = True,
-    ) -> tuple[bool, date | None]:
-        is_observed, dt_observed = self._add_observed(
-            dt, rule=rule, force_observed=force_observed, show_observed_label=show_observed_label
-        )
-        if is_observed:
-            self.pop(dt)
-        return is_observed, dt_observed if is_observed else dt
-
-    def _move_holiday_forced(
-        self, dt: date, rule: ObservedRule | None = None
-    ) -> tuple[bool, date | None]:
-        return self._move_holiday(dt, rule=rule, force_observed=True, show_observed_label=False)
 
     def _populate_observed(self, dts: set[date], *, multiple: bool = False) -> None:
         """
         When multiple is True, each holiday from a given date has its own observed date.
         """
-        for dt in sorted(dts):
-            if not self._is_observed(dt):
-                continue
-            if multiple:
-                for name in self.get_list(dt):
-                    self._add_observed(dt, name)
-            else:
-                self._add_observed(dt)
+        pass
 
     def _populate_common_holidays(self):
         """Populate entity common holidays."""
-        super()._populate_common_holidays()
-
-        if not self.observed or not self.has_special_holidays:
-            return None
-
-        self._add_special_holidays(
-            (f"special_{category}_holidays_observed" for category in self._sorted_categories),
-            observed=True,
-        )
+        pass
 
     def _populate_subdiv_holidays(self):
         """Populate entity subdivision holidays."""
-        super()._populate_subdiv_holidays()
-
-        if not self.subdiv or not self.observed or not self.has_special_holidays:
-            return None
-
-        self._add_special_holidays(
-            (
-                f"special_{self._normalized_subdiv}_{category}_holidays_observed"
-                for category in self._sorted_categories
-            ),
-            observed=True,
-        )
+        pass

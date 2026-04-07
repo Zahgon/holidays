@@ -284,15 +284,12 @@ class _ThaiLunisolar:
         Returns:
             True if the calendar is `KHMER_CALENDAR`, False otherwise.
         """
-        return calendar == KHMER_CALENDAR
+        pass
 
     @staticmethod
     def __verify_calendar(calendar) -> None:
         """Verify calendar type."""
-        if calendar not in {KHMER_CALENDAR, THAI_CALENDAR}:
-            raise ValueError(
-                f"Unknown calendar name: {calendar}. Use `KHMER_CALENDAR` or `THAI_CALENDAR`."
-            )
+        pass
 
     @cache
     def _get_start_date(self, year: int) -> date | None:
@@ -309,17 +306,7 @@ class _ThaiLunisolar:
         Returns:
              The start date of Thai Lunar Calendar for a Gregorian year.
         """
-        if year < _ThaiLunisolar.START_YEAR or year > _ThaiLunisolar.END_YEAR:
-            return None
-
-        delta_days = 354 * (year - _ThaiLunisolar.START_YEAR)
-        for iter_year in range(_ThaiLunisolar.START_YEAR, year):
-            if iter_year in _ThaiLunisolar.ATHIKAMAT_YEARS_GREGORIAN:
-                delta_days += 30
-            elif iter_year in _ThaiLunisolar.ATHIKAWAN_YEARS_GREGORIAN:
-                delta_days += 1
-
-        return _timedelta(_ThaiLunisolar.START_DATE, delta_days)
+        pass
 
     @cache
     def buddhist_sabbath_dates(self, year: int) -> set[date]:
@@ -336,35 +323,7 @@ class _ThaiLunisolar:
             A set of `date` objects representing all Buddhist Sabbath days in the specified
             Gregorian year. Returns an empty set if the year is outside the supported range.
         """
-        start_date = self._get_start_date(year)
-        if not start_date:
-            return set()
-
-        # Initializes Thai lunar month lengths.
-        months = [29, 30] * 6
-        if year in _ThaiLunisolar.ATHIKAMAT_YEARS_GREGORIAN:
-            months.insert(7, 30)
-        elif year in _ThaiLunisolar.ATHIKAWAN_YEARS_GREGORIAN:
-            months[6] += 1
-        # Includes first two months of the next Thai lunar year to ensure all Buddhist Sabbaths
-        # in the Gregorian year are captured.
-        months.extend([29, 30])
-
-        buddhist_sabbaths: set[date] = set()
-        day_cursor = start_date
-        for month_days in months:
-            if day_cursor.year > year:
-                break
-            # Buddhist Sabbaths: 8 Waxing, 15 Waxing, 8 Waning, 14/15 Waning.
-            for offset in (7, 14, 22, month_days - 1):
-                buddhist_sabbath = _timedelta(day_cursor, offset)
-                if buddhist_sabbath.year == year:
-                    buddhist_sabbaths.add(buddhist_sabbath)
-                elif buddhist_sabbath.year > year:
-                    break
-            day_cursor = _timedelta(day_cursor, month_days)
-
-        return buddhist_sabbaths
+        pass
 
     def makha_bucha_date(self, year: int, calendar=None) -> date | None:
         """Calculate the estimated Gregorian date of Makha Bucha.
@@ -397,22 +356,7 @@ class _ThaiLunisolar:
             Estimated Gregorian date of Makha Bucha.
             Returns None if the Gregorian year input is invalid.
         """
-        calendar = calendar or self.__calendar
-        self.__verify_calendar(calendar)
-
-        start_date = self._get_start_date(year)
-        if not start_date:
-            return None
-
-        return _timedelta(
-            start_date,
-            +102
-            if (
-                year in _ThaiLunisolar.ATHIKAMAT_YEARS_GREGORIAN
-                and not self.__is_khmer_calendar(calendar)
-            )
-            else +73,
-        )
+        pass
 
     def visakha_bucha_date(self, year: int, calendar=None) -> date | None:
         """Calculate the estimated Gregorian date of Visakha Bucha.
@@ -444,22 +388,7 @@ class _ThaiLunisolar:
             Estimated Gregorian date of Visakha Bucha.
             Returns None if the Gregorian year input is invalid.
         """
-        calendar = calendar or self.__calendar
-        self.__verify_calendar(calendar)
-
-        start_date = self._get_start_date(year)
-        if not start_date:
-            return None
-
-        return _timedelta(
-            start_date,
-            +191
-            if (
-                year in _ThaiLunisolar.ATHIKAMAT_YEARS_GREGORIAN
-                and not self.__is_khmer_calendar(calendar)
-            )
-            else +161,
-        )
+        pass
 
     def preah_neangkoal_date(self, year: int) -> date | None:
         """Calculate the estimated Gregorian date of Preah Neangkoal.
@@ -487,11 +416,7 @@ class _ThaiLunisolar:
         Returns:
             Estimated Gregorian date of Preah Neangkoal.
         """
-        start_date = self._get_start_date(year)
-        if not start_date:
-            return None
-
-        return _timedelta(start_date, +165)
+        pass
 
     def atthami_bucha_date(self, year: int, calendar=None) -> date | None:
         """Calculate the estimated Gregorian date of Atthami Bucha.
@@ -525,22 +450,7 @@ class _ThaiLunisolar:
             Estimated Gregorian date of Atthami Bucha.
             Returns None if the Gregorian year input is invalid.
         """
-        calendar = calendar or self.__calendar
-        self.__verify_calendar(calendar)
-
-        start_date = self._get_start_date(year)
-        if not start_date:
-            return None
-
-        return _timedelta(
-            start_date,
-            +199
-            if (
-                year in _ThaiLunisolar.ATHIKAMAT_YEARS_GREGORIAN
-                and not self.__is_khmer_calendar(calendar)
-            )
-            else +169,
-        )
+        pass
 
     def asarnha_bucha_date(self, year: int) -> date | None:
         """Calculate the estimated Gregorian date of Asarnha Bucha.
@@ -570,17 +480,7 @@ class _ThaiLunisolar:
             Estimated Gregorian date of Asarnha Bucha.
             Returns None if the Gregorian year input is invalid.
         """
-        start_date = self._get_start_date(year)
-        if not start_date:
-            return None
-
-        if year in _ThaiLunisolar.ATHIKAMAT_YEARS_GREGORIAN:
-            delta_days = +250
-        elif year in _ThaiLunisolar.ATHIKAWAN_YEARS_GREGORIAN:
-            delta_days = +221
-        else:
-            delta_days = +220
-        return _timedelta(start_date, delta_days)
+        pass
 
     def khao_phansa_date(self, year: int) -> date | None:
         """Calculate the estimated Gregorian date of Khao Phansa.
@@ -610,17 +510,7 @@ class _ThaiLunisolar:
             Estimated Gregorian date of Khao Phansa.
             Returns None if the Gregorian year input is invalid.
         """
-        start_date = self._get_start_date(year)
-        if not start_date:
-            return None
-
-        if year in _ThaiLunisolar.ATHIKAMAT_YEARS_GREGORIAN:
-            delta_days = +251
-        elif year in _ThaiLunisolar.ATHIKAWAN_YEARS_GREGORIAN:
-            delta_days = +222
-        else:
-            delta_days = +221
-        return _timedelta(start_date, delta_days)
+        pass
 
     def boun_haw_khao_padapdin_date(self, year: int) -> date | None:
         """Calculate the estimated Gregorian date of Boun Haw Khao Padapdin.
@@ -647,17 +537,7 @@ class _ThaiLunisolar:
             Estimated Gregorian date of Boun Haw Khao Padapdin.
             Returns None if the Gregorian year input is invalid.
         """
-        start_date = self._get_start_date(year)
-        if not start_date:
-            return None
-
-        if year in _ThaiLunisolar.ATHIKAMAT_YEARS_GREGORIAN:
-            delta_days = +294
-        elif year in _ThaiLunisolar.ATHIKAWAN_YEARS_GREGORIAN:
-            delta_days = +265
-        else:
-            delta_days = +264
-        return _timedelta(start_date, delta_days)
+        pass
 
     def boun_haw_khao_salark_date(self, year: int) -> date | None:
         """Calculate the estimated Gregorian date of Boun Haw Khao Salark.
@@ -684,17 +564,7 @@ class _ThaiLunisolar:
             Estimated Gregorian date of Boun Haw Khao Salark.
             Returns None if the Gregorian year input is invalid.
         """
-        start_date = self._get_start_date(year)
-        if not start_date:
-            return None
-
-        if year in _ThaiLunisolar.ATHIKAMAT_YEARS_GREGORIAN:
-            delta_days = +309
-        elif year in _ThaiLunisolar.ATHIKAWAN_YEARS_GREGORIAN:
-            delta_days = +280
-        else:
-            delta_days = +279
-        return _timedelta(start_date, delta_days)
+        pass
 
     def pchum_ben_date(self, year: int) -> date | None:
         """Calculate the estimated Gregorian date of Pchum Ben.
@@ -721,17 +591,7 @@ class _ThaiLunisolar:
             Estimated Gregorian date of Pchum Ben.
             Returns None if the Gregorian year input is invalid.
         """
-        start_date = self._get_start_date(year)
-        if not start_date:
-            return None
-
-        if year in _ThaiLunisolar.ATHIKAMAT_YEARS_GREGORIAN:
-            delta_days = +324
-        elif year in _ThaiLunisolar.ATHIKAWAN_YEARS_GREGORIAN:
-            delta_days = +295
-        else:
-            delta_days = +294
-        return _timedelta(start_date, delta_days)
+        pass
 
     def ok_phansa_date(self, year: int) -> date | None:
         """Calculate the estimated Gregorian date of Ok Phansa.
@@ -758,17 +618,7 @@ class _ThaiLunisolar:
             Estimated Gregorian date of Ok Phansa.
             Returns None if the Gregorian year input is invalid.
         """
-        start_date = self._get_start_date(year)
-        if not start_date:
-            return None
-
-        if year in _ThaiLunisolar.ATHIKAMAT_YEARS_GREGORIAN:
-            delta_days = +339
-        elif year in _ThaiLunisolar.ATHIKAWAN_YEARS_GREGORIAN:
-            delta_days = +310
-        else:
-            delta_days = +309
-        return _timedelta(start_date, delta_days)
+        pass
 
     def boun_suang_heua_date(self, year: int) -> date | None:
         """Calculate the estimated Gregorian date of Ok Boun Suang Huea.
@@ -795,17 +645,7 @@ class _ThaiLunisolar:
             Estimated Gregorian date of Boun Suang Huea.
             Returns None if the Gregorian year input is invalid.
         """
-        start_date = self._get_start_date(year)
-        if not start_date:
-            return None
-
-        if year in _ThaiLunisolar.ATHIKAMAT_YEARS_GREGORIAN:
-            delta_days = +340
-        elif year in _ThaiLunisolar.ATHIKAWAN_YEARS_GREGORIAN:
-            delta_days = +311
-        else:
-            delta_days = +310
-        return _timedelta(start_date, delta_days)
+        pass
 
     def loy_krathong_date(self, year: int) -> date | None:
         """Calculate the estimated Gregorian date of Loy Krathong.
@@ -832,14 +672,4 @@ class _ThaiLunisolar:
             Estimated Gregorian date of Loy Krathong.
             Returns None if the Gregorian year input is invalid.
         """
-        start_date = self._get_start_date(year)
-        if not start_date:
-            return None
-
-        if year in _ThaiLunisolar.ATHIKAMAT_YEARS_GREGORIAN:
-            delta_days = +368
-        elif year in _ThaiLunisolar.ATHIKAWAN_YEARS_GREGORIAN:
-            delta_days = +339
-        else:
-            delta_days = +338
-        return _timedelta(start_date, delta_days)
+        pass

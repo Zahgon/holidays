@@ -36,13 +36,7 @@ class HinduCalendarHolidays(EasternCalendarHolidays):
         Adds customizable estimation label to holiday name if holiday date
         is an estimation.
         """
-
-        return self._add_eastern_calendar_holiday(
-            name,
-            dt_estimated,
-            show_estimated=self._hindu_calendar_show_estimated,
-            days_delta=days_delta,
-        )
+        pass
 
     def _add_hindu_calendar_holiday_set(
         self, name: str, dts_estimated: Iterable[tuple[date, bool]], days_delta: int = 0
@@ -53,12 +47,7 @@ class HinduCalendarHolidays(EasternCalendarHolidays):
         Adds customizable estimation label to holiday name if holiday date
         is an estimation.
         """
-        return self._add_eastern_calendar_holiday_set(
-            name,
-            dts_estimated,
-            show_estimated=self._hindu_calendar_show_estimated,
-            days_delta=days_delta,
-        )
+        pass
 
     def _add_bathukamma(self, name) -> date | None:
         """
@@ -68,9 +57,7 @@ class HinduCalendarHolidays(EasternCalendarHolidays):
         and some parts of Andhra Pradesh. It starts on Mahalaya Amavasya.
         https://en.wikipedia.org/wiki/Bathukamma
         """
-        return self._add_hindu_calendar_holiday(
-            name, self._hindu_calendar.bathukamma_date(self._year)
-        )
+        pass
 
     def _add_bhai_dooj(self, name) -> date | None:
         """
@@ -80,9 +67,7 @@ class HinduCalendarHolidays(EasternCalendarHolidays):
         between brothers and sisters. It is observed two days after Diwali on the second lunar day
         of the Shukla Paksha in the Hindu month of Kartika.
         """
-        return self._add_hindu_calendar_holiday(
-            name, self._hindu_calendar.govardhan_puja_date(self._year), days_delta=+1
-        )
+        pass
 
     def _add_buddha_purnima(self, name) -> date | None:
         """
@@ -93,9 +78,7 @@ class HinduCalendarHolidays(EasternCalendarHolidays):
         Hindu month of Vaisakha (April-May).
         https://en.wikipedia.org/wiki/Vesak
         """
-        return self._add_hindu_calendar_holiday(
-            name, self._hindu_calendar.buddha_purnima_date(self._year)
-        )
+        pass
 
     def _add_chhath_puja(self, name) -> date | None:
         """
@@ -105,9 +88,7 @@ class HinduCalendarHolidays(EasternCalendarHolidays):
         It is observed six days after Diwali in the month of Kartika (October-November).
         https://en.wikipedia.org/wiki/Chhath
         """
-        return self._add_hindu_calendar_holiday(
-            name, self._hindu_calendar.chhath_puja_date(self._year)
-        )
+        pass
 
     def _add_diwali(self, name) -> date | None:
         """
@@ -119,12 +100,8 @@ class HinduCalendarHolidays(EasternCalendarHolidays):
         mid-November).
         https://en.wikipedia.org/wiki/Diwali
         """
-        return self._add_hindu_calendar_holiday(name, self._hindu_calendar.diwali_date(self._year))
+        pass
 
-    def _add_diwali_india(self, name) -> date | None:
-        return self._add_hindu_calendar_holiday(
-            name, self._hindu_calendar.diwali_india_date(self._year)
-        )
 
     def _add_dussehra(self, name) -> date | None:
         """
@@ -135,9 +112,7 @@ class HinduCalendarHolidays(EasternCalendarHolidays):
         month of Ashvin (September-October).
         https://en.wikipedia.org/wiki/Vijayadashami
         """
-        return self._add_hindu_calendar_holiday(
-            name, self._hindu_calendar.dussehra_date(self._year)
-        )
+        pass
 
     def _add_ganesh_chaturthi(self, name) -> date | None:
         """
@@ -147,9 +122,7 @@ class HinduCalendarHolidays(EasternCalendarHolidays):
         It falls on the fourth day of the Hindu month of Bhadrapada (August/September).
         https://en.wikipedia.org/wiki/Ganesh_Chaturthi
         """
-        return self._add_hindu_calendar_holiday(
-            name, self._hindu_calendar.ganesh_chaturthi_date(self._year)
-        )
+        pass
 
     def _add_gau_krida(self, name) -> date | None:
         """
@@ -157,9 +130,7 @@ class HinduCalendarHolidays(EasternCalendarHolidays):
 
         Gau Krida, is celebrated the day after Diwali to honor cows.
         """
-        return self._add_hindu_calendar_holiday(
-            name, self._hindu_calendar.govardhan_puja_date(self._year), days_delta=-1
-        )
+        pass
 
     def _add_govardhan_puja(self, name) -> date | None:
         """
@@ -169,9 +140,7 @@ class HinduCalendarHolidays(EasternCalendarHolidays):
         to honor Lord Krishna. It falls on the first lunar day of the Hindu month of Kartika.
         https://en.wikipedia.org/wiki/Govardhan_Puja
         """
-        return self._add_hindu_calendar_holiday(
-            name, self._hindu_calendar.govardhan_puja_date(self._year)
-        )
+        pass
 
     def _add_gudi_padwa(self, name) -> date | None:
         """
@@ -188,9 +157,7 @@ class HinduCalendarHolidays(EasternCalendarHolidays):
             * https://en.wikipedia.org/wiki/Gudi_Padwa
             * https://en.wikipedia.org/wiki/Ugadi
         """
-        return self._add_hindu_calendar_holiday(
-            name, self._hindu_calendar.gudi_padwa_date(self._year)
-        )
+        pass
 
     def _add_guru_gobind_singh_jayanti(self, name) -> set[date]:
         """
@@ -200,9 +167,7 @@ class HinduCalendarHolidays(EasternCalendarHolidays):
         Guru Gobind Singh, the tenth Sikh Guru. It follows the Nanakshahi calendar.
         https://en.wikipedia.org/wiki/Guru_Gobind_Singh
         """
-        return self._add_hindu_calendar_holiday_set(
-            name, self._hindu_calendar.guru_gobind_singh_jayanti_date(self._year)
-        )
+        pass
 
     def _add_guru_nanak_jayanti(self, name) -> date | None:
         """
@@ -213,9 +178,7 @@ class HinduCalendarHolidays(EasternCalendarHolidays):
         Kartik (October-November).
         https://en.wikipedia.org/wiki/Guru_Nanak_Gurpurab
         """
-        return self._add_hindu_calendar_holiday(
-            name, self._hindu_calendar.guru_nanak_jayanti_date(self._year)
-        )
+        pass
 
     def _add_gyalpo_losar(self, name) -> date | None:
         """
@@ -226,9 +189,7 @@ class HinduCalendarHolidays(EasternCalendarHolidays):
         Tibetan lunar calendar, typically in February or March.
         https://en.wikipedia.org/wiki/Gyalpo_Losar
         """
-        return self._add_hindu_calendar_holiday(
-            name, self._hindu_calendar.gyalpo_losar_date(self._year)
-        )
+        pass
 
     def _add_nepal_holi(self, name) -> date | None:
         """
@@ -239,9 +200,7 @@ class HinduCalendarHolidays(EasternCalendarHolidays):
         Hindu month of Phalguna (February/March).
         https://en.wikipedia.org/wiki/Holi
         """
-        return self._add_hindu_calendar_holiday(
-            name, self._hindu_calendar.holi_date(self._year), days_delta=-1
-        )
+        pass
 
     def _add_holi(self, name) -> date | None:
         """
@@ -252,7 +211,7 @@ class HinduCalendarHolidays(EasternCalendarHolidays):
         Hindu month of Phalguna (February/March).
         https://en.wikipedia.org/wiki/Holi
         """
-        return self._add_hindu_calendar_holiday(name, self._hindu_calendar.holi_date(self._year))
+        pass
 
     def _add_janmashtami(self, name) -> date | None:
         """
@@ -262,9 +221,7 @@ class HinduCalendarHolidays(EasternCalendarHolidays):
         It falls on the eighth day of the Hindu month of Bhadrapada (August/September).
         https://en.wikipedia.org/wiki/Krishna_Janmashtami
         """
-        return self._add_hindu_calendar_holiday(
-            name, self._hindu_calendar.janmashtami_date(self._year)
-        )
+        pass
 
     def _add_maha_saptami(self, name) -> date | None:
         """
@@ -274,9 +231,7 @@ class HinduCalendarHolidays(EasternCalendarHolidays):
         It is observed in Ashvin (September-October).
         https://en.wikipedia.org/wiki/Navaratri
         """
-        return self._add_hindu_calendar_holiday(
-            name, self._hindu_calendar.maha_ashtami_date(self._year), days_delta=-1
-        )
+        pass
 
     def _add_maha_ashtami(self, name) -> date | None:
         """
@@ -286,9 +241,7 @@ class HinduCalendarHolidays(EasternCalendarHolidays):
         It is observed in Ashvin (September-October).
         https://en.wikipedia.org/wiki/Navaratri
         """
-        return self._add_hindu_calendar_holiday(
-            name, self._hindu_calendar.maha_ashtami_date(self._year)
-        )
+        pass
 
     def _add_maha_navami(self, name) -> date | None:
         """
@@ -298,9 +251,7 @@ class HinduCalendarHolidays(EasternCalendarHolidays):
         It is observed in Ashvin (September-October).
         https://en.wikipedia.org/wiki/Navaratri
         """
-        return self._add_hindu_calendar_holiday(
-            name, self._hindu_calendar.maha_navami_date(self._year)
-        )
+        pass
 
     def _add_maha_shivaratri(self, name) -> date | None:
         """
@@ -310,9 +261,7 @@ class HinduCalendarHolidays(EasternCalendarHolidays):
         on the 14th night of the Hindu month of Phalguna (February/March).
         https://en.wikipedia.org/wiki/Maha_Shivaratri
         """
-        return self._add_hindu_calendar_holiday(
-            name, self._hindu_calendar.maha_shivaratri_date(self._year)
-        )
+        pass
 
     def _add_maharana_pratap_jayanti(self, name) -> date | None:
         """
@@ -322,9 +271,7 @@ class HinduCalendarHolidays(EasternCalendarHolidays):
         It falls on the third day of the Shukla Paksha of the month of Jyeshtha.
         https://en.wikipedia.org/wiki/Maharana_Pratap
         """
-        return self._add_hindu_calendar_holiday(
-            name, self._hindu_calendar.maharana_pratap_jayanti_date(self._year)
-        )
+        pass
 
     def _add_mahavir_jayanti(self, name) -> date | None:
         """
@@ -334,9 +281,7 @@ class HinduCalendarHolidays(EasternCalendarHolidays):
         Tirthankara of Jainism. It falls on the 13th day of Chaitra (March-April).
         https://en.wikipedia.org/wiki/Mahavir_Jayanti
         """
-        return self._add_hindu_calendar_holiday(
-            name, self._hindu_calendar.mahavir_jayanti_date(self._year)
-        )
+        pass
 
     def _add_makar_sankranti(self, name) -> date | None:
         """
@@ -346,9 +291,7 @@ class HinduCalendarHolidays(EasternCalendarHolidays):
         into Capricorn (Makar). It is celebrated on January 14th or 15th every year.
         https://en.wikipedia.org/wiki/Makar_Sankranti
         """
-        return self._add_hindu_calendar_holiday(
-            name, self._hindu_calendar.makar_sankranti_date(self._year)
-        )
+        pass
 
     def _add_onam(self, name) -> date | None:
         """
@@ -358,7 +301,7 @@ class HinduCalendarHolidays(EasternCalendarHolidays):
         King Mahabali. It falls in the month of Chingam (August-September).
         https://en.wikipedia.org/wiki/Onam
         """
-        return self._add_hindu_calendar_holiday(name, self._hindu_calendar.onam_date(self._year))
+        pass
 
     def _add_papankusha_ekadashi(self, name) -> date | None:
         """
@@ -368,9 +311,7 @@ class HinduCalendarHolidays(EasternCalendarHolidays):
         Ashwin (September-October).
         https://en.wikipedia.org/wiki/Ekadashi
         """
-        return self._add_hindu_calendar_holiday(
-            name, self._hindu_calendar.dussehra_date(self._year), days_delta=+1
-        )
+        pass
 
     def _add_papankusha_duwadashi(self, name) -> date | None:
         """
@@ -379,9 +320,7 @@ class HinduCalendarHolidays(EasternCalendarHolidays):
         Papankusha Duwadashi is a Hindu festival which occurs next day of Papankusha Ekadashi.
         https://en.wikipedia.org/wiki/Ekadashi
         """
-        return self._add_hindu_calendar_holiday(
-            name, self._hindu_calendar.dussehra_date(self._year), days_delta=+2
-        )
+        pass
 
     def _add_pongal(self, name) -> date | None:
         """
@@ -393,7 +332,7 @@ class HinduCalendarHolidays(EasternCalendarHolidays):
         The festival is dedicated to the Sun God and marks a season of prosperity and abundance.
         https://en.wikipedia.org/wiki/Pongal_(festival)
         """
-        return self._add_hindu_calendar_holiday(name, self._hindu_calendar.pongal_date(self._year))
+        pass
 
     def _add_raksha_bandhan(self, name) -> date | None:
         """
@@ -404,9 +343,7 @@ class HinduCalendarHolidays(EasternCalendarHolidays):
         of Shravana (July/August).
         https://en.wikipedia.org/wiki/Raksha_Bandhan
         """
-        return self._add_hindu_calendar_holiday(
-            name, self._hindu_calendar.raksha_bandhan_date(self._year)
-        )
+        pass
 
     def _add_ram_navami(self, name) -> date | None:
         """
@@ -416,9 +353,7 @@ class HinduCalendarHolidays(EasternCalendarHolidays):
         It is observed on the ninth day of the Hindu month of Chaitra (March/April).
         https://en.wikipedia.org/wiki/Rama_Navami
         """
-        return self._add_hindu_calendar_holiday(
-            name, self._hindu_calendar.ram_navami_date(self._year)
-        )
+        pass
 
     def _add_sharad_navratri(self, name) -> date | None:
         """
@@ -429,9 +364,7 @@ class HinduCalendarHolidays(EasternCalendarHolidays):
         (September/October).
         https://en.wikipedia.org/wiki/Navratri
         """
-        return self._add_hindu_calendar_holiday(
-            name, self._hindu_calendar.sharad_navratri_date(self._year)
-        )
+        pass
 
     def _add_sonam_losar(self, name) -> date | None:
         """
@@ -442,9 +375,7 @@ class HinduCalendarHolidays(EasternCalendarHolidays):
         January or February.
         https://en.wikipedia.org/wiki/Sonam_Lhosar
         """
-        return self._add_hindu_calendar_holiday(
-            name, self._hindu_calendar.sonam_losar_date(self._year)
-        )
+        pass
 
     def _add_tamu_losar(self, name) -> date | None:
         """
@@ -454,9 +385,7 @@ class HinduCalendarHolidays(EasternCalendarHolidays):
         It is traditionally celebrated on December 30th each year.
         https://en.wikipedia.org/wiki/Tamu_Lhosar
         """
-        return self._add_hindu_calendar_holiday(
-            name, self._hindu_calendar.tamu_losar_date(self._year)
-        )
+        pass
 
     def _add_thaipusam(self, name) -> date | None:
         """
@@ -466,9 +395,7 @@ class HinduCalendarHolidays(EasternCalendarHolidays):
         of the Tamil month of Thai (January/February).
         https://en.wikipedia.org/wiki/Thaipusam
         """
-        return self._add_hindu_calendar_holiday(
-            name, self._hindu_calendar.thaipusam_date(self._year)
-        )
+        pass
 
     def _add_thiruvalluvar_day(self, name) -> date | None:
         """
@@ -482,9 +409,7 @@ class HinduCalendarHolidays(EasternCalendarHolidays):
         https://en.wikipedia.org/wiki/Thiruvalluvar_Day
         https://en.wikipedia.org/wiki/Pongal_(festival)#Mattu_Pongal
         """
-        return self._add_hindu_calendar_holiday(
-            name, self._hindu_calendar.pongal_date(self._year), days_delta=+1
-        )
+        pass
 
     def _add_uzhavar_thirunal(self, name) -> date | None:
         """
@@ -496,9 +421,7 @@ class HinduCalendarHolidays(EasternCalendarHolidays):
         falls on January 16th or 17th each year.
         https://en.wikipedia.org/wiki/Pongal_(festival)#Uzhavar_Thirunal
         """
-        return self._add_hindu_calendar_holiday(
-            name, self._hindu_calendar.pongal_date(self._year), days_delta=+2
-        )
+        pass
 
     def _add_vaisakhi(self, name) -> date | None:
         """
@@ -508,9 +431,7 @@ class HinduCalendarHolidays(EasternCalendarHolidays):
         founding of the Khalsa. It falls on April 13 or 14.
         https://en.wikipedia.org/wiki/Vaisakhi
         """
-        return self._add_hindu_calendar_holiday(
-            name, self._hindu_calendar.vaisakhi_date(self._year)
-        )
+        pass
 
     def _add_parsi_new_year(self, name: str) -> None:
         """
@@ -523,6 +444,4 @@ class HinduCalendarHolidays(EasternCalendarHolidays):
         https://zanc.org/zcal/zcal.html
         https://www.calendarr.com/india/parsi-new-year-history-and-celebration/
         """
-        leaps = (self._year - 1972) // 4
-        dt = _timedelta(date(self._year, AUG, 28), -leaps)
-        self._add_holiday(name, dt)
+        pass

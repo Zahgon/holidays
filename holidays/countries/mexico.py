@@ -36,53 +36,6 @@ class Mexico(HolidayBase, ChristianHolidays, InternationalHolidays):
         InternationalHolidays.__init__(self)
         super().__init__(*args, **kwargs)
 
-    def _populate_public_holidays(self):
-        # New Year's Day.
-        self._add_new_years_day(tr("Año Nuevo"))
-
-        if self._year >= 1917:
-            # Constitution Day.
-            name = tr("Día de la Constitución")
-            if self._year >= 2006:
-                self._add_holiday_1st_mon_of_feb(name)
-            else:
-                self._add_holiday_feb_5(name)
-
-        if self._year >= 1917:
-            # Benito Juárez's birthday.
-            name = tr("Natalicio de Benito Juárez")
-            # no 2006 due to celebration of the 200th anniversary
-            # of Benito Juárez in 2006
-            if self._year >= 2007:
-                self._add_holiday_3rd_mon_of_mar(name)
-            else:
-                self._add_holiday_mar_21(name)
-
-        if self._year >= 1923:
-            # Labor Day.
-            self._add_labor_day(tr("Día del Trabajo"))
-
-        # Independence Day.
-        self._add_holiday_sep_16(tr("Día de la Independencia"))
-
-        if self._year >= 1917:
-            # Revolution Day.
-            name = tr("Día de la Revolución")
-            if self._year >= 2006:
-                self._add_holiday_3rd_mon_of_nov(name)
-            else:
-                self._add_holiday_nov_20(name)
-
-        if self._year >= 1970 and (self._year - 1970) % 6 == 0:
-            # Change of Federal Government.
-            name = tr("Transmisión del Poder Ejecutivo Federal")
-            if self._year >= 2024:
-                self._add_holiday_oct_1(name)
-            else:
-                self._add_holiday_dec_1(name)
-
-        # Christmas Day.
-        self._add_christmas_day(tr("Navidad"))
 
 
 class MX(Mexico):

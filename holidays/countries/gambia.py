@@ -54,62 +54,6 @@ class Gambia(ObservedHolidayBase, ChristianHolidays, InternationalHolidays, Isla
         kwargs.setdefault("observed_since", 2021)
         super().__init__(*args, **kwargs)
 
-    def _populate_public_holidays(self):
-        # New Year's Day.
-        self._add_observed(self._add_new_years_day(tr("New Year's Day")))
-
-        # Independence Day.
-        self._add_observed(self._add_holiday_feb_18(tr("Independence Day")))
-
-        # Good Friday.
-        self._add_good_friday(tr("Good Friday"))
-
-        # Easter Monday.
-        self._add_easter_monday(tr("Easter Monday"))
-
-        # Labor Day.
-        self._add_observed(self._add_labor_day(tr("Labour Day")))
-
-        # Africa Liberation Day.
-        self._add_observed(self._add_africa_day(tr("Africa Liberation Day")))
-
-        # July 22 Revolution Day.
-        self._add_observed(self._add_holiday_jul_22(tr("July 22 Revolution Day")))
-
-        # Assumption Day.
-        self._add_observed(self._add_assumption_of_mary_day(tr("Feast of the Assumption")))
-
-        # Christmas Day.
-        self._add_christmas_day(tr("Christmas Day"))
-
-        # Boxing Day.
-        self._add_observed(self._add_christmas_day_two(tr("Boxing Day")))
-
-        # Ashura.
-        for dt in self._add_ashura_day(tr("Yawmul Ashura")):
-            self._add_observed(dt)
-
-        # Prophet's Birthday.
-        for dt in self._add_mawlid_day(tr("Mawlid Nabi")):
-            self._add_observed(dt)
-
-        # Laylat al-Qadr.
-        for dt in self._add_laylat_al_qadr_day(tr("Lialat-Ul-Qadr")):
-            self._add_observed(dt)
-
-        # Eid al-Fitr.
-        name = tr("Koriteh")
-        self._add_eid_al_fitr_day(name)
-        if self._year >= 2021:
-            for dt in self._add_eid_al_fitr_day_two(name):
-                self._add_observed(dt)
-
-        # Eid al-Adha.
-        name = tr("Tobaski")
-        self._add_eid_al_adha_day(name)
-        if self._year >= 2021:
-            for dt in self._add_eid_al_adha_day_two(name):
-                self._add_observed(dt)
 
 
 class GM(Gambia):

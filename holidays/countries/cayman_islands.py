@@ -51,64 +51,6 @@ class CaymanIslands(ObservedHolidayBase, ChristianHolidays, InternationalHoliday
         kwargs.setdefault("observed_rule", SAT_SUN_TO_NEXT_MON)
         super().__init__(*args, **kwargs)
 
-    def _populate_public_holidays(self):
-        # New Year's Day.
-        self._add_observed(self._add_new_years_day(tr("New Year's Day")))
-
-        # National Heroes Day.
-        self._add_holiday_4th_mon_of_jan(tr("National Heroes Day"))
-
-        # Ash Wednesday.
-        self._add_ash_wednesday(tr("Ash Wednesday"))
-
-        # Good Friday.
-        self._add_good_friday(tr("Good Friday"))
-
-        # Easter Monday.
-        self._add_easter_monday(tr("Easter Monday"))
-
-        if self._year >= 2024:
-            # Emancipation Day.
-            self._add_holiday_1st_mon_of_may(tr("Emancipation Day"))
-
-        # Discovery Day.
-        self._add_holiday_3rd_mon_of_may(tr("Discovery Day"))
-
-        if self._year <= 2022:
-            queens_birthday_dates = {
-                2007: (JUN, 18),
-                2012: (JUN, 18),
-                2013: (JUN, 17),
-                2017: (JUN, 19),
-                2022: (JUN, 6),
-            }
-            # Queen's Birthday.
-            name = tr("Queen's Birthday")
-            if dt := queens_birthday_dates.get(self._year):
-                self._add_holiday(name, dt)
-            else:
-                self._add_holiday_2_days_past_2nd_sat_of_jun(name)
-        else:
-            # King's Birthday.
-            self._add_holiday_2_days_past_3rd_sat_of_jun(tr("King's Birthday"))
-
-        # Constitution Day.
-        self._add_holiday_1st_mon_of_jul(tr("Constitution Day"))
-
-        # Remembrance Day.
-        self._add_holiday_2nd_mon_of_nov(tr("Remembrance Day"))
-
-        self._add_observed(
-            # Christmas Day.
-            self._add_christmas_day(tr("Christmas Day")),
-            rule=SAT_SUN_TO_NEXT_MON_TUE,
-        )
-
-        self._add_observed(
-            # Boxing Day.
-            self._add_christmas_day_two(tr("Boxing Day")),
-            rule=SAT_SUN_TO_NEXT_MON_TUE,
-        )
 
 
 class KY(CaymanIslands):

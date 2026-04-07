@@ -46,66 +46,6 @@ class Seychelles(ObservedHolidayBase, ChristianHolidays, InternationalHolidays, 
         kwargs.setdefault("observed_rule", SUN_TO_NEXT_MON)
         super().__init__(*args, **kwargs)
 
-    def _populate_public_holidays(self):
-        # New Year's Day.
-        self._add_new_years_day(tr("New Year's Day"))
-
-        # New Year Holiday.
-        self._add_observed(self._add_new_years_day_two(tr("New Year Holiday")))
-
-        # Good Friday.
-        self._add_good_friday(tr("Good Friday"))
-
-        # Easter Saturday.
-        self._add_holy_saturday(tr("Easter Saturday"))
-
-        if self._year >= 2017:
-            # Easter Monday.
-            self._add_easter_monday(tr("Easter Monday"))
-
-        # Labor Day.
-        self._add_observed(self._add_labor_day(tr("Labour Day")))
-
-        # Corpus Christi.
-        self._add_corpus_christi_day(tr("The Fete Dieu"))
-
-        if self._year <= 2016:
-            # Liberation Day.
-            self._add_observed(self._add_holiday_jun_5(tr("Liberation Day")))
-
-        self._add_observed(
-            self._add_holiday_jun_18(
-                # National Day.
-                tr("National Day")
-                if self._year <= 2014
-                # Constitution Day.
-                else tr("Constitution Day")
-            )
-        )
-
-        self._add_observed(
-            self._add_holiday_jun_29(
-                # Independence Day.
-                tr("Independence Day")
-                if self._year <= 2014
-                # Independence (National) Day.
-                else tr("Independence (National) Day")
-            )
-        )
-
-        # Assumption Day.
-        self._add_observed(self._add_assumption_of_mary_day(tr("Assumption Day")))
-
-        # All Saints' Day.
-        self._add_observed(self._add_all_saints_day(tr("All Saints Day")))
-
-        self._add_observed(
-            # Immaculate Conception.
-            self._add_immaculate_conception_day(tr("The Feast of the Immaculate Conception"))
-        )
-
-        # Christmas Day.
-        self._add_observed(self._add_christmas_day(tr("Christmas Day")))
 
 
 class SC(Seychelles):

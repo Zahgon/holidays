@@ -71,88 +71,11 @@ class Montenegro(
         kwargs.setdefault("observed_rule", SUN_TO_NEXT_MON)
         super().__init__(*args, **kwargs)
 
-    def _populate_public_holidays(self):
-        # New Year's Day.
-        name = tr("Nova godina")
-        self._add_observed(self._add_new_years_day(name), rule=SUN_TO_NEXT_TUE)
-        self._add_observed(self._add_new_years_day_two(name))
 
-        # Labor Day.
-        name = tr("Praznik rada")
-        self._add_observed(self._add_labor_day(name), rule=SUN_TO_NEXT_TUE)
-        self._add_observed(self._add_labor_day_two(name))
 
-        # Independence Day.
-        name = tr("Dan nezavisnosti")
-        self._add_observed(self._add_holiday_may_21(name), rule=SUN_TO_NEXT_TUE)
-        self._add_observed(self._add_holiday_may_22(name))
 
-        # Statehood Day.
-        name = tr("Dan državnosti")
-        self._add_observed(self._add_holiday_jul_13(name), rule=SUN_TO_NEXT_TUE)
-        self._add_observed(self._add_holiday_jul_14(name))
 
-        if self._year >= 2022:
-            # Njegos Day.
-            self._add_observed(self._add_holiday_nov_13(tr("Njegošev dan")))
 
-    def _populate_catholic_holidays(self):
-        # Good Friday.
-        self._add_good_friday(tr("Veliki petak"), GREGORIAN_CALENDAR)
-
-        # Easter.
-        self._add_easter_monday(tr("Uskrs"), GREGORIAN_CALENDAR)
-
-        # All Saints' Day.
-        self._add_all_saints_day(tr("Svi Sveti"))
-
-        # Christmas Eve.
-        self._add_christmas_eve(tr("Badnji dan"), GREGORIAN_CALENDAR)
-
-        # Christmas.
-        name = tr("Božić")
-        self._add_christmas_day(name, GREGORIAN_CALENDAR)
-        self._add_christmas_day_two(name, GREGORIAN_CALENDAR)
-
-    def _populate_hebrew_holidays(self):
-        # Pesach.
-        self._add_passover(tr("Pasha"), range(2))
-
-        # Yom Kippur.
-        self._add_yom_kippur(tr("Jom Kipur"), range(2))
-
-    def _populate_islamic_holidays(self):
-        # Eid al-Fitr.
-        name = tr("Ramazanski bajram")
-        self._add_eid_al_fitr_day(name)
-        self._add_eid_al_fitr_day_two(name)
-        self._add_eid_al_fitr_day_three(name)
-
-        # Eid al-Adha.
-        name = tr("Kurbanski bajram")
-        self._add_eid_al_adha_day(name)
-        self._add_eid_al_adha_day_two(name)
-        self._add_eid_al_adha_day_three(name)
-
-    def _populate_orthodox_holidays(self):
-        # Good Friday.
-        self._add_good_friday(tr("Veliki petak"))
-
-        # Easter.
-        self._add_easter_monday(tr("Uskrs"))
-
-        # Christmas Eve.
-        self._add_christmas_eve(tr("Badnji dan"))
-
-        # Christmas.
-        name = tr("Božić")
-        self._add_christmas_day(name)
-        self._add_christmas_day_two(name)
-
-    def _populate_workday_holidays(self):
-        if self._year >= 2022:
-            # Ecological State Day.
-            self._add_holiday_sep_20(tr("Dan Ekološke države"))
 
 
 class ME(Montenegro):

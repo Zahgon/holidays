@@ -48,54 +48,6 @@ class Tajikistan(HolidayBase, InternationalHolidays, IslamicHolidays):
         )
         super().__init__(*args, **kwargs)
 
-    def _populate_public_holidays(self):
-        # New Year's Day.
-        self._add_new_years_day(tr("Соли Нав"))
-
-        # Mother's Day.
-        self._add_holiday_mar_8(tr("Рӯзи Модар"))
-
-        # International Nowruz Day.
-        name = tr("Иди байналмилалии Наврӯз")
-        self._add_holiday_mar_21(name)
-        self._add_holiday_mar_22(name)
-
-        # Established by Law #13 from May 3, 2002.
-        if self._year >= 2003:
-            self._add_holiday_mar_23(name)
-
-        # Established by Law #146 from Dec 28, 2005.
-        if self._year >= 2006:
-            self._add_holiday_mar_24(name)
-
-        # Abolished by Law #1390 from Feb 24, 2017.
-        if self._year <= 2016:
-            # International Workers' Solidarity Day.
-            self._add_labor_day(tr("Рӯзи байналхалқии якдилии меҳнаткашон"))
-
-        self._add_world_war_two_victory_day(
-            # Victory Day.
-            tr("Рӯзи Ғалаба дар Ҷанги Бузурги Ватанӣ"),
-            is_western=False,
-        )
-
-        # Established by Law #628 from May 22, 1998.
-        if self._year >= 1998:
-            # Day of National Unity.
-            self._add_holiday_jun_27(tr("Рӯзи Ваҳдати миллӣ"))
-
-        # Independence Day.
-        self._add_holiday_sep_9(tr("Рӯзи Истиқлолияти давлатии Ҷумҳурии Тоҷикистон"))
-
-        if self._year >= 1994:
-            # Constitution Day.
-            self._add_holiday_nov_6(tr("Рӯзи Конститутсияи Ҷумҳурии Тоҷикистон"))
-
-        # Eid al-Fitr.
-        self._add_eid_al_fitr_day(tr("Рӯзи иди Рамазон"))
-
-        # Eid al-Adha.
-        self._add_eid_al_adha_day(tr("Рӯзи иди Қурбон"))
 
 
 class TJ(Tajikistan):

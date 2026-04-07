@@ -97,94 +97,15 @@ class SolomonIslands(
         kwargs.setdefault("observed_rule", SUN_TO_NEXT_MON + SAT_TO_PREV_FRI)
         super().__init__(*args, **kwargs)
 
-    def _populate_public_holidays(self):
-        # New Year's Day.
-        name = "New Year's Day"
-        self._add_observed(self._add_new_years_day(name))
-        self._add_observed(self._next_year_new_years_day, name=name, rule=SAT_TO_PREV_FRI)
 
-        # Good Friday.
-        self._add_good_friday("Good Friday")
 
-        # Holy Saturday.
-        self._add_holy_saturday("Holy Saturday")
 
-        # Easter Monday.
-        self._add_easter_monday("Easter Monday")
 
-        # Whit Monday.
-        self._add_whit_monday("Whit Monday")
 
-        name = (
-            # King's Birthday.
-            "King's Birthday"
-            if self._year >= 2023
-            # Queen's Birthday.
-            else "Queen's Birthday"
-        )
-        sovereign_birthday_dates = {
-            2022: (JUN, 3),
-            2025: (JUN, 13),
-        }
-        if dt := sovereign_birthday_dates.get(self._year):
-            self._add_holiday(name, dt)
-        elif self._year == 2024:
-            self._add_observed(self._add_holiday_3rd_sat_of_jun(name))
-        elif self._year >= 2023:
-            self._add_holiday_1_day_prior_3rd_sat_of_jun(name)
-        else:
-            self._add_observed(self._add_holiday_2nd_sat_of_jun(name))
 
-        # Independence Day.
-        self._add_observed(self._add_holiday_jul_7("Independence Day"))
 
-        self._add_observed(
-            # Christmas Day.
-            self._add_christmas_day("Christmas Day"),
-            rule=SAT_SUN_TO_NEXT_MON_TUE,
-        )
 
-        self._add_observed(
-            # National Day of Thanksgiving.
-            self._add_christmas_day_two("National Day of Thanksgiving"),
-            rule=SAT_SUN_TO_NEXT_MON_TUE,
-        )
 
-    def _populate_subdiv_ce_public_holidays(self):
-        # Central Province Day.
-        self._add_observed(self._add_holiday_jun_29("Central Province Day"))
-
-    def _populate_subdiv_ch_public_holidays(self):
-        # Choiseul Province Day.
-        self._add_observed(self._add_holiday_feb_25("Choiseul Province Day"))
-
-    def _populate_subdiv_gu_public_holidays(self):
-        # Guadalcanal Province Day.
-        self._add_observed(self._add_holiday_aug_1("Guadalcanal Province Day"))
-
-    def _populate_subdiv_is_public_holidays(self):
-        # Isabel Province Day.
-        self._add_observed(self._add_holiday_jun_2("Isabel Province Day"))
-
-    def _populate_subdiv_mk_public_holidays(self):
-        # Makira-Ulawa Province Day.
-        self._add_observed(self._add_holiday_aug_3("Makira-Ulawa Province Day"))
-
-    def _populate_subdiv_ml_public_holidays(self):
-        # Malaita Province Day.
-        self._add_observed(self._add_holiday_aug_15("Malaita Province Day"))
-
-    def _populate_subdiv_rb_public_holidays(self):
-        # Rennell and Bellona Province Day.
-        self._add_observed(self._add_holiday_jul_20("Rennell and Bellona Province Day"))
-
-    def _populate_subdiv_te_public_holidays(self):
-        # Temotu Province Day.
-        self._add_observed(self._add_holiday_jun_8("Temotu Province Day"))
-
-    def _populate_subdiv_we_public_holidays(self):
-        # Western Province Day.
-        self._add_observed(self._add_holiday_dec_7("Western Province Day"))
 
 
 class SB(SolomonIslands):

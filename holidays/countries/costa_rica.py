@@ -49,75 +49,7 @@ class CostaRica(ObservedHolidayBase, ChristianHolidays, InternationalHolidays):
         kwargs.setdefault("observed_rule", ALL_TO_NEAREST_MON_LATAM)
         super().__init__(*args, **kwargs)
 
-    def _populate_public_holidays(self):
-        # New Year's Day.
-        self._add_new_years_day(tr("Año Nuevo"))
 
-        # Maundy Thursday.
-        self._add_holy_thursday(tr("Jueves Santo"))
-
-        # Good Friday.
-        self._add_good_friday(tr("Viernes Santo"))
-
-        # Juan Santamaría Day.
-        apr_11 = self._add_holiday_apr_11(tr("Día de Juan Santamaría"))
-        if 2006 <= self._year <= 2010:
-            self._move_holiday(apr_11, rule=WORKDAY_TO_NEXT_MON)
-        elif self._year in {2023, 2024}:
-            self._move_holiday(apr_11)
-
-        # International Labor Day.
-        dt = self._add_labor_day(tr("Día Internacional del Trabajo"))
-        if self._year == 2021:
-            self._move_holiday(dt)
-
-        # Annexation of the Party of Nicoya to Costa Rica.
-        jul_25 = self._add_holiday_jul_25(tr("Anexión del Partido de Nicoya a Costa Rica"))
-        if 2005 <= self._year <= 2008:
-            self._move_holiday(jul_25, rule=WORKDAY_TO_NEXT_MON)
-        elif 2020 <= self._year <= 2024:
-            self._move_holiday(jul_25)
-
-        # Mother's Day.
-        dt = self._add_assumption_of_mary_day(tr("Día de la Madre"))
-        if 2005 <= self._year <= 2007:
-            self._move_holiday(dt, rule=WORKDAY_TO_NEXT_MON)
-        elif self._year in {2020, 2023, 2024}:
-            self._move_holiday(dt)
-
-        # Independence Day.
-        sep_15 = self._add_holiday_sep_15(tr("Día de la Independencia"))
-        if self._year in {2020, 2021, 2022}:
-            self._move_holiday(sep_15)
-
-        if self._year <= 2019:
-            self._move_holiday(
-                # Cultures Day.
-                self._add_columbus_day(tr("Día de las Culturas")),
-                rule=WORKDAY_TO_NEXT_MON,
-            )
-
-        # Christmas Day.
-        self._add_christmas_day(tr("Navidad"))
-
-    def _populate_optional_holidays(self):
-        # Feast of Our Lady of the Angels.
-        self._add_holiday_aug_2(tr("Fiesta de Nuestra Señora de los Ángeles"))
-
-        if self._year >= 2021:
-            aug_31 = self._add_holiday_aug_31(
-                # Day of the Black Person and Afro-Costa Rican Culture.
-                tr("Día de la Persona Negra y la Cultura Afrocostarricense")
-            )
-            if self._year in {2021, 2022, 2023}:
-                # Move to next Sunday.
-                self._move_holiday(aug_31, rule=ALL_TO_NEXT_SUN)
-
-        if self._year >= 2020:
-            # Army Abolition Day.
-            dec_1 = self._add_holiday_dec_1(tr("Día de la Abolición del Ejército"))
-            if self._year in {2020, 2021, 2022}:
-                self._move_holiday(dec_1)
 
 
 class CR(CostaRica):

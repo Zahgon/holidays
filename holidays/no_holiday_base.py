@@ -18,4 +18,4 @@ class NoHolidayBase(HolidayBase):
 
     def _populate(self, year: int) -> None:
         """No holidays."""
-        return None
+        pass

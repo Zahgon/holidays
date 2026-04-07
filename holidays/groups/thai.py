@@ -36,10 +36,7 @@ class ThaiCalendarHolidays:
 
         https://en.wikipedia.org/wiki/Asalha_Puja
         """
-
-        return self._add_thai_calendar_holiday(
-            name, self._thai_calendar.asarnha_bucha_date(self._year)
-        )
+        pass
 
     def _add_boun_haw_khao_padapdin(self, name) -> date | None:
         """
@@ -50,10 +47,7 @@ class ThaiCalendarHolidays:
 
         https://web.archive.org/web/20250415072547/https://www.timsthailand.com/boon-khao-pradap-din/
         """
-
-        return self._add_thai_calendar_holiday(
-            name, self._thai_calendar.boun_haw_khao_padapdin_date(self._year)
-        )
+        pass
 
     def _add_boun_haw_khao_salark(self, name) -> date | None:
         """
@@ -64,10 +58,7 @@ class ThaiCalendarHolidays:
 
         https://web.archive.org/web/20250414145714/https://www.timsthailand.com/boon-khao-sak/
         """
-
-        return self._add_thai_calendar_holiday(
-            name, self._thai_calendar.boun_haw_khao_salark_date(self._year)
-        )
+        pass
 
     def _add_boun_suang_heua(self, name) -> date | None:
         """
@@ -78,10 +69,7 @@ class ThaiCalendarHolidays:
 
         https://web.archive.org/web/20250413191357/https://sonasia-holiday.com/sonabee/laos-boat-racing-festival
         """
-
-        return self._add_thai_calendar_holiday(
-            name, self._thai_calendar.boun_suang_heua_date(self._year)
-        )
+        pass
 
     def _add_khao_phansa(self, name) -> date | None:
         """
@@ -92,10 +80,7 @@ class ThaiCalendarHolidays:
 
         https://en.wikipedia.org/wiki/Vassa
         """
-
-        return self._add_thai_calendar_holiday(
-            name, self._thai_calendar.khao_phansa_date(self._year)
-        )
+        pass
 
     def _add_loy_krathong(self, name) -> date | None:
         """
@@ -108,10 +93,7 @@ class ThaiCalendarHolidays:
         https://en.wikipedia.org/wiki/Loy_Krathong
         https://en.wikipedia.org/wiki/Bon_Om_Touk
         """
-
-        return self._add_thai_calendar_holiday(
-            name, self._thai_calendar.loy_krathong_date(self._year)
-        )
+        pass
 
     def _add_makha_bucha(self, name, calendar=None) -> date | None:
         """
@@ -125,11 +107,7 @@ class ThaiCalendarHolidays:
 
         https://en.wikipedia.org/wiki/Māgha_Pūjā
         """
-        calendar = calendar or self.__calendar
-
-        return self._add_thai_calendar_holiday(
-            name, self._thai_calendar.makha_bucha_date(self._year, calendar)
-        )
+        pass
 
     def _add_ok_phansa(self, name) -> date | None:
         """
@@ -140,10 +118,7 @@ class ThaiCalendarHolidays:
 
         https://en.wikipedia.org/wiki/Pavarana
         """
-
-        return self._add_thai_calendar_holiday(
-            name, self._thai_calendar.ok_phansa_date(self._year)
-        )
+        pass
 
     def _add_pchum_ben(self, name) -> date | None:
         """
@@ -155,10 +130,7 @@ class ThaiCalendarHolidays:
 
         https://en.wikipedia.org/wiki/Pchum_Ben
         """
-
-        return self._add_thai_calendar_holiday(
-            name, self._thai_calendar.pchum_ben_date(self._year)
-        )
+        pass
 
     def _add_preah_neangkoal(self, name) -> date | None:
         """
@@ -169,10 +141,7 @@ class ThaiCalendarHolidays:
 
         https://en.wikipedia.org/wiki/Royal_Ploughing_Ceremony
         """
-
-        return self._add_thai_calendar_holiday(
-            name, self._thai_calendar.preah_neangkoal_date(self._year)
-        )
+        pass
 
     def _add_thai_calendar_holiday(self, name, dt) -> date | None:
         """
@@ -180,10 +149,7 @@ class ThaiCalendarHolidays:
 
         If the result from `_ThaiLunisolar` is none then no holidays added.
         """
-        if dt is None:
-            return None
-
-        return self._add_holiday(name, dt)
+        pass
 
     def _add_visakha_bucha(self, name, calendar=None) -> date | None:
         """
@@ -198,8 +164,4 @@ class ThaiCalendarHolidays:
 
         https://en.wikipedia.org/wiki/Vesak
         """
-        calendar = calendar or self.__calendar
-
-        return self._add_thai_calendar_holiday(
-            name, self._thai_calendar.visakha_bucha_date(self._year, calendar)
-        )
+        pass

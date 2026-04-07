@@ -38,56 +38,7 @@ class Greenland(HolidayBase, ChristianHolidays, InternationalHolidays):
         InternationalHolidays.__init__(self)
         super().__init__(*args, **kwargs)
 
-    def _populate_public_holidays(self):
-        # New Year's Day.
-        self._add_new_years_day(tr("Ukiortaaq"))
 
-        # Maundy Thursday.
-        self._add_holy_thursday(tr("Sisamanngortoq illernartoq"))
-
-        # Good Friday.
-        self._add_good_friday(tr("Tallimanngorneq tannaartoq"))
-
-        # Easter Sunday.
-        self._add_easter_sunday(tr("Poorskip ullua"))
-
-        # Easter Monday.
-        self._add_easter_monday(tr("Poorskip-aappaa"))
-
-        # Great Prayer Day.
-        self._add_holiday_26_days_past_easter(tr("Ulloq qinuffiusoq"))
-
-        # Ascension Day.
-        self._add_ascension_thursday(tr("Qilaliarfik"))
-
-        # Whit Sunday.
-        self._add_whit_sunday(tr("Piinsip ullua"))
-
-        # Whit Monday.
-        self._add_whit_monday(tr("Piinsip-aappaa"))
-
-        # Christmas Day.
-        self._add_christmas_day(tr("Juullip ullua"))
-
-        # Second Day of Christmas.
-        self._add_christmas_day_two(tr("Juullip-aappaa"))
-
-    def _populate_optional_holidays(self):
-        # Epiphany.
-        self._add_epiphany_day(tr("Kunngit pingasut ulluat"))
-
-        # International Workers' Day.
-        self._add_labor_day(tr("Sulisartut ulluat"))
-
-        if self._year >= 1983:
-            # National Day.
-            self._add_holiday_jun_21(tr("Ullortuneq"))
-
-        # Christmas Eve.
-        self._add_christmas_eve(tr("Juulliaraq"))
-
-        # New Year's Eve.
-        self._add_new_years_eve(tr("Ukiortaami"))
 
 
 class GL(Greenland):

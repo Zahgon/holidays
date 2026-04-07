@@ -56,53 +56,6 @@ class Grenada(ObservedHolidayBase, ChristianHolidays, InternationalHolidays, Sta
         kwargs.setdefault("observed_rule", SUN_TO_NEXT_MON)
         super().__init__(*args, **kwargs)
 
-    def _populate_public_holidays(self):
-        # New Year's Day.
-        self._add_observed(self._add_new_years_day(tr("New Year's Day")))
-
-        # Independence Day.
-        self._add_observed(self._add_holiday_feb_7(tr("Independence Day")))
-
-        # Good Friday.
-        self._add_good_friday(tr("Good Friday"))
-
-        # Easter Monday.
-        self._add_easter_monday(tr("Easter Monday"))
-
-        # Labor Day.
-        self._add_observed(self._add_labor_day(tr("Labour Day")))
-
-        # Whit Monday.
-        self._add_whit_monday(tr("Whit Monday"))
-
-        # Corpus Christi.
-        self._add_corpus_christi_day(tr("Corpus Christi"))
-
-        # Emancipation Day.
-        name = tr("Emancipation Day")
-        if self._year >= 2025:
-            self._add_observed(self._add_holiday_aug_1(name))
-        else:
-            self._add_holiday_1st_mon_of_aug(name)
-
-        # Carnival Monday.
-        self._add_holiday_2nd_mon_of_aug(tr("Carnival Monday"))
-
-        # Carnival Tuesday.
-        self._add_holiday_1_day_past_2nd_mon_of_aug(tr("Carnival Tuesday"))
-
-        if self._year >= 2023:
-            # National Heroes' Day.
-            self._add_observed(self._add_holiday_oct_19(tr("National Heroes' Day")))
-
-        # Thanksgiving Day.
-        self._add_observed(self._add_holiday_oct_25(tr("Thanksgiving Day")))
-
-        # Christmas Day.
-        self._add_observed(self._add_christmas_day(tr("Christmas Day")))
-
-        # Boxing Day.
-        self._add_observed(self._add_christmas_day_two(tr("Boxing Day")))
 
 
 class GD(Grenada):

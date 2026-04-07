@@ -73,98 +73,15 @@ class Bolivia(ObservedHolidayBase, ChristianHolidays, InternationalHolidays):
         kwargs.setdefault("observed_since", 1977)
         super().__init__(*args, **kwargs)
 
-    def _populate_public_holidays(self):
-        # New Year's Day.
-        self._add_observed(self._add_new_years_day(tr("Año Nuevo")))
 
-        # Supreme Decree #0405.
-        if self._year >= 2010:
-            self._add_observed(
-                self._add_holiday_jan_22(
-                    # Plurinational State Foundation Day.
-                    tr("Día de la Creación del Estado Plurinacional de Bolivia")
-                )
-            )
 
-        # Carnival.
-        name = tr("Carnaval")
-        self._add_carnival_monday(name)
-        self._add_carnival_tuesday(name)
 
-        # Good Friday.
-        self._add_good_friday(tr("Viernes Santo"))
 
-        # Labor Day.
-        self._add_observed(may_1 := self._add_labor_day(tr("Día del Trabajo")))
-        # Supreme Decree #1210.
-        if 2012 <= self._year <= 2015:
-            self._add_observed(may_1, rule=TUE_TO_PREV_MON + THU_TO_NEXT_FRI)
 
-        # Corpus Christi.
-        self._add_corpus_christi_day(tr("Corpus Christi"))
 
-        # Supreme Decree #0173.
-        if self._year >= 2009:
-            # Aymara New Year.
-            self._add_observed(self._add_holiday_jun_21(tr("Año Nuevo Aymara Amazónico")))
 
-        # Independence Day.
-        self._add_observed(self._add_holiday_aug_6(tr("Día de la Independencia de Bolivia")))
 
-        if self._year >= 2020:
-            # National Dignity Day.
-            self._add_holiday_oct_17(tr("Día de la Dignidad Nacional"))
 
-        # Supreme Decree #21060.
-        if 1985 <= self._year <= 1988:
-            # All Saints' Day.
-            self._add_all_saints_day(tr("Día de Todos los Santos"))
-
-        # Supreme Decree #22352.
-        if self._year >= 1989:
-            # All Souls' Day.
-            nov_2 = self._add_all_souls_day(tr("Día de Todos los Difuntos"))
-            if self._year <= 2015:
-                self._add_observed(nov_2)
-
-        # Christmas Day.
-        self._add_observed(self._add_christmas_day(tr("Navidad")))
-
-    def _populate_subdiv_b_public_holidays(self):
-        # Beni Day.
-        self._add_holiday_nov_18(tr("Día del departamento de Beni"))
-
-    def _populate_subdiv_c_public_holidays(self):
-        # Cochabamba Day.
-        self._add_holiday_sep_14(tr("Día del departamento de Cochabamba"))
-
-    def _populate_subdiv_h_public_holidays(self):
-        # Chuquisaca Day.
-        self._add_holiday_may_25(tr("Día del departamento de Chuquisaca"))
-
-    def _populate_subdiv_l_public_holidays(self):
-        # La Paz Day.
-        self._add_holiday_jul_16(tr("Día del departamento de La Paz"))
-
-    def _populate_subdiv_n_public_holidays(self):
-        # Pando Day.
-        self._add_holiday_oct_11(tr("Día del departamento de Pando"))
-
-    def _populate_subdiv_p_public_holidays(self):
-        # Potosí Day.
-        self._add_holiday_nov_10(tr("Día del departamento de Potosí"))
-
-    def _populate_subdiv_o_public_holidays(self):
-        # Carnival in Oruro.
-        self._add_holiday_51_days_prior_easter(tr("Carnaval de Oruro"))
-
-    def _populate_subdiv_s_public_holidays(self):
-        # Santa Cruz Day.
-        self._add_holiday_sep_24(tr("Día del departamento de Santa Cruz"))
-
-    def _populate_subdiv_t_public_holidays(self):
-        # La Tablada.
-        self._add_holiday_apr_15(tr("La Tablada"))
 
 
 class BO(Bolivia):

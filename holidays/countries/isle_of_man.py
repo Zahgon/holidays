@@ -36,22 +36,6 @@ class IsleOfMan(UnitedKingdom):
         kwargs.setdefault("observed_rule", SAT_SUN_TO_NEXT_MON)
         ObservedHolidayBase.__init__(self, *args, **kwargs)
 
-    def _populate_public_holidays(self) -> None:
-        # Common holidays with United Kingdom.
-        super()._populate_public_holidays()
-
-        self._populate_common()
-
-        # Isle of Man exclusive holidays.
-
-        # TT Bank Holiday.
-        self._add_holiday_1st_fri_of_jun(tr("TT Bank Holiday"))
-
-        # Tynwald Day.
-        jul_5 = self._add_holiday_jul_5(tr("Tynwald Day"))
-        if self._year >= 1992:
-            # Move to the next Monday if falls on a weekend.
-            self._move_holiday(jul_5, show_observed_label=False)
 
 
 class IM(IsleOfMan):

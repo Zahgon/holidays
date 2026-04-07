@@ -78,55 +78,7 @@ class EquatorialGuinea(
         kwargs.setdefault("observed_rule", SAT_SUN_TO_NEXT_MON)
         super().__init__(*args, **kwargs)
 
-    def _populate_public_holidays(self):
-        # New Year's Day.
-        self._add_observed(self._add_new_years_day(tr("Año Nuevo")))
 
-        # International Women's Day.
-        self._add_womens_day(tr("Día Internacional de la Mujer"))
-
-        # Maundy Thursday.
-        self._add_holy_thursday(tr("Jueves Santo"))
-
-        # Good Friday.
-        self._add_good_friday(tr("Viernes Santo"))
-
-        # International Labor Day.
-        self._add_observed(self._add_labor_day(tr("Día Internacional del Trabajo")))
-
-        # African Liberation Day.
-        self._add_africa_day(tr("Día de la liberación Africana"))
-
-        self._add_observed(
-            # President's Day.
-            self._add_holiday_jun_5(tr("Natalicio de Su Excelencia el Presidente de la República"))
-        )
-
-        # Corpus Christi.
-        self._add_corpus_christi_day(tr("Corpus Christi"))
-
-        # Armed Forces Day.
-        self._add_observed(self._add_holiday_aug_3(tr("Día de las Fuerzas Armadas")))
-
-        # Constitution Day.
-        self._add_observed(self._add_holiday_aug_15(tr("Día de la Constitución")))
-
-        # Independence Day.
-        self._add_observed(self._add_holiday_oct_12(tr("Día de la Independencia Nacional")))
-
-        self._add_observed(
-            self._add_immaculate_conception_day(
-                # Immaculate Conception.
-                tr("Festividad de la Inmaculada Concepción de María")
-            )
-        )
-
-        # Christmas Day.
-        self._add_observed(self._add_christmas_day(tr("Día de Navidad")))
-
-    def _populate_subdiv_an_public_holidays(self):
-        # Patron Saint Festival of Annobón.
-        self._add_holiday_jun_13(tr("Fiesta Patronal de Annobón"))
 
 
 class GQ(EquatorialGuinea):

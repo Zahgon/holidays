@@ -34,9 +34,7 @@ class BuddhistCalendarHolidays(EasternCalendarHolidays):
         Adds customizable estimation label to holiday name if holiday date
         is an estimation.
         """
-        return self._add_eastern_calendar_holiday(
-            name, dt_estimated, show_estimated=self._buddhist_calendar_show_estimated
-        )
+        pass
 
     def _add_vesak(self, name) -> date | None:
         """
@@ -45,9 +43,7 @@ class BuddhistCalendarHolidays(EasternCalendarHolidays):
         Vesak for Thailand, Laos, Singapore and Indonesia.
         https://en.wikipedia.org/wiki/Vesak
         """
-        return self._add_buddhist_calendar_holiday(
-            name, self._buddhist_calendar.vesak_date(self._year)
-        )
+        pass
 
     def _add_vesak_may(self, name) -> date | None:
         """
@@ -57,6 +53,4 @@ class BuddhistCalendarHolidays(EasternCalendarHolidays):
         Vesak for Sri Lanka, Nepal, India, Bangladesh and Malaysia.
         https://en.wikipedia.org/wiki/Vesak
         """
-        return self._add_buddhist_calendar_holiday(
-            name, self._buddhist_calendar.vesak_may_date(self._year)
-        )
+        pass

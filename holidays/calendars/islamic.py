@@ -3980,34 +3980,6 @@ class _IslamicLunar:
         """
         self.__calendar_delta_days = calendar_delta_days
 
-    def _get_holiday(self, holiday: str, year: int) -> Iterable[tuple[date, bool]]:
-        confirmed_dates = getattr(
-            self, f"{holiday}_DATES_{_CustomCalendar.CUSTOM_ATTR_POSTFIX}", {}
-        )
-        confirmed_years = _normalize_tuple(
-            getattr(
-                self, f"{holiday}_DATES_CONFIRMED_YEARS_{_CustomCalendar.CUSTOM_ATTR_POSTFIX}", ()
-            )
-        )
-        estimated_dates = getattr(self, f"{holiday}_DATES", {})
-        calendar_delta_days = self.__calendar_delta_days
-
-        for check_year in (year - 1, year):
-            is_confirmed_year = check_year in confirmed_dates
-            for dt in _normalize_tuple(
-                confirmed_dates.get(check_year, estimated_dates.get(check_year, ()))
-            ):
-                is_confirmed = is_confirmed_year or any(
-                    year_from <= check_year <= year_to for year_from, year_to in confirmed_years
-                )
-
-                holiday_date = date(check_year, *dt)
-                yield (
-                    _timedelta(holiday_date, calendar_delta_days)
-                    if calendar_delta_days and not is_confirmed_year
-                    else holiday_date,
-                    not is_confirmed,
-                )
 
     def _is_long_ramadan(self, eid_al_fitr: date) -> bool:
         """Check whether the Ramadan preceding the given Eid al-Fitr date lasted 30 days.
@@ -4019,87 +3991,32 @@ class _IslamicLunar:
         Returns:
             True if Ramadan lasted 30 days, False otherwise.
         """
-        eid_al_fitr_year = eid_al_fitr.year
-        return _timedelta(eid_al_fitr, -30) in {
-            dt
-            for year in (eid_al_fitr_year - 1, eid_al_fitr_year)
-            for (dt, _) in self.ramadan_beginning_dates(year)
-        }
+        pass
 
-    def ali_al_rida_death_dates(self, year: int) -> Iterable[tuple[date, bool]]:
-        return self._get_holiday(ALI_AL_RIDA_DEATH, year)
 
-    def ali_birthday_dates(self, year: int) -> Iterable[tuple[date, bool]]:
-        return self._get_holiday(ALI_BIRTHDAY, year)
 
-    def ali_death_dates(self, year: int) -> Iterable[tuple[date, bool]]:
-        return self._get_holiday(ALI_DEATH, year)
 
-    def arbaeen_dates(self, year: int) -> Iterable[tuple[date, bool]]:
-        return self._get_holiday(ARBAEEN, year)
 
-    def ashura_dates(self, year: int) -> Iterable[tuple[date, bool]]:
-        return self._get_holiday(ASHURA, year)
 
-    def eid_al_adha_dates(self, year: int) -> Iterable[tuple[date, bool]]:
-        return self._get_holiday(EID_AL_ADHA, year)
 
-    def eid_al_fitr_dates(self, year: int) -> Iterable[tuple[date, bool]]:
-        return self._get_holiday(EID_AL_FITR, year)
 
-    def eid_al_ghadir_dates(self, year: int) -> Iterable[tuple[date, bool]]:
-        return self._get_holiday(EID_AL_GHADIR, year)
 
-    def fatima_death_dates(self, year: int) -> Iterable[tuple[date, bool]]:
-        return self._get_holiday(FATIMA_DEATH, year)
 
-    def grand_magal_of_touba_dates(self, year: int) -> Iterable[tuple[date, bool]]:
-        return self._get_holiday(GRAND_MAGAL_OF_TOUBA, year)
 
-    def hari_hol_johor_dates(self, year: int) -> Iterable[tuple[date, bool]]:
-        return self._get_holiday(HARI_HOL_JOHOR, year)
 
-    def hasan_al_askari_death_dates(self, year: int) -> Iterable[tuple[date, bool]]:
-        return self._get_holiday(HASAN_AL_ASKARI_DEATH, year)
 
-    def hijri_new_year_dates(self, year: int) -> Iterable[tuple[date, bool]]:
-        return self._get_holiday(HIJRI_NEW_YEAR, year)
 
-    def imam_mahdi_birthday_dates(self, year: int) -> Iterable[tuple[date, bool]]:
-        return self._get_holiday(IMAM_MAHDI_BIRTHDAY, year)
 
-    def isra_and_miraj_dates(self, year: int) -> Iterable[tuple[date, bool]]:
-        return self._get_holiday(ISRA_AND_MIRAJ, year)
 
-    def laylat_al_qadr_dates(self, year: int) -> Iterable[tuple[date, bool]]:
-        return self._get_holiday(LAYLAT_AL_QADR, year)
 
-    def maldives_embraced_islam_day_dates(self, year: int) -> Iterable[tuple[date, bool]]:
-        return self._get_holiday(MALDIVES_EMBRACED_ISLAM_DAY, year)
 
-    def mawlid_dates(self, year: int) -> Iterable[tuple[date, bool]]:
-        return self._get_holiday(MAWLID, year)
 
-    def nuzul_al_quran_dates(self, year: int) -> Iterable[tuple[date, bool]]:
-        return self._get_holiday(NUZUL_AL_QURAN, year)
 
-    def prophet_death_dates(self, year: int) -> Iterable[tuple[date, bool]]:
-        return self._get_holiday(PROPHET_DEATH, year)
 
-    def quamee_dhuvas_dates(self, year: int) -> Iterable[tuple[date, bool]]:
-        return self._get_holiday(QUAMEE_DHUVAS, year)
 
-    def ramadan_beginning_dates(self, year: int) -> Iterable[tuple[date, bool]]:
-        return self._get_holiday(RAMADAN_BEGINNING, year)
 
-    def sadiq_birthday_dates(self, year: int) -> Iterable[tuple[date, bool]]:
-        return self._get_holiday(SADIQ_BIRTHDAY, year)
 
-    def sadiq_death_dates(self, year: int) -> Iterable[tuple[date, bool]]:
-        return self._get_holiday(SADIQ_DEATH, year)
 
-    def tasua_dates(self, year: int) -> Iterable[tuple[date, bool]]:
-        return self._get_holiday(TASUA, year)
 
 
 class _CustomIslamicHolidays(_CustomCalendar, _IslamicLunar):

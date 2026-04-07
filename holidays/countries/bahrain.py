@@ -47,40 +47,6 @@ class Bahrain(HolidayBase, InternationalHolidays, IslamicHolidays):
         )
         super().__init__(*args, **kwargs)
 
-    def _populate_public_holidays(self):
-        # New Year's Day.
-        self._add_new_years_day(tr("رأس السنة الميلادية"))
-
-        # Labor Day.
-        self._add_labor_day(tr("عيد العمال"))
-
-        # National Day.
-        national_day = tr("العيد الوطني")
-        self._add_holiday_dec_16(national_day)
-        self._add_holiday_dec_17(national_day)
-
-        # Islamic New Year.
-        self._add_islamic_new_year_day(tr("رأس السنة الهجرية"))
-
-        # Ashura.
-        ashura = tr("عاشوراء")
-        self._add_ashura_eve(ashura)
-        self._add_ashura_day(ashura)
-
-        # Prophet's Birthday.
-        self._add_mawlid_day(tr("المولد النبوي الشريف"))
-
-        # Eid al-Fitr.
-        eid_al_fitr = tr("عيد الفطر")
-        self._add_eid_al_fitr_day(eid_al_fitr)
-        self._add_eid_al_fitr_day_two(eid_al_fitr)
-        self._add_eid_al_fitr_day_three(eid_al_fitr)
-
-        # Eid al-Adha.
-        eid_al_adha = tr("عيد الأضحى")
-        self._add_eid_al_adha_day(eid_al_adha)
-        self._add_eid_al_adha_day_two(eid_al_adha)
-        self._add_eid_al_adha_day_three(eid_al_adha)
 
 
 class BH(Bahrain):

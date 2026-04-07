@@ -52,60 +52,6 @@ class NorfolkIsland(ObservedHolidayBase, ChristianHolidays, InternationalHoliday
         kwargs.setdefault("observed_rule", SAT_SUN_TO_NEXT_MON)
         super().__init__(*args, **kwargs)
 
-    def _populate_public_holidays(self):
-        # New Year's Day.
-        self._add_observed(self._add_new_years_day(tr("New Year's Day")))
-
-        # Australia Day.
-        self._add_observed(self._add_holiday_jan_26(tr("Australia Day")))
-
-        # Foundation Day.
-        self._add_observed(self._add_holiday_mar_6(tr("Foundation Day")), rule=SUN_TO_NEXT_MON)
-
-        # Good Friday.
-        self._add_good_friday(tr("Good Friday"))
-
-        # Easter Monday.
-        self._add_easter_monday(tr("Easter Monday"))
-
-        # ANZAC Day.
-        self._add_anzac_day(tr("ANZAC Day"))
-
-        # Bounty Day.
-        self._add_observed(bounty_day := self._add_holiday_jun_8(tr("Bounty Day")))
-
-        # Sovereign's Birthday.
-        name = (
-            # King's Birthday.
-            tr("King's Birthday")
-            if self._year >= 2023
-            # Queen's Birthday.
-            else tr("Queen's Birthday")
-        )
-        # If Sovereign's Birthday falls on the same day as Bounty Day (observed),
-        # it is moved to the next Monday.
-        if self._is_saturday(bounty_day):
-            self._add_holiday_2_days_past_3rd_sat_of_jun(name)
-        else:
-            self._add_holiday_2_days_past_2nd_sat_of_jun(name)
-
-        # Show Day.
-        self._add_holiday_2nd_mon_of_oct(tr("Show Day"))
-
-        # Thanksgiving Day.
-        self._add_holiday_last_wed_of_nov(tr("Thanksgiving Day"))
-
-        self._add_observed(
-            # Christmas Day.
-            self._add_christmas_day(tr("Christmas Day")),
-            rule=SAT_SUN_TO_NEXT_MON_TUE,
-        )
-
-        self._add_observed(
-            # Boxing Day.
-            self._add_christmas_day_two(tr("Boxing Day")),
-            rule=SAT_SUN_TO_NEXT_MON_TUE,
-        )
 
 
 class NF(NorfolkIsland):

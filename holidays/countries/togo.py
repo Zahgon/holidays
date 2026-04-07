@@ -70,54 +70,7 @@ class Togo(HolidayBase, ChristianHolidays, InternationalHolidays, IslamicHoliday
         )
         super().__init__(*args, **kwargs)
 
-    def _populate_public_holidays(self):
-        # New Year's Day.
-        self._add_new_years_day(tr("Jour de l'an"))
 
-        if 1967 <= self._year <= 2013:
-            # Liberation Day.
-            self._add_holiday_jan_13(tr("Fête de la libération nationale"))
-
-        # Easter Monday.
-        self._add_easter_monday(tr("Lundi de Pâques"))
-
-        # Independence Day.
-        self._add_holiday_apr_27(tr("Fête de l'indépendance"))
-
-        # Labor Day.
-        self._add_holiday_may_1(tr("Fête du travail"))
-
-        # Ascension Day.
-        self._add_ascension_thursday(tr("Fête de l'Ascension"))
-
-        # Whit Monday.
-        self._add_whit_monday(tr("Lundi de Pentecôte"))
-
-        # Martyrs' Day.
-        self._add_holiday_jun_21(tr("Fête des Martyrs"))
-
-        # Assumption Day.
-        self._add_holiday_aug_15(tr("Assomption"))
-
-        # All Saints' Day.
-        self._add_all_saints_day(tr("Toussaint"))
-
-        # Christmas Day.
-        self._add_christmas_day(tr("Noël"))
-
-        # First Day of Ramadan.
-        self._add_ramadan_beginning_day(tr("Ramadan"))
-
-        # Eid al-Fitr.
-        self._add_eid_al_fitr_day(tr("l'Aïd El-Fitr"))
-
-        # Eid al-Adha.
-        self._add_eid_al_adha_day(tr("Tabaski"))
-
-    def _populate_workday_holidays(self):
-        if self._year >= 1987:
-            # Anniversary of the Failed Attack on Lomé.
-            self._add_holiday_sep_24(tr("Anniversaire de l'attentat manqué contre Lomé"))
 
 
 class TG(Togo):

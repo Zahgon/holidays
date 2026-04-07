@@ -38,24 +38,6 @@ class Tokelau(HolidayBase, ChristianHolidays, InternationalHolidays):
         InternationalHolidays.__init__(self)
         super().__init__(*args, **kwargs)
 
-    def _populate_public_holidays(self):
-        # New Year's Day.
-        self._add_new_years_day(tr("New Year's Day"))
-
-        # Good Friday.
-        self._add_good_friday(tr("Good Friday"))
-
-        # Easter Monday.
-        self._add_easter_monday(tr("Easter Monday"))
-
-        # Tokehega Day.
-        self._add_holiday_sep_3(tr("Tokehega Day"))
-
-        # Christmas Day.
-        self._add_christmas_day(tr("Christmas Day"))
-
-        # Boxing Day.
-        self._add_christmas_day_two(tr("Boxing Day"))
 
 
 class TK(Tokelau):

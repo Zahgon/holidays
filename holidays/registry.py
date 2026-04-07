@@ -348,31 +348,8 @@ class EntityLoader:
 
     def get_entity(self) -> HolidayBase | None:
         """Return lazy-loaded entity."""
-        if self.entity is None:
-            # Avoid deadlock due to importlib.import_module not being thread-safe by caching all
-            # the first imports in a dedicated thread.
-            with IMPORT_LOCK:
-                self.entity = getattr(importlib.import_module(self.module_name), self.entity_name)
+        pass
 
-        return self.entity
-
-    @staticmethod
-    def _get_entity_codes(
-        container: RegistryDict,
-        *,
-        include_aliases: bool = True,
-        max_code_length: int = 3,
-        min_code_length: int = 2,
-    ) -> Iterable[str]:
-        for entities in container.values():
-            for code in entities[1:]:
-                if min_code_length <= len(code) <= max_code_length:
-                    yield code
-
-                # Stop after the first matching code if aliases are not requested.
-                # Assuming that the alpha-2 code goes first.
-                if not include_aliases:
-                    break
 
     @staticmethod
     def get_country_codes(include_aliases: bool = True) -> Iterable[str]:
@@ -382,10 +359,7 @@ class EntityLoader:
             Whether to include entity aliases (e.g. GBR and UK for GB,
             UKR for UA, USA for US, etc).
         """
-        return EntityLoader._get_entity_codes(
-            COUNTRIES,
-            include_aliases=include_aliases,
-        )
+        pass
 
     @staticmethod
     def get_financial_codes(include_aliases: bool = True) -> Iterable[str]:
@@ -395,11 +369,7 @@ class EntityLoader:
             Whether to include entity aliases (e.g. B3 for BVMF,
             TAR for ECB, NYSE for XNYS, etc).
         """
-        return EntityLoader._get_entity_codes(
-            FINANCIAL,
-            include_aliases=include_aliases,
-            max_code_length=4,
-        )
+        pass
 
     @staticmethod
     def load(prefix: str, scope: dict) -> None:

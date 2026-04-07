@@ -38,37 +38,6 @@ class Congo(HolidayBase, ChristianHolidays, InternationalHolidays):
         InternationalHolidays.__init__(self)
         super().__init__(*args, **kwargs)
 
-    def _populate_public_holidays(self):
-        # New Year's Day.
-        self._add_new_years_day(tr("Jour de l'An"))
-
-        # Easter Monday.
-        self._add_easter_monday(tr("Lundi de Pâques"))
-
-        # Labor Day.
-        self._add_labor_day(tr("Fête du Travail"))
-
-        # Ascension Day.
-        self._add_ascension_thursday(tr("Ascension"))
-
-        # Whit Monday.
-        self._add_whit_monday(tr("Lundi de Pentecôte"))
-
-        # Reconciliation Day.
-        self._add_holiday_jun_10(tr("Fête de la Réconciliation"))
-
-        # National Day.
-        self._add_holiday_aug_15(tr("Fête Nationale"))
-
-        # All Saints' Day.
-        self._add_all_saints_day(tr("Toussaint"))
-
-        if self._year >= 2010:
-            # Republic Day.
-            self._add_holiday_nov_28(tr("Jour de la République"))
-
-        # Christmas Day.
-        self._add_christmas_day(tr("Noël"))
 
 
 class CG(Congo):

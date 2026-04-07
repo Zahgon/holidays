@@ -44,66 +44,6 @@ class Belize(ObservedHolidayBase, ChristianHolidays, InternationalHolidays):
         kwargs.setdefault("observed_rule", SUN_TO_NEXT_MON)
         super().__init__(*args, **kwargs)
 
-    def _populate_public_holidays(self):
-        # New Year's Day.
-        self._move_holiday(self._add_new_years_day("New Year's Day"))
-
-        if self._year >= 2021:
-            # George Price Day.
-            self._move_holiday(self._add_holiday_jan_15("George Price Day"))
-
-        # National Heroes and Benefactors Day.
-        self._move_holiday(
-            self._add_holiday_mar_9("National Heroes and Benefactors Day"),
-            rule=TUE_WED_THU_TO_PREV_MON + FRI_SUN_TO_NEXT_MON,
-        )
-
-        # Good Friday.
-        self._add_good_friday("Good Friday")
-
-        # Holy Saturday.
-        self._add_holy_saturday("Holy Saturday")
-
-        # Easter Monday.
-        self._add_easter_monday("Easter Monday")
-
-        # Labour Day.
-        self._move_holiday(self._add_labor_day("Labour Day"))
-
-        if self._year <= 2021:
-            # Commonwealth Day.
-            self._move_holiday(
-                self._add_holiday_may_24("Commonwealth Day"),
-                rule=TUE_WED_THU_TO_PREV_MON + FRI_SUN_TO_NEXT_MON,
-            )
-
-        if self._year >= 2021:
-            # Emancipation Day.
-            self._move_holiday(
-                self._add_holiday_aug_1("Emancipation Day"),
-                rule=TUE_WED_THU_TO_PREV_MON + FRI_SUN_TO_NEXT_MON,
-            )
-
-        # Saint George's Caye Day.
-        self._move_holiday(self._add_holiday_sep_10("Saint George's Caye Day"))
-
-        # Independence Day.
-        self._move_holiday(self._add_holiday_sep_21("Independence Day"))
-
-        # Indigenous Peoples' Resistance Day / Pan American Day.
-        name = "Indigenous Peoples' Resistance Day" if self._year >= 2021 else "Pan American Day"
-        self._move_holiday(
-            self._add_columbus_day(name), rule=TUE_WED_THU_TO_PREV_MON + FRI_SUN_TO_NEXT_MON
-        )
-
-        # Garifuna Settlement Day.
-        self._move_holiday(self._add_holiday_nov_19("Garifuna Settlement Day"))
-
-        # Christmas Day.
-        self._add_christmas_day("Christmas Day")
-
-        # Boxing Day.
-        self._move_holiday(self._add_christmas_day_two("Boxing Day"))
 
 
 class BZ(Belize):

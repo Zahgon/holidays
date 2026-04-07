@@ -34,13 +34,7 @@ class MongolianCalendarHolidays(EasternCalendarHolidays):
         Adds customizable estimation label to holiday name if holiday date
         is an estimation.
         """
-
-        return self._add_eastern_calendar_holiday(
-            name,
-            dt_estimated,
-            show_estimated=self._mongolian_calendar_show_estimated,
-            days_delta=days_delta,
-        )
+        pass
 
     def _add_buddha_day(self, name) -> date | None:
         """
@@ -51,9 +45,7 @@ class MongolianCalendarHolidays(EasternCalendarHolidays):
         This holiday honors the birth, enlightenment, and death of Buddha.
         https://en.wikipedia.org/wiki/Vesak (general Buddhist context)
         """
-        return self._add_mongolian_calendar_holiday(
-            name, self._mongolian_calendar.buddha_day_date(self._year)
-        )
+        pass
 
     def _add_genghis_khan_day(self, name) -> date | None:
         """
@@ -64,9 +56,7 @@ class MongolianCalendarHolidays(EasternCalendarHolidays):
         It commemorates the birth of the founder of the Mongol Empire.
         https://en.wikipedia.org/wiki/Genghis_Khan
         """
-        return self._add_mongolian_calendar_holiday(
-            name, self._mongolian_calendar.genghis_khan_day_date(self._year)
-        )
+        pass
 
     def _add_tsagaan_sar(self, name) -> date | None:
         """
@@ -76,9 +66,7 @@ class MongolianCalendarHolidays(EasternCalendarHolidays):
         It usually falls on the first day of the first month of the Mongolian lunisolar calendar.
         https://en.wikipedia.org/wiki/Tsagaan_Sar
         """
-        return self._add_mongolian_calendar_holiday(
-            name, self._mongolian_calendar.tsagaan_sar_date(self._year)
-        )
+        pass
 
     def _add_tsagaan_sar_day_2(self, name) -> date | None:
         """
@@ -88,9 +76,7 @@ class MongolianCalendarHolidays(EasternCalendarHolidays):
         It usually falls on the first day of the first month of the Mongolian lunisolar calendar.
         https://en.wikipedia.org/wiki/Tsagaan_Sar
         """
-        return self._add_mongolian_calendar_holiday(
-            name, self._mongolian_calendar.tsagaan_sar_date(self._year), days_delta=+1
-        )
+        pass
 
     def _add_tsagaan_sar_day_3(self, name) -> date | None:
         """
@@ -100,6 +86,4 @@ class MongolianCalendarHolidays(EasternCalendarHolidays):
         It usually falls on the first day of the first month of the Mongolian lunisolar calendar.
         https://en.wikipedia.org/wiki/Tsagaan_Sar
         """
-        return self._add_mongolian_calendar_holiday(
-            name, self._mongolian_calendar.tsagaan_sar_date(self._year), days_delta=+2
-        )
+        pass

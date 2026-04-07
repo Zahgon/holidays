@@ -99,67 +99,6 @@ class Guyana(
         kwargs.setdefault("observed_rule", SUN_TO_NEXT_MON)
         super().__init__(*args, **kwargs)
 
-    def _populate_public_holidays(self):
-        # New Year's Day.
-        self._add_observed(self._add_new_years_day(tr("New Year's Day")), rule=SAT_SUN_TO_NEXT_MON)
-
-        if self._year <= 1969 or self._year >= 2016:
-            # Independence Day.
-            self._add_holiday_may_26(tr("Independence Day"))
-
-        if self._year >= 1970:
-            # Republic Day.
-            self._add_holiday_feb_23(tr("Republic Day"))
-
-        # Good Friday.
-        self._add_good_friday(tr("Good Friday"))
-
-        # Easter Monday.
-        self._add_easter_monday(tr("Easter Monday"))
-
-        # Labor Day.
-        self._add_observed(self._add_labor_day(tr("Labour Day")))
-
-        if self._year >= 2019:
-            # Arrival Day.
-            self._add_observed(self._add_holiday_may_5(tr("Arrival Day")))
-
-        if self._year >= 2016:
-            # CARICOM Day.
-            self._add_holiday_1st_mon_of_jul(tr("CARICOM Day"))
-
-        if self._year >= 2016:
-            # Emancipation Day.
-            self._add_observed(self._add_holiday_aug_1(tr("Emancipation Day")))
-        else:
-            # Commonwealth Day.
-            self._add_holiday_1st_mon_of_aug(tr("Commonwealth Day"))
-
-        self._add_observed(
-            # Christmas Day.
-            self._add_christmas_day(tr("Christmas Day")),
-            rule=SAT_SUN_TO_NEXT_MON_TUE,
-        )
-
-        self._add_observed(
-            # Day after Christmas.
-            self._add_christmas_day_two(tr("Day after Christmas")),
-            rule=SAT_SUN_TO_NEXT_MON_TUE,
-        )
-
-        # Holi.
-        self._add_observed(self._add_holi(tr("Phagwah")))
-
-        # Diwali.
-        self._add_observed(self._add_diwali_india(tr("Deepavali")))
-
-        # Prophet's Birthday.
-        for dt in self._add_mawlid_day(tr("Youman Nabi")):
-            self._add_observed(dt)
-
-        # Eid al-Adha.
-        for dt in self._add_eid_al_adha_day(tr("Eid-Ul-Azha")):
-            self._add_observed(dt)
 
 
 class GY(Guyana):

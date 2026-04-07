@@ -50,65 +50,6 @@ class Afghanistan(HolidayBase, InternationalHolidays, IslamicHolidays, PersianCa
         PersianCalendarHolidays.__init__(self)
         super().__init__(*args, **kwargs)
 
-    def _populate_public_holidays(self):
-        if self._year >= 1989:
-            # Liberation Day.
-            self._add_holiday_feb_15(tr("روز آزادی"))
-
-        # Afghanistan Independence Day.
-        self._add_holiday_aug_19(tr("روز استقلال افغانستان"))
-
-        if self._year <= 1996 or 2001 <= self._year <= 2020:
-            # Nowruz.
-            self._add_nowruz_day(tr("نوروز"))
-
-        if self._year >= 1992:
-            # Mojahedin's Victory Day.
-            self._add_holiday_apr_28(tr("روز پیروزی مجاهدین"))
-
-        if 1974 <= self._year <= 1996 or 2002 <= self._year <= 2021:
-            # International Workers' Day.
-            self._add_labor_day(tr("روز جهانی کارگر"))
-
-        if 1978 <= self._year <= 1988:
-            # Soviet Victory Day.
-            self._add_holiday_may_9(tr("روز پیروزی شوروی"))
-
-        if self._year >= 2022:
-            # Islamic Emirate Victory Day.
-            self._add_islamic_emirat_victory_day(tr("روز پیروزی امارت اسلامی"))
-
-            # American Withdrawal Day.
-            self._add_holiday_aug_31(tr("روز خروج آمریکایی ها"))
-
-        if 2012 <= self._year <= 2020:
-            # Martyrs' Day.
-            self._add_holiday_sep_9(tr("روز شهیدان"))
-
-        if self._year <= 2021:
-            # Ashura.
-            self._add_ashura_day(tr("عاشورا"))
-
-        # Prophet's Birthday.
-        self._add_mawlid_day(tr("میلاد پیامبر"))
-
-        # First Day of Ramadan.
-        self._add_ramadan_beginning_day(tr("اول رمضان"))
-
-        # Eid al-Fitr.
-        name = tr("عید فطر")
-        self._add_eid_al_fitr_day(name)
-        self._add_eid_al_fitr_day_two(name)
-        self._add_eid_al_fitr_day_three(name)
-
-        # Day of Arafah.
-        self._add_arafah_day(tr("روز عرفه"))
-
-        # Eid al-Adha.
-        name = tr("عید قربانی")
-        self._add_eid_al_adha_day(name)
-        self._add_eid_al_adha_day_two(name)
-        self._add_eid_al_adha_day_three(name)
 
 
 class AF(Afghanistan):

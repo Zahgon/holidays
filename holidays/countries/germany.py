@@ -103,175 +103,26 @@ class Germany(HolidayBase, ChristianHolidays, InternationalHolidays, StaticHolid
         StaticHolidays.__init__(self, GermanyStaticHolidays)
         super().__init__(*args, **kwargs)
 
-    def _populate_public_holidays(self):
-        # New Year's Day.
-        self._add_new_years_day(tr("Neujahr"))
 
-        # Good Friday.
-        self._add_good_friday(tr("Karfreitag"))
 
-        # Easter Monday.
-        self._add_easter_monday(tr("Ostermontag"))
 
-        # Labor Day.
-        self._add_labor_day(tr("Erster Mai"))
 
-        # Ascension Day.
-        self._add_ascension_thursday(tr("Christi Himmelfahrt"))
 
-        # Whit Monday.
-        self._add_whit_monday(tr("Pfingstmontag"))
 
-        # German Unity Day.
-        self._add_holiday_oct_3(tr("Tag der Deutschen Einheit"))
 
-        if self._year <= 1994:
-            # Repentance and Prayer Day.
-            self._add_holiday_1st_wed_before_nov_22(tr("Buß- und Bettag"))
 
-        # Christmas Day.
-        self._add_christmas_day(tr("Erster Weihnachtstag"))
 
-        # Second Day of Christmas.
-        self._add_christmas_day_two(tr("Zweiter Weihnachtstag"))
 
-        if self.subdiv == "BYP":
-            self._populate_subdiv_by_public_holidays()
 
-    def _populate_subdiv_bb_public_holidays(self):
-        # Easter Sunday.
-        self._add_easter_sunday(tr("Ostersonntag"))
 
-        # Whit Sunday.
-        self._add_whit_sunday(tr("Pfingstsonntag"))
 
-        # Reformation Day.
-        self._add_holiday_oct_31(tr("Reformationstag"))
 
-    def _populate_subdiv_be_public_holidays(self):
-        if self._year >= 2019:
-            # Women's Day.
-            self._add_womens_day(tr("Frauentag"))
 
-    def _populate_subdiv_bw_public_holidays(self):
-        # Epiphany.
-        self._add_epiphany_day(tr("Heilige Drei Könige"))
 
-        # Corpus Christi.
-        self._add_corpus_christi_day(tr("Fronleichnam"))
 
-        # All Saints' Day.
-        self._add_all_saints_day(tr("Allerheiligen"))
 
-    def _populate_subdiv_by_public_holidays(self):
-        # Epiphany.
-        self._add_epiphany_day(tr("Heilige Drei Könige"))
 
-        # Corpus Christi.
-        self._add_corpus_christi_day(tr("Fronleichnam"))
 
-        # All Saints' Day.
-        self._add_all_saints_day(tr("Allerheiligen"))
-
-    def _populate_subdiv_by_catholic_holidays(self):
-        # Assumption Day.
-        self._add_assumption_of_mary_day(tr("Mariä Himmelfahrt"))
-
-    def _populate_subdiv_hb_public_holidays(self):
-        if self._year >= 2018:
-            # Reformation Day.
-            self._add_holiday_oct_31(tr("Reformationstag"))
-
-    def _populate_subdiv_he_public_holidays(self):
-        # Corpus Christi.
-        self._add_corpus_christi_day(tr("Fronleichnam"))
-
-    def _populate_subdiv_hh_public_holidays(self):
-        if self._year >= 2018:
-            # Reformation Day.
-            self._add_holiday_oct_31(tr("Reformationstag"))
-
-    def _populate_subdiv_mv_public_holidays(self):
-        if self._year >= 2023:
-            # Women's Day.
-            self._add_womens_day(tr("Frauentag"))
-
-        # Reformation Day.
-        self._add_holiday_oct_31(tr("Reformationstag"))
-
-    def _populate_subdiv_ni_public_holidays(self):
-        if self._year >= 2018:
-            # Reformation Day.
-            self._add_holiday_oct_31(tr("Reformationstag"))
-
-    def _populate_subdiv_nw_public_holidays(self):
-        # Corpus Christi.
-        self._add_corpus_christi_day(tr("Fronleichnam"))
-
-        # All Saints' Day.
-        self._add_all_saints_day(tr("Allerheiligen"))
-
-    def _populate_subdiv_rp_public_holidays(self):
-        # Corpus Christi.
-        self._add_corpus_christi_day(tr("Fronleichnam"))
-
-        # All Saints' Day.
-        self._add_all_saints_day(tr("Allerheiligen"))
-
-    def _populate_subdiv_sh_public_holidays(self):
-        if self._year >= 2018:
-            # Reformation Day.
-            self._add_holiday_oct_31(tr("Reformationstag"))
-
-    def _populate_subdiv_sl_public_holidays(self):
-        # Corpus Christi.
-        self._add_corpus_christi_day(tr("Fronleichnam"))
-
-        # Assumption Day.
-        self._add_assumption_of_mary_day(tr("Mariä Himmelfahrt"))
-
-        # All Saints' Day.
-        self._add_all_saints_day(tr("Allerheiligen"))
-
-    def _populate_subdiv_sn_public_holidays(self):
-        # Reformation Day.
-        self._add_holiday_oct_31(tr("Reformationstag"))
-
-        if self._year >= 1995:
-            # Repentance and Prayer Day.
-            self._add_holiday_1st_wed_before_nov_22(tr("Buß- und Bettag"))
-
-    def _populate_subdiv_sn_catholic_holidays(self):
-        # Corpus Christi.
-        self._add_corpus_christi_day(tr("Fronleichnam"))
-
-    def _populate_subdiv_st_public_holidays(self):
-        # Epiphany.
-        self._add_epiphany_day(tr("Heilige Drei Könige"))
-
-        # Reformation Day.
-        self._add_holiday_oct_31(tr("Reformationstag"))
-
-    def _populate_subdiv_th_public_holidays(self):
-        if self._year >= 2019:
-            # World Children's Day.
-            self._add_holiday_sep_20(tr("Weltkindertag"))
-
-        # Reformation Day.
-        self._add_holiday_oct_31(tr("Reformationstag"))
-
-    def _populate_subdiv_th_catholic_holidays(self):
-        # Corpus Christi.
-        self._add_corpus_christi_day(tr("Fronleichnam"))
-
-    def _populate_subdiv_augsburg_public_holidays(self):
-        self._populate_subdiv_by_public_holidays()
-
-        # Assumption Day.
-        self._add_assumption_of_mary_day(tr("Mariä Himmelfahrt"))
-
-        # Augsburg Peace Festival.
-        self._add_holiday_aug_8(tr("Augsburger Hohes Friedensfest"))
 
 
 class DE(Germany):

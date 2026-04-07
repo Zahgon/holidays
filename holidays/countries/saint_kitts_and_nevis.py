@@ -58,59 +58,7 @@ class SaintKittsAndNevis(
         kwargs.setdefault("observed_rule", SUN_TO_NEXT_MON)
         super().__init__(*args, **kwargs)
 
-    def _populate_public_holidays(self):
-        # Carnival Day.
-        self._add_observed(self._add_new_years_day("Carnival Day"), rule=SUN_TO_NEXT_TUE)
 
-        # Carnival Day - Last Lap.
-        self._add_observed(self._add_new_years_day_two("Carnival Day - Last Lap"))
-
-        # Good Friday.
-        self._add_good_friday("Good Friday")
-
-        # Easter Monday.
-        self._add_easter_monday("Easter Monday")
-
-        # Labour Day.
-        self._add_holiday_1st_mon_of_may("Labour Day")
-
-        # While Sovereign's Birthday is officially listed in the Public Holidays Act,
-        # this was de facto never included in any released calendar since at least 2015.
-
-        # Whit Monday.
-        self._add_whit_monday("Whit Monday")
-
-        self._add_holiday_1st_mon_of_aug(
-            # Emancipation Day.
-            "Emancipation Day"
-            if self._year >= 1998
-            # First Monday of August.
-            else "First Monday of August"
-        )
-
-        # Culturama Day - Last Lap.
-        self._add_holiday_1_day_past_1st_mon_of_aug("Culturama Day - Last Lap")
-
-        if self._year >= 1998:
-            # National Heroes Day.
-            self._add_observed(self._add_holiday_sep_16("National Heroes Day"))
-
-        # Independence Day.
-        self._add_observed(self._add_holiday_sep_19("Independence Day"))
-
-        # Christmas Day.
-        self._add_observed(self._add_christmas_day("Christmas Day"), rule=SUN_TO_NEXT_TUE)
-
-        # Boxing Day.
-        self._add_observed(self._add_christmas_day_two("Boxing Day"))
-
-    def _populate_workday_holidays(self):
-        # August 25 was declared Kim Collins Day by the government of St. Kitts and Nevis
-        # in honour of one of the track star's most significant accomplishments, the gold
-        # at the World Championships in Paris, France in 2003.
-        if self._year >= 2003:
-            # Kim Collins Day.
-            self._add_holiday_aug_25("Kim Collins Day")
 
 
 class KN(SaintKittsAndNevis):

@@ -85,75 +85,7 @@ class Niger(ObservedHolidayBase, ChristianHolidays, InternationalHolidays, Islam
         kwargs.setdefault("observed_since", 1998)
         super().__init__(*args, **kwargs)
 
-    def _populate_public_holidays(self):
-        # New Year's Day.
-        self._add_observed(self._add_new_years_day(tr("Jour de l'An")))
 
-        # Easter Monday.
-        self._add_easter_monday(tr("Lundi de Pâques"))
-
-        if self._year >= 1995:
-            # National Concord Day.
-            self._add_observed(self._add_holiday_apr_24(tr("Fête nationale de la Concorde")))
-
-        # International Labor Day.
-        self._add_observed(self._add_labor_day(tr("Journée internationale du travail")))
-
-        if self._year >= 2024:
-            # Anniversary of the CNSP Coup.
-            self._add_observed(self._add_holiday_jul_26(tr("Anniversaire du coup d'État du CNSP")))
-
-        self._add_observed(
-            self._add_holiday_aug_3(
-                # Anniversary of the Proclamation of Independence.
-                tr("L'anniversaire de la proclamation de l'indépendance")
-                if self._year >= 1961
-                # Independence Day.
-                else tr("Jour de l'indépendance")
-            )
-        )
-
-        # National Day.
-        self._add_observed(self._add_holiday_dec_18(tr("Fête nationale")))
-
-        # Christmas Day.
-        self._add_observed(self._add_christmas_day(tr("Noël")))
-
-        # Islamic New Year.
-        for dt in self._add_islamic_new_year_day(tr("Jour de l'An musulman")):
-            self._add_observed(dt)
-
-        # Prophet's Birthday.
-        for dt in self._add_mawlid_day(tr("Mouloud")):
-            self._add_observed(dt)
-
-        # Laylat al-Qadr.
-        for dt in self._add_laylat_al_qadr_day(tr("Laylat al-Qadr")):
-            self._add_observed(dt)
-
-        # Eid al-Fitr.
-        for dt in self._add_eid_al_fitr_day(tr("Korité")):
-            self._add_observed(dt)
-
-        # Eid al-Adha.
-        self._add_eid_al_adha_day(tr("Tabaski"))
-
-        # Day after Eid al-Adha.
-        for dt in self._add_eid_al_adha_day_two(tr("Lendemain de la Tabaski")):
-            self._add_observed(dt)
-
-    def _populate_optional_holidays(self):
-        # Ascension Day.
-        self._add_ascension_thursday(tr("Ascension"))
-
-        # Whit Monday.
-        self._add_whit_monday(tr("Lundi de Pentecôte"))
-
-        # Assumption Day.
-        self._add_observed(self._add_assumption_of_mary_day(tr("Assomption")))
-
-        # All Saints' Day.
-        self._add_observed(self._add_all_saints_day(tr("Toussaint")))
 
 
 class NE(Niger):

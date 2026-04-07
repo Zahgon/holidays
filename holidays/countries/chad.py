@@ -57,43 +57,6 @@ class Chad(
         kwargs.setdefault("observed_rule", SUN_TO_NEXT_MON)
         super().__init__(*args, **kwargs)
 
-    def _populate_public_holidays(self):
-        # New Year's Day.
-        self._add_observed(self._add_new_years_day("New Year's Day"))
-
-        # International Women's Day.
-        self._add_observed(self._add_womens_day("International Women's Day"))
-
-        # Easter Monday.
-        self._add_easter_monday("Easter Monday")
-
-        # Labour Day.
-        self._add_observed(self._add_labor_day("Labour Day"))
-
-        # Independence Day.
-        self._add_observed(self._add_holiday_aug_11("Independence Day"))
-
-        # All Saints' Day.
-        self._add_all_saints_day("All Saints' Day")
-
-        # Republic Day.
-        self._add_observed(self._add_holiday_nov_28("Republic Day"))
-
-        if self._year >= 1991:
-            # Freedom and Democracy Day.
-            self._add_observed(self._add_holiday_dec_1("Freedom and Democracy Day"))
-
-        # Christmas Day.
-        self._add_christmas_day("Christmas Day")
-
-        # Eid al-Fitr.
-        self._add_eid_al_fitr_day("Eid al-Fitr")
-
-        # Eid al-Adha.
-        self._add_eid_al_adha_day("Eid al-Adha")
-
-        # Mawlid.
-        self._add_mawlid_day("Mawlid")
 
 
 class TD(Chad):

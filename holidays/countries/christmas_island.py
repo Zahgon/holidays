@@ -88,54 +88,6 @@ class ChristmasIsland(
         kwargs.setdefault("observed_rule", SAT_SUN_TO_NEXT_MON)
         super().__init__(*args, **kwargs)
 
-    def _populate_public_holidays(self):
-        # New Year's Day.
-        self._add_observed(self._add_new_years_day(tr("New Year's Day")))
-
-        # Australia Day.
-        self._add_observed(self._add_holiday_jan_26(tr("Australia Day")))
-
-        # Chinese New Year.
-        name = tr("Chinese New Year")
-        if self._year != 2020:
-            self._add_observed(self._add_chinese_new_years_day(name), rule=SAT_SUN_TO_NEXT_MON_TUE)
-            self._add_observed(
-                self._add_chinese_new_years_day_two(name), rule=SAT_SUN_TO_NEXT_MON_TUE
-            )
-
-        # Labor Day.
-        name = tr("Labour Day")
-        if self._year in {2009, 2010, 2014, 2021, 2025}:
-            self._add_holiday_4th_mon_of_mar(name)
-        else:
-            self._add_holiday_3rd_mon_of_mar(name)
-
-        # Good Friday.
-        self._add_good_friday(tr("Good Friday"))
-
-        # ANZAC Day.
-        self._add_observed(self._add_anzac_day(tr("ANZAC Day")))
-
-        # Territory Day.
-        self._add_holiday_1st_mon_of_oct(tr("Territory Day"))
-
-        self._add_observed(
-            # Boxing Day.
-            self._add_christmas_day_two(tr("Boxing Day")),
-            rule=SAT_SUN_TO_NEXT_MON_TUE + MON_TO_NEXT_TUE,
-        )
-
-        # Christmas Day.
-        self._add_observed(self._add_christmas_day(tr("Christmas Day")))
-
-        # Eid al-Fitr.
-        for dt in self._add_eid_al_fitr_day(tr("Hari Raya Puasa")):
-            self._add_observed(dt)
-
-        # Eid al-Adha.
-        for dt in self._add_eid_al_adha_day(tr("Hari Raya Haji")):
-            if self._year not in {2014, 2025}:
-                self._add_observed(dt)
 
 
 class ChristmasIslandChineseHolidays(_CustomChineseHolidays):

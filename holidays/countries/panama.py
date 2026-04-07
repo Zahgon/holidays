@@ -46,59 +46,7 @@ class Panama(ObservedHolidayBase, ChristianHolidays, InternationalHolidays, Stat
         kwargs.setdefault("observed_since", 1972)
         super().__init__(*args, **kwargs)
 
-    def _populate_public_holidays(self):
-        # New Year's Day.
-        self._add_observed(self._add_new_years_day(tr("Año Nuevo")))
 
-        if self._year >= 1972:
-            # Martyrs' Day.
-            self._add_observed(self._add_holiday_jan_9(tr("Día de los Mártires")))
-
-        if self._year <= 1971:
-            # Constitution Day.
-            self._add_holiday_mar_1(tr("Día de la Constitución"))
-
-        # Carnival Tuesday.
-        self._add_carnival_tuesday(tr("Martes de Carnaval"))
-
-        # Good Friday.
-        self._add_good_friday(tr("Viernes Santo"))
-
-        # Labor Day.
-        self._add_observed(self._add_labor_day(tr("Día del Trabajo")))
-
-        # Separation Day.
-        self._add_observed(self._add_holiday_nov_3(tr("Separación de Panamá de Colombia")))
-
-        # Law #55 of Nov 7, 2001.
-        if self._year >= 2002:
-            # Colon Day.
-            self._add_observed(self._add_holiday_nov_5(tr("Día de Colón")))
-
-        # Cabinet Decree #347 of 1969.
-        if self._year >= 1969:
-            # Los Santos Uprising Day.
-            self._add_observed(self._add_holiday_nov_10(tr("Primer Grito de Independencia")))
-
-        # Independence Day.
-        self._add_observed(self._add_holiday_nov_28(tr("Independencia de Panamá de España")))
-
-        # Mother's Day.
-        self._add_observed(self._add_holiday_dec_8(tr("Día de la Madre")))
-
-        if self._year >= 2022:
-            # National Mourning Day.
-            self._add_observed(self._add_holiday_dec_20(tr("Día de Duelo Nacional")))
-
-        # Christmas Day.
-        self._add_observed(self._add_christmas_day(tr("Navidad")))
-
-    def _populate_bank_holidays(self):
-        # Carnival Monday.
-        self._add_carnival_monday(tr("Lunes de Carnaval"))
-
-        # National Symbols Day.
-        self._add_holiday_nov_4(tr("Día de los Símbolos Patrios"))
 
 
 class PA(Panama):

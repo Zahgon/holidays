@@ -68,49 +68,7 @@ class ElSalvador(HolidayBase, ChristianHolidays, InternationalHolidays):
         InternationalHolidays.__init__(self)
         super().__init__(*args, **kwargs)
 
-    def _populate_public_holidays(self):
-        # New Year's Day.
-        self._add_new_years_day(tr("Año Nuevo"))
 
-        # Maundy Thursday.
-        self._add_holy_thursday(tr("Jueves Santo"))
-
-        # Good Friday.
-        self._add_good_friday(tr("Viernes Santo"))
-
-        # Holy Saturday.
-        self._add_holy_saturday(tr("Sábado Santo"))
-
-        # Labor Day.
-        self._add_labor_day(tr("Día del Trabajo"))
-
-        # Legislative Decree #399 from Apr 14, 2016.
-        if self._year >= 2016:
-            # Mother's Day.
-            self._add_holiday_may_10(tr("Día de la Madre"))
-
-        # Legislative Decree #208 from Jun 17, 2012.
-        if self._year >= 2013:
-            # Father's Day.
-            self._add_holiday_jun_17(tr("Día del Padre"))
-
-        # Celebrations of San Salvador.
-        self._add_holiday_aug_6(tr("Celebración del Divino Salvador del Mundo"))
-
-        # Independence Day.
-        self._add_holiday_sep_15(tr("Día de la Independencia"))
-
-        # All Souls' Day.
-        self._add_all_souls_day(tr("Día de los Difuntos"))
-
-        # Christmas Day.
-        self._add_christmas_day(tr("Navidad"))
-
-    def _populate_subdiv_ss_public_holidays(self):
-        # Feast of San Salvador.
-        name = tr("Fiesta de San Salvador")
-        self._add_holiday_aug_3(name)
-        self._add_holiday_aug_5(name)
 
 
 class SV(ElSalvador):

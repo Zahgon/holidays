@@ -38,44 +38,6 @@ class Monaco(ObservedHolidayBase, ChristianHolidays, InternationalHolidays, Stat
         kwargs.setdefault("observed_rule", SUN_TO_NEXT_MON)
         super().__init__(*args, **kwargs)
 
-    def _populate_public_holidays(self):
-        # New Year's Day.
-        self._add_observed(self._add_new_years_day(tr("Le jour de l'An")))
-
-        # Saint Devote's Day.
-        self._add_holiday_jan_27(tr("La Sainte Dévote"))
-
-        # Easter Monday.
-        self._add_easter_monday(tr("Le lundi de Pâques"))
-
-        # Labor Day.
-        self._add_observed(self._add_labor_day(tr("Fête de la Travaille")))
-
-        # Ascension Day.
-        self._add_ascension_thursday(tr("L'Ascension"))
-
-        # Whit Monday.
-        self._add_whit_monday(tr("Le lundi de Pentecôte"))
-
-        # Corpus Christi.
-        self._add_corpus_christi_day(tr("La Fête Dieu"))
-
-        # Assumption Day.
-        self._add_observed(self._add_assumption_of_mary_day(tr("L'Assomption de Marie")))
-
-        # All Saints' Day.
-        self._add_observed(self._add_all_saints_day(tr("La Toussaint")))
-
-        # Prince's Day.
-        self._add_observed(self._add_holiday_nov_19(tr("La Fête du Prince")))
-
-        # Immaculate Conception.
-        dec_8 = self._add_immaculate_conception_day(tr("L'Immaculée Conception"))
-        if self._year >= 2019:
-            self._move_holiday(dec_8, show_observed_label=False)
-
-        # Christmas Day.
-        self._add_observed(self._add_christmas_day(tr("Noël")))
 
 
 class MC(Monaco):

@@ -98,9 +98,6 @@ class _BalineseSakaLunar:
         2050: (MAR, 24),
     }
 
-    def _get_holiday(self, holiday: str, year: int) -> date | None:
-        dt = getattr(self, f"{holiday}_DATES", {}).get(year, ())
-        return date(year, *dt) if dt else None
 
     def nyepi_date(self, year: int) -> date | None:
         """
@@ -108,4 +105,4 @@ class _BalineseSakaLunar:
             * [1983-2025](https://id.wikipedia.org/wiki/Indonesia_dalam_tahun_1983)
             * [2020-2050](https://web.archive.org/web/20240718011857/https://www.balitrips.com/balinese-temples-ceremony)
         """
-        return self._get_holiday(NYEPI, year)
+        pass

@@ -53,56 +53,6 @@ class CentralAfricanRepublic(
         )
         super().__init__(*args, **kwargs)
 
-    def _populate_public_holidays(self):
-        # New Year's Day.
-        self._add_new_years_day(tr("Jour de l'an"))
-
-        if self._year >= 1960:
-            # Barthélemy Boganda Day.
-            self._add_holiday_mar_29(tr("Journée Barthélemy Boganda"))
-
-        # Easter Monday.
-        self._add_easter_monday(tr("Lundi de Pâques"))
-
-        # Labor Day.
-        self._add_labor_day(tr("Fête du Travail"))
-
-        # Ascension Day.
-        self._add_ascension_thursday(tr("Ascension"))
-
-        # Whit Monday.
-        self._add_whit_monday(tr("Lundi de Pentecôte"))
-
-        if self._year >= 2007:
-            # General Prayer Day.
-            self._add_holiday_jun_30(tr("Journée de prière générale"))
-
-        if self._year >= 1960:
-            # Independence Day.
-            self._add_holiday_aug_13(tr("Jour de l'indépendance"))
-
-        # Assumption Day.
-        self._add_assumption_of_mary_day(tr("Assomption"))
-
-        # All Saints' Day.
-        self._add_all_saints_day(tr("Toussaint"))
-
-        # National Day.
-        name = tr("Fête nationale")
-        if self._year in {1977, 1978}:
-            self._add_holiday_dec_4(name)
-        else:
-            self._add_holiday_dec_1(name)
-
-        # Christmas Day.
-        self._add_christmas_day(tr("Jour de Noël"))
-
-        if self._year >= 2015:
-            # Eid al-Fitr.
-            self._add_eid_al_fitr_day(tr("Aïd al-Fitr"))
-
-            # Eid al-Adha.
-            self._add_eid_al_adha_day(tr("Aïd al-Adha"))
 
 
 class CF(CentralAfricanRepublic):

@@ -82,56 +82,6 @@ class Mauritius(
         StaticHolidays.__init__(self, cls=MauritiusStaticHolidays)
         super().__init__(*args, **kwargs)
 
-    def _populate_public_holidays(self):
-        # New Year's Day.
-        self._add_new_years_day(tr("New Year's Day"))
-
-        # Day after New Year's Day.
-        self._add_new_years_day_two(tr("Day after New Year's Day"))
-
-        # Abolition of Slavery.
-        self._add_holiday_feb_1(tr("Abolition of Slavery"))
-
-        # Independence and Republic Day.
-        self._add_holiday_mar_12(tr("Independence and Republic Day"))
-
-        # Labor Day.
-        self._add_labor_day(tr("Labour Day"))
-
-        if self._year >= 2016 and self._year % 2 == 0:
-            # Assumption Day.
-            self._add_assumption_of_mary_day(tr("Assumption of the Blessed Virgin Mary"))
-
-        if self._year <= 2015 or self._year % 2 != 0:
-            # All Saints' Day.
-            self._add_all_saints_day(tr("All Saints' Day"))
-
-        # Arrival of Indentured Laborers.
-        self._add_holiday_nov_2(tr("Arrival of Indentured Labourers"))
-
-        # Christmas Day.
-        self._add_christmas_day(tr("Christmas Day"))
-
-        # Chinese Spring Festival.
-        self._add_chinese_new_years_day(tr("Chinese Spring Festival"))
-
-        # Eid al-Fitr.
-        self._add_eid_al_fitr_day(tr("Eid-ul-Fitr"))
-
-        # Thaipusam.
-        self._add_thaipusam(tr("Thaipoosam Cavadee"))
-
-        # Maha Shivaratri.
-        self._add_maha_shivaratri(tr("Maha Shivaratree"))
-
-        # Ugadi.
-        self._add_gudi_padwa(tr("Ougadi"))
-
-        # Ganesh Chaturthi.
-        self._add_ganesh_chaturthi(tr("Ganesh Chaturthi"))
-
-        # Diwali.
-        self._add_diwali_india(tr("Divali"))
 
 
 class MU(Mauritius):

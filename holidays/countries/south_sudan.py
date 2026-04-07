@@ -53,58 +53,7 @@ class SouthSudan(HolidayBase, ChristianHolidays, InternationalHolidays, IslamicH
         )
         super().__init__(*args, **kwargs)
 
-    def _populate_public_holidays(self):
-        # New Year's Day.
-        self._add_new_years_day("New Year's Day")
 
-        # Peace Agreement Day.
-        self._add_holiday_jan_9("Peace Agreement Day")
-
-        # Good Friday.
-        self._add_good_friday("Good Friday")
-
-        # Holy Saturday.
-        self._add_holy_saturday("Holy Saturday")
-
-        # Easter Sunday.
-        self._add_easter_sunday("Easter Sunday")
-
-        # Easter Monday.
-        self._add_easter_monday("Easter Monday")
-
-        # International Labour Day.
-        self._add_labor_day("International Labour Day")
-
-        # SPLA Day.
-        self._add_holiday_may_16("SPLA Day")
-
-        # Independence Day.
-        self._add_holiday_jul_9("Independence Day")
-
-        # Martyrs' Day.
-        self._add_holiday_jul_30("Martyrs' Day")
-
-        # Christmas Eve.
-        self._add_christmas_eve("Christmas Eve")
-
-        # Christmas Day.
-        self._add_christmas_day("Christmas Day")
-
-        # Second Day of Christmas.
-        self._add_christmas_day_two("Second Day of Christmas")
-
-        # Eid al-Fitr.
-        self._add_eid_al_fitr_day("Eid al-Fitr")
-
-        # Eid al-Adha.
-        self._add_eid_al_adha_day("Eid al-Adha")
-
-    def _populate_islamic_holidays(self):
-        # Eid al-Fitr Holiday.
-        self._add_eid_al_fitr_day_two("Eid al-Fitr Holiday")
-
-        # Eid al-Adha Holiday.
-        self._add_eid_al_adha_day_two("Eid al-Adha Holiday")
 
 
 class SS(SouthSudan):

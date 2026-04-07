@@ -27,9 +27,7 @@ class BalineseSakaCalendarHolidays:
         """
         Add Balinese Saka calendar holiday.
         """
-        if dt is None:
-            return None
-        return self._add_holiday(name, dt)
+        pass
 
     def _add_nyepi(self, name) -> date | None:
         """
@@ -39,6 +37,4 @@ class BalineseSakaCalendarHolidays:
         Isakawarsa (Saka new year) according to the Balinese calendar.
         https://en.wikipedia.org/wiki/Nyepi
         """
-        return self._add_balinese_saka_calendar_holiday(
-            name, self._balinese_saka_calendar.nyepi_date(self._year)
-        )
+        pass

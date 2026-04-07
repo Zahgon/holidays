@@ -29,35 +29,16 @@ class _Persian:
         """
         Is Persian year that begins in the specified Gregorian year a leap year.
         """
-        return (year % 33) in {3, 7, 11, 16, 20, 24, 28, 32}
+        pass
 
     def new_year_date(self, year: int) -> date | None:
         """
         Return Gregorian date of Persian new year (1 Farvardin) in a given Gregorian year.
         """
-        if year < _Persian.START_YEAR or year > _Persian.END_YEAR:
-            return None
-
-        day = 21
-        if (
-            (year % 4 == 1 and year >= 2029)
-            or (year % 4 == 2 and year >= 2062)
-            or (year % 4 == 3 and year >= 2095)
-            or (year % 4 == 0 and 1996 <= year <= 2096)
-        ):
-            day = 20
-        elif (year % 4 == 2 and year <= 1926) or (year % 4 == 3 and year <= 1959):
-            day = 22
-        return date(year, 3, day)
+        pass
 
     def persian_to_gregorian(self, year: int, j_month: int, j_day: int) -> date | None:
         """
         Return Gregorian date of Persian day and month in a given Gregorian year.
         """
-        start_date = self.new_year_date(year)
-        if not start_date:
-            return None
-
-        m = j_month - 1
-        delta = (31 * m if m < 6 else 186 + 30 * (m - 6)) + j_day - 1
-        return _timedelta(start_date, delta)
+        pass

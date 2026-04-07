@@ -45,39 +45,6 @@ class GuineaBissau(HolidayBase, ChristianHolidays, InternationalHolidays, Islami
         )
         super().__init__(*args, **kwargs)
 
-    def _populate_public_holidays(self):
-        # New Year's Day.
-        self._add_new_years_day(tr("Ano Novo"))
-
-        # National Heroes' Day.
-        self._add_holiday_jan_20(tr("Dia dos Heróis Nacionais"))
-
-        # Day of the Beginning of the Armed Struggle.
-        self._add_holiday_jan_23(tr("Dia do Início da Luta Armada"))
-
-        # International Women's Day.
-        self._add_womens_day(tr("Dia Internacional da Mulher"))
-
-        # Easter Sunday.
-        self._add_easter_sunday(tr("Páscoa"))
-
-        # Worker's Day.
-        self._add_labor_day(tr("Dia do Trabalhador"))
-
-        # Pidjiguiti Day.
-        self._add_holiday_aug_3(tr("Dia de Pidjiguiti"))
-
-        # Independence Day.
-        self._add_holiday_sep_24(tr("Dia da Independência"))
-
-        # Christmas Day.
-        self._add_christmas_day(tr("Dia de Natal"))
-
-        # Eid al-Fitr.
-        self._add_eid_al_fitr_day(tr("Korité"))
-
-        # Eid al-Adha.
-        self._add_eid_al_adha_day(tr("Tabaski"))
 
 
 class GW(GuineaBissau):

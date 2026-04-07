@@ -35,50 +35,7 @@ class Luxembourg(HolidayBase, ChristianHolidays, InternationalHolidays):
         InternationalHolidays.__init__(self)
         super().__init__(*args, **kwargs)
 
-    def _populate_public_holidays(self):
-        # New Year's Day.
-        self._add_new_years_day(tr("Neijoerschdag"))
 
-        # Easter Monday.
-        self._add_easter_monday(tr("Ouschterméindeg"))
-
-        # Labor Day.
-        self._add_labor_day(tr("Dag vun der Aarbecht"))
-
-        if self._year >= 2019:
-            # Europe Day.
-            self._add_europe_day(tr("Europadag"))
-
-        # Ascension Day.
-        self._add_ascension_thursday(tr("Christi Himmelfaart"))
-
-        # Whit Monday.
-        self._add_whit_monday(tr("Péngschtméindeg"))
-
-        # National Day.
-        self._add_holiday_jun_23(tr("Nationalfeierdag"))
-
-        # Assumption Day.
-        self._add_assumption_of_mary_day(tr("Léiffrawëschdag"))
-
-        # All Saints' Day.
-        self._add_all_saints_day(tr("Allerhellgen"))
-
-        # Christmas Day.
-        self._add_christmas_day(tr("Chrëschtdag"))
-
-        # Saint Stephen's Day.
-        self._add_christmas_day_two(tr("Stiefesdag"))
-
-    def _populate_bank_holidays(self):
-        # Good Friday.
-        self._add_good_friday(tr("Karfreideg"))
-
-        # Christmas Eve (afternoon).
-        self._add_christmas_eve(tr("Hellegowend (nomëtteg)"))
-
-        # New Year's Eve.
-        self._add_new_years_eve(tr("Silvester"))
 
 
 class LU(Luxembourg):

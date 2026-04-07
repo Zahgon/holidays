@@ -65,80 +65,8 @@ class Rwanda(ObservedHolidayBase, ChristianHolidays, InternationalHolidays, Isla
         Applies `SAT_TO_NEXT_WORKDAY` instead of `SAT_SUN_TO_NEXT_WORKDAY`
         observed_rule for Day after New Year's Day and Boxing Day.
         """
-        special_cases = {
-            # Day after New Year's Day.
-            self.tr("Umunsi ukurikira Ubunani"),
-            # Boxing Day.
-            self.tr("Umunsi ukurikira Noheli"),
-        }
-        for dt in sorted(dts):
-            for name in self.get_list(dt):
-                self._add_observed(
-                    dt,
-                    name,
-                    rule=SAT_TO_NEXT_WORKDAY if name in special_cases else SAT_SUN_TO_NEXT_WORKDAY,
-                )
+        pass
 
-    def _populate_public_holidays(self):
-        dts_observed = set()
-
-        # New Year's Day.
-        dt = self._add_new_years_day(tr("Ubunani"))
-        if self._year >= 2018:
-            dts_observed.add(dt)
-
-        # Added via Presidential Order N° 42/03 of 30/06/2015.
-        if self._year >= 2016:
-            # Day after New Year's Day.
-            dts_observed.add(self._add_new_years_day_two(tr("Umunsi ukurikira Ubunani")))
-
-        # National Heroes' Day.
-        dts_observed.add(self._add_holiday_feb_1(tr("Umunsi w'Intwari")))
-
-        # Memorial Day of Genocide perpetrated against the Tutsi in 1994.
-        self._add_holiday_apr_7(tr("Umunsi wo Kwibuka Jenoside yakorewe Abatutsi mu 1994"))
-
-        # Good Friday.
-        self._add_good_friday(tr("Umunsi wa Gatanu Mutagatifu"))
-
-        # Added via Presidential Order N° 54/01 of 24/02/2017.
-        if self._year >= 2017:
-            # Easter Monday.
-            self._add_easter_monday(tr("Ku wa mbere wa Pasika"))
-
-        # Labor Day.
-        dts_observed.add(self._add_labor_day(tr("Umunsi Mukuru w'Umurimo")))
-
-        # Independence Day.
-        dts_observed.add(self._add_holiday_jul_1(tr("Umunsi w'Ubwigenge")))
-
-        # Liberation Day.
-        dts_observed.add(self._add_holiday_jul_4(tr("Umunsi wo Kwibohora")))
-
-        # Added via Presidential Order N° 42/03 of 30/06/2015.
-        if self._year >= 2015:
-            # Umuganura Day.
-            self._add_holiday_1st_fri_of_aug(tr("Umunsi w'Umuganura"))
-
-        # Assumption Day.
-        dts_observed.add(self._add_assumption_of_mary_day(tr("Ijyanwa mu Ijuru rya Bikiramariya")))
-
-        # Christmas Day.
-        dts_observed.add(self._add_christmas_day(tr("Noheli")))
-
-        # Boxing Day.
-        dts_observed.add(self._add_christmas_day_two(tr("Umunsi ukurikira Noheli")))
-
-        # Eid al-Fitr.
-        dts_observed.update(self._add_eid_al_fitr_day(tr("Eid El Fitr")))
-
-        # Added via Presidential Order N° 42/03 of 30/06/2015.
-        if self._year >= 2015:
-            # Eid al-Adha.
-            dts_observed.update(self._add_eid_al_adha_day(tr("Eid al-Adha")))
-
-        if self.observed:
-            self._populate_observed(dts_observed)
 
 
 class RW(Rwanda):

@@ -68,97 +68,9 @@ class Algeria(
         IslamicHolidays.__init__(self, show_estimated=islamic_show_estimated)
         super().__init__(*args, **kwargs)
 
-    def _get_weekend(self, dt: date) -> set[int]:
-        # The resting days are Friday and Saturday since 2009.
-        # Previously, these were on Thursday and Friday as implemented in 1976.
-        if dt.year >= 2009:
-            return {FRI, SAT}
-        elif dt.year >= 1976:
-            return {THU, FRI}
-        else:
-            return {SAT, SUN}
 
-    def _populate_public_holidays(self):
-        # New Year's Day.
-        self._add_new_years_day(tr("رأس السنة الميلادية"))
 
-        # First Celebrated in 2018.
-        # Reaffirmed via Loi n° 18-12 du 18 Chaoual 1439.
-        if self._year >= 2018:
-            # Amazigh New Year.
-            self._add_holiday_jan_12(tr("رأس السنة الأمازيغية"))
 
-        # Labor Day.
-        self._add_labor_day(tr("عيد العمال"))
-
-        # Name changed in Loi n° 05-06 du 17 Rabie El Aoeul 1426.
-        self._add_holiday_jul_5(
-            # Independence Day.
-            tr("عيد الاستقلال")
-            if self._year >= 2005
-            # Independence and National Liberation Front Day.
-            else tr("عيد الاستقلال وجبهة التحرير الوطني")
-        )
-
-        # Revolution Day.
-        self._add_holiday_nov_1(tr("عيد الثورة"))
-
-        # Islamic New Year.
-        self._add_islamic_new_year_day(tr("رأس السنة الهجرية"))
-
-        # Ashura.
-        self._add_ashura_day(tr("عاشورة"))
-
-        # Prophet's Birthday.
-        self._add_mawlid_day(tr("عيد المولد النبوي"))
-
-        # Eid al-Fitr.
-        name = tr("عيد الفطر")
-        self._add_eid_al_fitr_day(name)
-        self._add_eid_al_fitr_day_two(name)
-        # Added via Loi n° 23-10 du 8 Dhou El Hidja 1444.
-        if self._year >= 2024:
-            self._add_eid_al_fitr_day_three(name)
-
-        # Eid al-Adha.
-        name = tr("عيد الأضحى")
-        self._add_eid_al_adha_day(name)
-        # Added via Ordonnance n° 68-419 du 26 juin 1968.
-        if self._year >= 1969:
-            self._add_eid_al_adha_day_two(name)
-            # Added via Loi n° 23-10 du 8 Dhou El Hidja 1444.
-            if self._year >= 2023:
-                self._add_eid_al_adha_day_three(name)
-
-    def _populate_christian_holidays(self):
-        # As outlined in Loi n° 63-278 du 26 juillet 1963.
-
-        # Easter Monday.
-        self._add_easter_monday(tr("إثنين الفصح"))
-
-        # Ascension Day.
-        self._add_ascension_thursday(tr("عيد الصعود"))
-
-        # Whit Monday.
-        self._add_whit_monday(tr("إثنين العنصرة"))
-
-        # Assumption Day.
-        self._add_assumption_of_mary_day(tr("عيد انتقال السيدة العذراء"))
-
-        # Christmas Day.
-        self._add_christmas_day(tr("عيد الميلاد"))
-
-    def _populate_hebrew_holidays(self):
-        # As outlined in Loi n° 63-278 du 26 juillet 1963.
-
-        # Rosh Hashanah.
-        self._add_rosh_hashanah(tr("رأس السنة العبرية"))
-
-        # Yom Kippur.
-        self._add_yom_kippur(tr("يوم الغفران"))
-
-        # Pesach.
-        self._add_passover(tr("عيد الفصح اليهودي"))
 
 
 class DZ(Algeria):

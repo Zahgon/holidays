@@ -213,21 +213,7 @@ def country_holidays(
     `HolidayBase` class and define your own `_populate` method.
     See documentation for examples.
     """
-    import holidays
-
-    try:
-        return getattr(holidays, country)(
-            years=years,
-            subdiv=subdiv,
-            expand=expand,
-            observed=observed,
-            prov=prov,
-            state=state,
-            language=language,
-            categories=categories,
-        )
-    except AttributeError:
-        raise NotImplementedError(f"Country {country} not available")
+    pass
 
 
 def financial_holidays(
@@ -309,19 +295,7 @@ def financial_holidays(
     See [country_holidays()][holidays.utils.country_holidays] documentation for further
     details and examples.
     """
-    import holidays
-
-    try:
-        return getattr(holidays, market)(
-            years=years,
-            subdiv=subdiv,
-            expand=expand,
-            observed=observed,
-            language=language,
-            categories=categories,
-        )
-    except AttributeError:
-        raise NotImplementedError(f"Financial market {market} not available")
+    pass
 
 
 def CountryHoliday(  # noqa: N802
@@ -337,11 +311,7 @@ def CountryHoliday(  # noqa: N802
     Note:
         Deprecated name for `country_holidays()`.
     """
-
-    warnings.warn(
-        "CountryHoliday is deprecated, use country_holidays instead.", DeprecationWarning
-    )
-    return country_holidays(country, subdiv, years, expand, observed, prov, state)
+    pass
 
 
 def _list_localized_entities(entity_codes: Iterable[str]) -> dict[str, list[str]]:
@@ -356,16 +326,7 @@ def _list_localized_entities(entity_codes: Iterable[str]) -> dict[str, list[str]
         languages (either ISO 639-1 or a combination of ISO 639-1 and ISO 3166-1 codes joined
         with "_").
     """
-    import holidays
-
-    localized_countries = {}
-    for entity_code in entity_codes:
-        languages = getattr(holidays, entity_code).supported_languages
-        if not languages:
-            continue
-        localized_countries[entity_code] = sorted(languages)
-
-    return localized_countries
+    pass
 
 
 @cache
@@ -381,7 +342,7 @@ def list_localized_countries(include_aliases: bool = True) -> dict[str, list[str
         list of supported languages (either ISO 639-1 or a combination of ISO 639-1
         and ISO 3166-1 codes joined with "_").
     """
-    return _list_localized_entities(EntityLoader.get_country_codes(include_aliases))
+    pass
 
 
 @cache
@@ -396,7 +357,7 @@ def list_localized_financial(include_aliases: bool = True) -> dict[str, list[str
         A dictionary where key is a market code and value is a list of supported
         subdivision codes.
     """
-    return _list_localized_entities(EntityLoader.get_financial_codes(include_aliases))
+    pass
 
 
 def _list_supported_entities(entity_codes: Iterable[str]) -> dict[str, list[str]]:
@@ -410,12 +371,7 @@ def _list_supported_entities(entity_codes: Iterable[str]) -> dict[str, list[str]
         A dictionary where key is an entity code and value is a list of supported
         subdivision codes.
     """
-    import holidays
-
-    return {
-        country_code: list(getattr(holidays, country_code).subdivisions)
-        for country_code in entity_codes
-    }
+    pass
 
 
 @cache
@@ -430,7 +386,7 @@ def list_supported_countries(include_aliases: bool = True) -> dict[str, list[str
         A dictionary where key is an ISO 3166-1 alpha-2 country code and value
         is a list of supported subdivision codes.
     """
-    return _list_supported_entities(EntityLoader.get_country_codes(include_aliases))
+    pass
 
 
 @cache
@@ -445,7 +401,7 @@ def list_supported_financial(include_aliases: bool = True) -> dict[str, list[str
         A dictionary where key is a market code and value is a list of supported
         subdivision codes.
     """
-    return _list_supported_entities(EntityLoader.get_financial_codes(include_aliases))
+    pass
 
 
 def list_long_breaks(
@@ -468,30 +424,4 @@ def list_long_breaks(
     Returns:
         A list of consecutive holidays longer than or equal to the specified minimum length.
     """
-    long_breaks = []
-    seen_dates = set()
-
-    for dt in sorted(instance.keys()):
-        if dt in seen_dates:
-            continue
-
-        previous_working_day = instance.get_nth_working_day(dt, -1)
-        next_working_day = instance.get_nth_working_day(dt, +1)
-        long_break_length = (next_working_day - previous_working_day).days - 1
-
-        if long_break_length < minimum_break_length:
-            continue
-
-        is_long_break = not require_weekend_overlap
-        long_break_dates = []
-        for delta_days in range(1, long_break_length + 1):
-            holiday = _timedelta(previous_working_day, delta_days)
-            if not is_long_break and instance._is_weekend(holiday):
-                is_long_break = True
-            long_break_dates.append(holiday)
-            seen_dates.add(holiday)
-
-        if is_long_break:
-            long_breaks.append(long_break_dates)
-
-    return long_breaks
+    pass

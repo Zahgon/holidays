@@ -56,53 +56,6 @@ class BurkinaFaso(ObservedHolidayBase, ChristianHolidays, InternationalHolidays,
         kwargs.setdefault("observed_rule", SUN_TO_NEXT_MON)
         super().__init__(*args, **kwargs)
 
-    def _populate_public_holidays(self):
-        # New Year's Day.
-        self._add_observed(self._add_new_years_day(tr("New Year's Day")))
-
-        if self._year >= 1967:
-            # Revolution Day.
-            self._add_observed(self._add_holiday_jan_3(tr("Revolution Day")))
-
-        # International Women's Day.
-        self._add_observed(self._add_womens_day(tr("International Women's Day")))
-
-        # Easter Monday.
-        self._add_easter_monday(tr("Easter Monday"))
-
-        # Labor Day.
-        self._add_observed(self._add_labor_day(tr("Labour Day")))
-
-        # Ascension Day.
-        self._add_ascension_thursday(tr("Ascension Day"))
-
-        # Independence Day.
-        self._add_observed(self._add_holiday_aug_5(tr("Independence Day")))
-
-        # Assumption Day.
-        self._add_observed(self._add_assumption_of_mary_day(tr("Assumption Day")))
-
-        if self._year >= 2016:
-            # Martyrs' Day.
-            self._add_observed(self._add_holiday_oct_31(tr("Martyrs' Day")))
-
-        # All Saints' Day.
-        self._add_observed(self._add_all_saints_day(tr("All Saints' Day")))
-
-        # Proclamation of Independence Day.
-        self._add_observed(self._add_holiday_dec_11(tr("Proclamation of Independence Day")))
-
-        # Christmas Day.
-        self._add_observed(self._add_christmas_day(tr("Christmas Day")))
-
-        # Eid al-Fitr.
-        self._add_eid_al_fitr_day(tr("Eid al-Fitr"))
-
-        # Eid al-Adha.
-        self._add_eid_al_adha_day(tr("Eid al-Adha"))
-
-        # Prophet's Birthday.
-        self._add_mawlid_day(tr("Mawlid"))
 
 
 class BF(BurkinaFaso):

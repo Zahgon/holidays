@@ -24,16 +24,7 @@ def _normalize_arguments(cls, value):
         A set created from `value` argument.
 
     """
-    if value is None:
-        return set()
-
-    if isinstance(value, str):
-        return {cls(value)}
-
-    try:
-        return {cls(v) for v in value}
-    except TypeError:  # non-iterable
-        return {cls(value)}
+    pass
 
 
 def _normalize_tuple(value):
@@ -46,4 +37,4 @@ def _normalize_tuple(value):
         An unchanged object for tuple of tuples, e.g., ((JAN, 10), (DEC, 31)).
         An object put into a tuple otherwise, e.g., ((JAN, 10),).
     """
-    return value if not value or isinstance(value[0], tuple) else (value,)
+    pass

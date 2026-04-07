@@ -31,9 +31,7 @@ class PersianCalendarHolidays:
         Ayatollah Ruhollah Khomeini was an Iranian revolutionary, politician and religious leader.
         https://en.wikipedia.org/wiki/Ruhollah_Khomeini
         """
-        return self._add_persian_calendar_holiday(
-            name, self._persian_calendar.persian_to_gregorian(self._year, 3, 14)
-        )
+        pass
 
     def _add_islamic_emirat_victory_day(self, name: str) -> date | None:
         """
@@ -42,9 +40,7 @@ class PersianCalendarHolidays:
         Anniversary of the Taliban forces arrival in Kabul.
         https://en.wikipedia.org/wiki/Fall_of_Kabul_(2021)
         """
-        return self._add_persian_calendar_holiday(
-            name, self._persian_calendar.persian_to_gregorian(self._year, 5, 24)
-        )
+        pass
 
     def _add_islamic_republic_day(self, name: str) -> date | None:
         """
@@ -54,9 +50,7 @@ class PersianCalendarHolidays:
         that the results of the March 1979 Iranian Islamic Republic referendum were announced.
         https://en.wikipedia.org/wiki/Islamic_Republic_Day
         """
-        return self._add_persian_calendar_holiday(
-            name, self._persian_calendar.persian_to_gregorian(self._year, 1, 12)
-        )
+        pass
 
     def _add_islamic_revolution_day(self, name: str) -> date | None:
         """
@@ -67,9 +61,7 @@ class PersianCalendarHolidays:
         which is headed by Imam Khomeini.
         https://en.wikipedia.org/wiki/Anniversary_of_Islamic_Revolution
         """
-        return self._add_persian_calendar_holiday(
-            name, self._persian_calendar.persian_to_gregorian(self._year - 1, 11, 22)
-        )
+        pass
 
     def _add_khordad_uprising_day(self, name: str) -> date | None:
         """
@@ -80,21 +72,14 @@ class PersianCalendarHolidays:
         of Ayatollah Ruhollah Khomeini.
         https://en.wikipedia.org/wiki/June_5,_1963_demonstrations_in_Iran
         """
-        return self._add_persian_calendar_holiday(
-            name, self._persian_calendar.persian_to_gregorian(self._year, 3, 15)
-        )
+        pass
 
     def _add_last_day_of_year(self, name: str) -> date | None:
         """
         If previous year is a leap year, its 12th month (Esfand) has 30 days,
         and this 30th day is a holiday.
         """
-        if self._persian_calendar.is_leap_year(self._year - 1):
-            return self._add_persian_calendar_holiday(
-                name, self._persian_calendar.new_year_date(self._year), days_delta=-1
-            )
-        else:
-            return None
+        pass
 
     def _add_natures_day(self, name: str) -> date | None:
         """
@@ -103,9 +88,7 @@ class PersianCalendarHolidays:
         Nature's Day is an Iranian festival, during which people spend time picnicking outdoors.
         https://en.wikipedia.org/wiki/Sizdah_Be-dar
         """
-        return self._add_persian_calendar_holiday(
-            name, self._persian_calendar.persian_to_gregorian(self._year, 1, 13)
-        )
+        pass
 
     def _add_nowruz_day(self, name: str) -> date | None:
         """
@@ -115,33 +98,25 @@ class PersianCalendarHolidays:
         calendar, on the spring equinox.
         https://en.wikipedia.org/wiki/Nowruz
         """
-        return self._add_persian_calendar_holiday(
-            name, self._persian_calendar.new_year_date(self._year)
-        )
+        pass
 
     def _add_nowruz_day_two(self, name: str) -> date | None:
         """
         Add Nowruz Day Two.
         """
-        return self._add_persian_calendar_holiday(
-            name, self._persian_calendar.new_year_date(self._year), days_delta=+1
-        )
+        pass
 
     def _add_nowruz_day_three(self, name: str) -> date | None:
         """
         Add Nowruz Day Three.
         """
-        return self._add_persian_calendar_holiday(
-            name, self._persian_calendar.new_year_date(self._year), days_delta=+2
-        )
+        pass
 
     def _add_nowruz_day_four(self, name: str) -> date | None:
         """
         Add Nowruz Day Four.
         """
-        return self._add_persian_calendar_holiday(
-            name, self._persian_calendar.new_year_date(self._year), days_delta=+3
-        )
+        pass
 
     def _add_oil_nationalization_day(self, name: str) -> date | None:
         """
@@ -151,9 +126,7 @@ class PersianCalendarHolidays:
         parliament (Majlis) to seize control of Iran's oil industry.
         https://en.wikipedia.org/wiki/Nationalization_of_the_Iranian_oil_industry
         """
-        return self._add_persian_calendar_holiday(
-            name, self._persian_calendar.persian_to_gregorian(self._year - 1, 12, 29)
-        )
+        pass
 
     def _add_persian_calendar_holiday(
         self, name: str, dt: date | None, days_delta: int = 0
@@ -161,8 +134,4 @@ class PersianCalendarHolidays:
         """
         Add Persian calendar holiday.
         """
-        if dt is None:
-            return None
-        if days_delta != 0:
-            dt = _timedelta(dt, days_delta)
-        return self._add_holiday(name, dt)
+        pass

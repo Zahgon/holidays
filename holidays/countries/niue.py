@@ -50,48 +50,6 @@ class Niue(ObservedHolidayBase, ChristianHolidays, InternationalHolidays, Static
         kwargs.setdefault("observed_rule", SAT_SUN_TO_NEXT_MON_TUE)
         super().__init__(*args, **kwargs)
 
-    def _populate_public_holidays(self):
-        # New Year's Day.
-        self._add_observed(self._add_new_years_day(tr("New Year's Day")))
-
-        # Takai Commission Holiday.
-        self._add_observed(self._add_new_years_day_two(tr("Takai Commission Holiday")))
-
-        # Good Friday.
-        self._add_good_friday(tr("Good Friday"))
-
-        # Easter Monday.
-        self._add_easter_monday(tr("Easter Monday"))
-
-        # ANZAC Day.
-        self._add_observed(self._add_anzac_day(tr("ANZAC Day")), rule=SAT_SUN_TO_NEXT_MON)
-
-        self._add_holiday_1st_mon_of_jun(
-            # King's Birthday.
-            tr("King's Birthday")
-            if self._year >= 2023
-            # Queen's Birthday.
-            else tr("Queen's Birthday")
-        )
-
-        if self._year >= 1974:
-            # Constitution Day.
-            self._add_observed(self._add_holiday_oct_19(tr("Constitution Day")))
-
-            # Constitution Day Holiday.
-            self._add_observed(self._add_holiday_oct_20(tr("Constitution Day Holiday")))
-        else:
-            # Annexation Day.
-            self._add_holiday_3rd_mon_of_oct(tr("Annexation Day"))
-
-        # Peniamina Gospel Day.
-        self._add_holiday_4th_mon_of_oct(tr("Peniamina Gospel Day"))
-
-        # Christmas Day.
-        self._add_observed(self._add_christmas_day(tr("Christmas Day")))
-
-        # Boxing Day.
-        self._add_observed(self._add_christmas_day_two(tr("Boxing Day")))
 
 
 class NU(Niue):

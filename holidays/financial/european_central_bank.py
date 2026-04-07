@@ -34,18 +34,6 @@ class EuropeanCentralBank(HolidayBase, ChristianHolidays, InternationalHolidays)
         StaticHolidays.__init__(self, EuropeanCentralBankStaticHolidays)
         super().__init__(*args, **kwargs)
 
-    def _populate_public_holidays(self):
-        self._add_new_years_day("New Year's Day")
-
-        self._add_good_friday("Good Friday")
-
-        self._add_easter_monday("Easter Monday")
-
-        self._add_labor_day("Labour Day")
-
-        self._add_christmas_day("Christmas Day")
-
-        self._add_christmas_day_two("Christmas Holiday")
 
 
 class XECB(EuropeanCentralBank):

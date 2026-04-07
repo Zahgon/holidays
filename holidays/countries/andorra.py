@@ -105,120 +105,17 @@ class Andorra(HolidayBase, ChristianHolidays, InternationalHolidays):
         InternationalHolidays.__init__(self)
         super().__init__(*args, **kwargs)
 
-    def _populate_public_holidays(self) -> None:
-        # New Year's Day.
-        self._add_new_years_day(tr("Cap d'Any"))
 
-        # Epiphany.
-        self._add_epiphany_day(tr("Reis"))
-
-        # Carnival.
-        self._add_carnival_monday(tr("Carnaval"))
-
-        if self._year >= 1994:
-            # Constitution Day.
-            self._add_holiday_mar_14(tr("Dia de la Constitució"))
-
-        # Good Friday.
-        self._add_good_friday(tr("Divendres Sant"))
-
-        # Easter Monday.
-        self._add_easter_monday(tr("Dilluns de Pasqua"))
-
-        # Labor Day.
-        self._add_labor_day(tr("Festa del treball"))
-
-        # Whit Monday.
-        self._add_whit_monday(tr("Dilluns de Pentecosta"))
-
-        # Assumption Day.
-        self._add_assumption_of_mary_day(tr("Assumpció"))
-
-        # Our Lady of Meritxell.
-        self._add_holiday_sep_8(tr("Nostra Senyora de Meritxell"))
-
-        # All Saints' Day.
-        self._add_all_saints_day(tr("Tots Sants"))
-
-        # Immaculate Conception.
-        self._add_immaculate_conception_day(tr("Immaculada Concepció"))
-
-        # Christmas Day.
-        self._add_christmas_day(tr("Nadal"))
-
-        # Saint Stephen's Day.
-        self._add_christmas_day_two(tr("Sant Esteve"))
-
-    def _populate_subdiv_02_public_holidays(self):
-        # Saint Roch's Day.
-        self._add_holiday_aug_16(tr("Sant Roc"))
 
     def _populate_subdiv_03_public_holidays(self):
         # There are no holidays common to the whole parish.
         pass
 
-    def _populate_subdiv_04_public_holidays(self):
-        # Saint Anthony's Day.
-        self._add_holiday_jan_17(tr("Sant Antoni"))
 
-    def _populate_subdiv_05_public_holidays(self):
-        # Saint Peter's Day.
-        self._add_saints_peter_and_paul_day(tr("Sant Pere"))
 
-    def _populate_subdiv_06_public_holidays(self):
-        # Saint Julian's Day.
-        self._add_holiday_jan_7(tr("Sant Julià"))
 
-        # Virgin Mary of Canòlich.
-        self._add_holiday_last_sat_of_may(tr("Diada de Canòlich"))
 
-        # Sant Julià de Lòria Festival.
-        name = tr("Festa Major de Sant Julià de Lòria")
-        self._add_holiday_2_days_past_last_sat_of_jul(name)
-        self._add_holiday_3_days_past_last_sat_of_jul(name)
 
-    def _populate_subdiv_07_public_holidays(self):
-        # Andorra la Vella Festival.
-        name = tr("Festa Major d'Andorra la Vella")
-        self._add_holiday_1st_sat_of_aug(name)
-        self._add_holiday_1_day_past_1st_sat_of_aug(name)
-        self._add_holiday_2_days_past_1st_sat_of_aug(name)
-
-    def _populate_subdiv_08_public_holidays(self):
-        # The parish of Escaldes-Engordany created on June 14, 1978.
-        if self._year <= 1978:
-            return None
-
-        # Saint Michael of Engolasters' Day.
-        self._add_holiday_may_7(tr("Sant Miquel d'Engolasters"))
-
-        # Parish foundation day.
-        name = tr("Diada de la creació de la parròquia")
-        if self._year >= 1997:
-            self._add_holiday_1st_sun_from_jun_14(name)
-        else:
-            self._add_holiday_jun_14(name)
-
-        # Escaldes-Engordany Festival.
-        name = tr("Festa Major d'Escaldes-Engordany")
-        self._add_holiday_jul_25(name)
-        self._add_holiday_jul_26(name)
-
-    def _populate_government_holidays(self):
-        # %s (from 1pm).
-        begin_time_label = self.tr("%s (a partir de les 13h)")
-
-        # Epiphany Eve.
-        self._add_holiday_jan_5(begin_time_label % self.tr("Vigília de Reis"))
-
-        # Maundy Thursday.
-        self._add_holy_thursday(begin_time_label % self.tr("Dijous Sant"))
-
-        # Christmas Eve.
-        self._add_christmas_eve(begin_time_label % self.tr("Vigília de Nadal"))
-
-        # New Year's Eve.
-        self._add_new_years_eve(begin_time_label % self.tr("Vigília de Cap d'Any"))
 
 
 class AD(Andorra):

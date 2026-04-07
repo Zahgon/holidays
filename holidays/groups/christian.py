@@ -33,26 +33,13 @@ class ChristianHolidays:
         """
         Get Christmas Day date.
         """
-        calendar = calendar or self.__calendar
-        self.__verify_calendar(calendar)
-
-        return (
-            _timedelta(date(self._year, JAN, 7), julian_calendar_drift(self._year - 1))
-            if self.__is_julian_calendar(calendar) or self.__is_ethiopian_calendar(calendar)
-            else date(self._year, DEC, 25)
-        )
+        pass
 
     def __get_easter_sunday(self, calendar=None):
         """
         Get Easter Sunday date.
         """
-        calendar = calendar or self.__calendar
-        self.__verify_calendar(calendar)
-
-        return easter(
-            self._year,
-            method=EASTER_WESTERN if self.__is_gregorian_calendar(calendar) else EASTER_ORTHODOX,
-        )
+        pass
 
     @staticmethod
     def __is_ethiopian_calendar(calendar):
@@ -60,7 +47,7 @@ class ChristianHolidays:
         Return True if `calendar` is Ethiopian calendar.
         Return False otherwise.
         """
-        return calendar == ETHIOPIAN_CALENDAR
+        pass
 
     @staticmethod
     def __is_gregorian_calendar(calendar):
@@ -68,7 +55,7 @@ class ChristianHolidays:
         Return True if `calendar` is Gregorian calendar.
         Return False otherwise.
         """
-        return calendar == GREGORIAN_CALENDAR
+        pass
 
     @staticmethod
     def __is_julian_calendar(calendar):
@@ -76,37 +63,28 @@ class ChristianHolidays:
         Return True if `calendar` is Julian calendar.
         Return False otherwise.
         """
-        return calendar == JULIAN_CALENDAR
+        pass
 
     @staticmethod
     def __verify_calendar(calendar):
         """
         Verify calendar type.
         """
-        if calendar not in {
-            ETHIOPIAN_CALENDAR,
-            GREGORIAN_CALENDAR,
-            JULIAN_CALENDAR,
-            JULIAN_REVISED_CALENDAR,
-        }:
-            raise ValueError(
-                f"Unknown calendar name: {calendar}. Use `{ETHIOPIAN_CALENDAR}`, "
-                f"`{GREGORIAN_CALENDAR}`, `{JULIAN_CALENDAR}` or `{JULIAN_REVISED_CALENDAR}`."
-            )
+        pass
 
     @property
     def _christmas_day(self):
         """
         Return Christmas Day date.
         """
-        return self.__get_christmas_day()
+        pass
 
     @property
     def _easter_sunday(self):
         """
         Return Easter Sunday date.
         """
-        return self.__get_easter_sunday()
+        pass
 
     def _add_all_saints_day(self, name) -> date:
         """
@@ -116,7 +94,7 @@ class ChristianHolidays:
         the Feast of All Hallows, the Solemnity of All Saints, and Hallowmas.
         https://en.wikipedia.org/wiki/All_Saints'_Day
         """
-        return self._add_holiday_nov_1(name)
+        pass
 
     def _add_all_souls_day(self, name) -> date:
         """
@@ -128,7 +106,7 @@ class ChristianHolidays:
         https://en.wikipedia.org/wiki/All_Souls'_Day
         https://en.wikipedia.org/wiki/Dziady
         """
-        return self._add_holiday_nov_2(name)
+        pass
 
     def _add_ascension_thursday(self, name, calendar=None) -> date:
         """
@@ -138,7 +116,7 @@ class ChristianHolidays:
         Day, or sometimes Holy Thursday.
         https://en.wikipedia.org/wiki/Feast_of_the_Ascension
         """
-        return self._add_holiday(name, _timedelta(self.__get_easter_sunday(calendar), +39))
+        pass
 
     def _add_ash_monday(self, name) -> date:
         """
@@ -148,7 +126,7 @@ class ChristianHolidays:
         or Green Monday. The first day of Great Lent.
         https://en.wikipedia.org/wiki/Clean_Monday
         """
-        return self._add_holiday(name, _timedelta(self._easter_sunday, -48))
+        pass
 
     def _add_ash_wednesday(self, name) -> date:
         """
@@ -157,7 +135,7 @@ class ChristianHolidays:
         A holy day of prayer and fasting. It marks the beginning of Lent.
         https://en.wikipedia.org/wiki/Ash_Wednesday
         """
-        return self._add_holiday(name, _timedelta(self._easter_sunday, -46))
+        pass
 
     def _add_assumption_of_mary_day(self, name, calendar=None) -> date:
         """
@@ -168,16 +146,7 @@ class ChristianHolidays:
         her life.
         https://en.wikipedia.org/wiki/Assumption_of_Mary
         """
-        calendar = calendar or self.__calendar
-        self.__verify_calendar(calendar)
-
-        return (
-            self._add_holiday(
-                name, _timedelta(date(self._year, AUG, 28), julian_calendar_drift(self._year))
-            )
-            if self.__is_julian_calendar(calendar)
-            else self._add_holiday_aug_15(name)
-        )
+        pass
 
     def _add_candlemas(self, name) -> date:
         """
@@ -189,7 +158,7 @@ class ChristianHolidays:
         presentation of Jesus at the Temple.
         https://en.wikipedia.org/wiki/Candlemas
         """
-        return self._add_holiday_feb_2(name)
+        pass
 
     def _add_carnival_sunday(self, name) -> date:
         """
@@ -199,7 +168,7 @@ class ChristianHolidays:
         the liturgical season of Lent.
         https://en.wikipedia.org/wiki/Carnival
         """
-        return self._add_holiday(name, _timedelta(self._easter_sunday, -49))
+        pass
 
     def _add_carnival_monday(self, name) -> date:
         """
@@ -209,7 +178,7 @@ class ChristianHolidays:
         the liturgical season of Lent.
         https://en.wikipedia.org/wiki/Carnival
         """
-        return self._add_holiday(name, _timedelta(self._easter_sunday, -48))
+        pass
 
     def _add_carnival_tuesday(self, name) -> date:
         """
@@ -219,7 +188,7 @@ class ChristianHolidays:
         the liturgical season of Lent.
         https://en.wikipedia.org/wiki/Carnival
         """
-        return self._add_holiday(name, _timedelta(self._easter_sunday, -47))
+        pass
 
     def _add_christmas_day(self, name, calendar=None) -> date:
         """
@@ -229,7 +198,7 @@ class ChristianHolidays:
         Jesus Christ.
         https://en.wikipedia.org/wiki/Christmas
         """
-        return self._add_holiday(name, self.__get_christmas_day(calendar))
+        pass
 
     def _add_christmas_day_two(self, name, calendar=None) -> date:
         """
@@ -239,7 +208,7 @@ class ChristianHolidays:
         https://en.wikipedia.org/wiki/Boxing_Day
         https://en.wikipedia.org/wiki/Christmas
         """
-        return self._add_holiday(name, _timedelta(self.__get_christmas_day(calendar), +1))
+        pass
 
     def _add_christmas_day_three(self, name, calendar=None) -> date:
         """
@@ -248,7 +217,7 @@ class ChristianHolidays:
         A holiday celebrated 2 days after Christmas Day (in some countries).
         https://en.wikipedia.org/wiki/Christmas
         """
-        return self._add_holiday(name, _timedelta(self.__get_christmas_day(calendar), +2))
+        pass
 
     def _add_christmas_eve(self, name, calendar=None) -> date:
         """
@@ -258,7 +227,7 @@ class ChristianHolidays:
         the festival commemorating the birth of Jesus Christ.
         https://en.wikipedia.org/wiki/Christmas_Eve
         """
-        return self._add_holiday(name, _timedelta(self.__get_christmas_day(calendar), -1))
+        pass
 
     def _add_corpus_christi_day(self, name) -> date:
         """
@@ -270,7 +239,7 @@ class ChristianHolidays:
         of Jesus Christ in the elements of the Eucharist.
         https://en.wikipedia.org/wiki/Feast_of_Corpus_Christi
         """
-        return self._add_holiday(name, _timedelta(self._easter_sunday, +60))
+        pass
 
     def _add_easter_monday(self, name, calendar=None) -> date:
         """
@@ -281,7 +250,7 @@ class ChristianHolidays:
         some countries.
         https://en.wikipedia.org/wiki/Easter_Monday
         """
-        return self._add_holiday(name, _timedelta(self.__get_easter_sunday(calendar), +1))
+        pass
 
     def _add_easter_sunday(self, name, calendar=None) -> date:
         """
@@ -292,7 +261,7 @@ class ChristianHolidays:
         from the dead.
         https://en.wikipedia.org/wiki/Easter
         """
-        return self._add_holiday(name, self.__get_easter_sunday(calendar))
+        pass
 
     def _add_easter_tuesday(self, name, calendar=None) -> date:
         """
@@ -301,7 +270,7 @@ class ChristianHolidays:
         Easter Tuesday is the third day of Eastertide and is a holiday in some areas.
         https://en.wikipedia.org/wiki/Easter_Tuesday
         """
-        return self._add_holiday(name, _timedelta(self.__get_easter_sunday(calendar), +2))
+        pass
 
     def _add_epiphany_day(self, name, calendar=None) -> date:
         """
@@ -312,20 +281,7 @@ class ChristianHolidays:
         incarnate as Jesus Christ.
         https://en.wikipedia.org/wiki/Epiphany_(holiday)
         """
-        calendar = calendar or self.__calendar
-        self.__verify_calendar(calendar)
-
-        if self.__is_julian_calendar(calendar) or self.__is_ethiopian_calendar(calendar):
-            dt = _timedelta(date(self._year, JAN, 19), julian_calendar_drift(self._year - 1))
-            return self._add_holiday(
-                name,
-                _timedelta(dt, +1)
-                if self.__is_ethiopian_calendar(calendar)
-                and is_ethiopian_leap_year(self._year - 1)
-                else dt,
-            )
-        else:
-            return self._add_holiday_jan_6(name)
+        pass
 
     def _add_finding_of_true_cross(self, name) -> date:
         """
@@ -336,10 +292,7 @@ class ChristianHolidays:
         Roman Empress Saint Helena of Constantinople in the fourth century.
         https://en.wikipedia.org/wiki/Meskel
         """
-        dt = _timedelta(date(self._year, SEP, 27), julian_calendar_drift(self._year))
-        return self._add_holiday(
-            name, _timedelta(dt, +1) if is_ethiopian_leap_year(self._year) else dt
-        )
+        pass
 
     def _add_good_friday(self, name, calendar=None) -> date:
         """
@@ -350,7 +303,7 @@ class ChristianHolidays:
         Great Friday, Great and Holy Friday.
         https://en.wikipedia.org/wiki/Good_Friday
         """
-        return self._add_holiday(name, _timedelta(self.__get_easter_sunday(calendar), -2))
+        pass
 
     def _add_holy_saturday(self, name, calendar=None) -> date:
         """
@@ -359,7 +312,7 @@ class ChristianHolidays:
         Great and Holy Saturday is a day between Good Friday and Easter Sunday.
         https://en.wikipedia.org/wiki/Holy_Saturday
         """
-        return self._add_holiday(name, _timedelta(self.__get_easter_sunday(calendar), -1))
+        pass
 
     def _add_holy_thursday(self, name, calendar=None) -> date:
         """
@@ -370,7 +323,7 @@ class ChristianHolidays:
         Jesus Christ with the Apostles, as described in the canonical gospels.
         https://en.wikipedia.org/wiki/Maundy_Thursday
         """
-        return self._add_holiday(name, _timedelta(self.__get_easter_sunday(calendar), -3))
+        pass
 
     def _add_immaculate_conception_day(self, name) -> date:
         """
@@ -378,7 +331,7 @@ class ChristianHolidays:
 
         https://en.wikipedia.org/wiki/Immaculate_Conception
         """
-        return self._add_holiday_dec_8(name)
+        pass
 
     def _add_nativity_of_mary_day(self, name) -> date:
         """
@@ -389,7 +342,7 @@ class ChristianHolidays:
         feast day celebrating the birth of Mary, mother of Jesus.
         https://en.wikipedia.org/wiki/Nativity_of_Mary
         """
-        return self._add_holiday_sep_8(name)
+        pass
 
     def _add_palm_sunday(self, name, calendar=None) -> date:
         """
@@ -401,7 +354,7 @@ class ChristianHolidays:
         Palm Sunday marks the first day of Holy Week.
         https://en.wikipedia.org/wiki/Palm_Sunday
         """
-        return self._add_holiday(name, _timedelta(self.__get_easter_sunday(calendar), -7))
+        pass
 
     def _add_rejoicing_day(self, name) -> date:
         """
@@ -412,7 +365,7 @@ class ChristianHolidays:
         Pascha (Easter). In Ukrainian tradition it is called Provody.
         https://en.wikipedia.org/wiki/Radonitsa
         """
-        return self._add_holiday(name, _timedelta(self._easter_sunday, +9))
+        pass
 
     def _add_saint_anthonys_day(self, name) -> date:
         """
@@ -422,7 +375,7 @@ class ChristianHolidays:
         accepted date of the saint's death.
         https://en.wikipedia.org/wiki/Anthony_of_Padua
         """
-        return self._add_holiday_jun_13(name)
+        pass
 
     def _add_saint_georges_day(self, name) -> date:
         """
@@ -432,7 +385,7 @@ class ChristianHolidays:
         accepted date of the saint's death.
         https://en.wikipedia.org/wiki/Saint_George's_Day
         """
-        return self._add_holiday_apr_23(name)
+        pass
 
     def _add_saint_james_day(self, name) -> date:
         """
@@ -441,7 +394,7 @@ class ChristianHolidays:
         James the Great was one of the Twelve Apostles of Jesus.
         https://en.wikipedia.org/wiki/James_the_Great#Feast
         """
-        return self._add_holiday_jul_25(name)
+        pass
 
     def _add_saint_johns_day(self, name) -> date:
         """
@@ -451,7 +404,7 @@ class ChristianHolidays:
         the birth of John the Baptist.
         https://en.wikipedia.org/wiki/Nativity_of_John_the_Baptist
         """
-        return self._add_holiday_jun_24(name)
+        pass
 
     def _add_saint_josephs_day(self, name) -> date:
         """
@@ -463,7 +416,7 @@ class ChristianHolidays:
         of Jesus Christ.
         https://en.wikipedia.org/wiki/Saint_Joseph's_Day
         """
-        return self._add_holiday_mar_19(name)
+        pass
 
     def _add_saint_martins_day(self, name) -> date:
         """
@@ -473,7 +426,7 @@ class ChristianHolidays:
         across Europe, including France's Third Republic.
         https://en.wikipedia.org/wiki/Martin_of_Tours
         """
-        return self._add_holiday_nov_11(name)
+        pass
 
     def _add_saint_patricks_day(self, name) -> date:
         """
@@ -483,7 +436,7 @@ class ChristianHolidays:
         the traditional death date of Saint Patrick, the foremost patron saint of Ireland.
         https://en.wikipedia.org/wiki/Saint_Patrick's_Day
         """
-        return self._add_holiday_mar_17(name)
+        pass
 
     def _add_saints_peter_and_paul_day(self, name) -> date:
         """
@@ -493,7 +446,7 @@ class ChristianHolidays:
         Saint Peter and Saint Paul, which is observed on 29 June.
         https://en.wikipedia.org/wiki/Feast_of_Saints_Peter_and_Paul
         """
-        return self._add_holiday_jun_29(name)
+        pass
 
     def _add_whit_monday(self, name) -> date:
         """
@@ -504,7 +457,7 @@ class ChristianHolidays:
         https://en.wikipedia.org/wiki/Pentecost
         https://en.wikipedia.org/wiki/Whit_Monday
         """
-        return self._add_holiday(name, _timedelta(self._easter_sunday, +50))
+        pass
 
     def _add_whit_sunday(self, name, calendar=None) -> date:
         """
@@ -516,7 +469,7 @@ class ChristianHolidays:
         Feast of Weeks.
         https://en.wikipedia.org/wiki/Pentecost
         """
-        return self._add_holiday(name, _timedelta(self.__get_easter_sunday(calendar), +49))
+        pass
 
     def _add_trinity_sunday(self, name) -> date:
         """
@@ -526,4 +479,4 @@ class ChristianHolidays:
         after Pentecost in the Western Christian liturgical calendar, and the Sunday
         of Pentecost in Eastern Christianity.
         """
-        return self._add_holiday(name, _timedelta(self._easter_sunday, +56))
+        pass

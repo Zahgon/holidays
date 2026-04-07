@@ -106,35 +106,8 @@ class _BurmeseLunisolar:
         Returns:
             Gregorian date.
         """
-        j = jdn - 1721119
-        y, j = divmod(4 * j - 1, 146097)
-        d = j // 4
-        j, d = divmod(4 * d + 3, 1461)
-        d = (d + 4) // 4
-        m, d = divmod(5 * d - 3, 153)
-        d = (d + 5) // 5
-        y = 100 * y + j
-        if m < 10:
-            m += 3
-        else:
-            m -= 9
-            y += 1
+        pass
 
-        return date(y, m, d)
-
-    @cache
-    def _get_start_date(self, year: int) -> date | None:
-        if year < self.START_YEAR or year > self.END_YEAR:
-            return None
-
-        delta_days = 354 * (year - self.START_YEAR)
-        for iter_year in range(self.START_YEAR, year):
-            if iter_year in self.LITTLE_WATAT_YEARS_GREGORIAN:
-                delta_days += 30
-            elif iter_year in self.BIG_WATAT_YEARS_GREGORIAN:
-                delta_days += 31
-
-        return _timedelta(self.START_DATE, delta_days)
 
     def thingyan_dates(self, year: int) -> tuple[date | None, date | None]:
         """Calculate key dates of Thingyan (Myanmar New Year festival) - Akya day
@@ -148,13 +121,7 @@ class _BurmeseLunisolar:
             Akya day date, Atat day date.
 
         """
-        if year < self.START_YEAR or year > self.END_YEAR:
-            return None, None
-
-        ja = SY * (year - 638) + MO
-        jk = (ja - 2.169918982) if year >= 1950 else (ja - 2.1675)
-
-        return self.jdn_to_gregorian(round(jk)), self.jdn_to_gregorian(round(ja))
+        pass
 
     def kason_full_moon_date(self, year: int) -> date | None:
         """Calculate the Gregorian date of Full Moon Day of Kason.
@@ -174,10 +141,7 @@ class _BurmeseLunisolar:
             Gregorian date of Full Moon Day of Kason.
             `None` if the Gregorian year is out of supported range.
         """
-        if not (start_date := self._get_start_date(year)):
-            return None
-
-        return _timedelta(start_date, +43)
+        pass
 
     def waso_full_moon_date(self, year: int) -> date | None:
         """Calculate the Gregorian date of Full Moon Day of Waso.
@@ -197,10 +161,7 @@ class _BurmeseLunisolar:
             Gregorian date of Full Moon Day of Waso.
             `None` if the Gregorian year is out of supported range.
         """
-        if not (next_year_start_date := self._get_start_date(year + 1)):
-            return None
-
-        return _timedelta(next_year_start_date, -252)
+        pass
 
     def thadingyut_full_moon_date(self, year: int) -> date | None:
         """Calculate the Gregorian date of Full Moon Day of Thadingyut.
@@ -220,10 +181,7 @@ class _BurmeseLunisolar:
             Gregorian date of Full Moon Day of Thadingyut.
             `None` if the Gregorian year is out of supported range.
         """
-        if not (next_year_start_date := self._get_start_date(year + 1)):
-            return None
-
-        return _timedelta(next_year_start_date, -163)
+        pass
 
     def tazaungmon_waxing_moon_date(self, year: int) -> date | None:
         """Calculate the Gregorian date of 1st Waxing Day of Tazaungmon.
@@ -243,10 +201,7 @@ class _BurmeseLunisolar:
             Gregorian date of 1st Waxing Day of Tazaungmon.
             `None` if the Gregorian year is out of supported range.
         """
-        if not (next_year_start_date := self._get_start_date(year + 1)):
-            return None
-
-        return _timedelta(next_year_start_date, -148)
+        pass
 
     def tazaungmon_full_moon_date(self, year: int) -> date | None:
         """Calculate the Gregorian date of Full Moon Day of Tazaungmon.
@@ -266,10 +221,7 @@ class _BurmeseLunisolar:
             Gregorian date of Full Moon Day of Tazaungmon.
             `None` if the Gregorian year is out of supported range.
         """
-        if not (next_year_start_date := self._get_start_date(year + 1)):
-            return None
-
-        return _timedelta(next_year_start_date, -134)
+        pass
 
     def pyatho_waxing_moon_date(self, year: int) -> date | None:
         """Calculate the Gregorian date of 1st Waxing Day of Pyatho.
@@ -289,10 +241,7 @@ class _BurmeseLunisolar:
             Gregorian date of 1st Waxing Day of Pyatho.
             `None` if the Gregorian year is out of supported range.
         """
-        if not (next_year_start_date := self._get_start_date(year + 1)):
-            return None
-
-        return _timedelta(next_year_start_date, -89)
+        pass
 
     def tabaung_full_moon_date(self, year: int) -> date | None:
         """Calculate the Gregorian date of Full Moon Day of Tabaung.
@@ -312,7 +261,4 @@ class _BurmeseLunisolar:
             Gregorian date of Full Moon Day of Tabaung.
             `None` if the Gregorian year is out of supported range.
         """
-        if not (next_year_start_date := self._get_start_date(year + 1)):
-            return None
-
-        return _timedelta(next_year_start_date, -16)
+        pass

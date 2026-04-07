@@ -139,76 +139,7 @@ class Brunei(
         kwargs.setdefault("observed_rule", FRI_SUN_TO_NEXT_WORKDAY)
         super().__init__(*args, **kwargs)
 
-    def _populate_observed(self, dts: set[date], *, multiple: bool = False) -> None:
-        super()._populate_observed(dts, multiple=multiple)
-        for dt in sorted(dts):
-            if len(self.get_list(dt)) > 1:
-                self._add_observed(dt, rule=BN_WORKDAY_TO_NEXT_WORKDAY)
 
-    def _populate_public_holidays(self):
-        dts_observed = set()
-
-        # New Year's Day.
-        dts_observed.add(self._add_new_years_day(tr("Awal Tahun Masihi")))
-
-        # Lunar New Year.
-        dts_observed.add(self._add_chinese_new_years_day(tr("Tahun Baru Cina")))
-
-        # Starts in 1984.
-
-        # National Day.
-        dts_observed.add(self._add_holiday_feb_23(tr("Hari Kebangsaan")))
-
-        # Starts in 1984.
-        # Commemorates the formation of Royal Brunei Malay Regiment in 1961.
-
-        dts_observed.add(
-            # Armed Forces Day.
-            self._add_holiday_may_31(tr("Hari Angkatan Bersenjata Diraja Brunei"))
-        )
-
-        # Started in 1968.
-
-        dts_observed.add(
-            # Sultan Hassanal Bolkiah's Birthday.
-            self._add_holiday_jul_15(tr("Hari Keputeraan KDYMM Sultan Brunei"))
-        )
-
-        # Christmas Day.
-        dts_observed.add(self._add_christmas_day(tr("Hari Natal")))
-
-        # Islamic New Year.
-        dts_observed.update(self._add_islamic_new_year_day(tr("Awal Tahun Hijrah")))
-
-        # Prophet's Birthday.
-        dts_observed.update(self._add_mawlid_day(tr("Maulidur Rasul")))
-
-        # Isra' and Mi'raj.
-        dts_observed.update(self._add_isra_and_miraj_day(tr("Israk dan Mikraj")))
-
-        # First Day of Ramadan.
-        dts_observed.update(self._add_ramadan_beginning_day(tr("Hari Pertama Berpuasa")))
-
-        # Anniversary of the revelation of the Quran.
-        dts_observed.update(self._add_nuzul_al_quran_day(tr("Hari Nuzul Al-Quran")))
-
-        # This is celebrate for three days in Brunei.
-        # Observed as 'Hari Raya Puasa' and only for 2 days prior to 2012.
-        # This was only observed for a single day in 2000.
-
-        # Eid al-Fitr.
-        name = tr("Hari Raya Aidil Fitri")
-        dts_observed.update(self._add_eid_al_fitr_day(name))
-        if self._year != 2000:
-            dts_observed.update(self._add_eid_al_fitr_day_two(name))
-        if self._year >= 2012:
-            dts_observed.update(self._add_eid_al_fitr_day_three(name))
-
-        # Eid al-Adha.
-        dts_observed.update(self._add_eid_al_adha_day(tr("Hari Raya Aidil Adha")))
-
-        if self.observed:
-            self._populate_observed(dts_observed, multiple=True)
 
 
 class BN(Brunei):

@@ -51,50 +51,6 @@ class Palau(ObservedHolidayBase, ChristianHolidays, InternationalHolidays, Stati
         kwargs.setdefault("observed_rule", SAT_TO_PREV_FRI + SUN_TO_NEXT_MON)
         super().__init__(*args, **kwargs)
 
-    def _populate_public_holidays(self):
-        # Fixed Date Public Holidays.
-
-        # New Year's Day.
-        name = "New Year's Day"
-        self._add_observed(self._add_new_years_day(name))
-        self._add_observed(self._next_year_new_years_day, name=name, rule=SAT_TO_PREV_FRI)
-
-        # Youth Day.
-        self._add_observed(self._add_holiday_mar_15("Youth Day"))
-
-        # Senior Citizens Day.
-        self._add_observed(self._add_holiday_may_5("Senior Citizens Day"))
-
-        if self._year in {2011, 2012}:
-            # Memorial Day.
-            self._add_holiday_last_mon_of_may("Memorial Day")
-
-        if self._year >= 2018:
-            # President's Day.
-            self._add_observed(self._add_holiday_jun_1("President's Day"))
-
-        # Constitution Day.
-        self._add_observed(self._add_holiday_jul_9("Constitution Day"))
-
-        # Labor Day.
-        self._add_holiday_1st_mon_of_sep("Labor Day")
-
-        if self._year >= 2018:
-            # Independence Day.
-            self._add_observed(self._add_holiday_oct_1("Independence Day"))
-
-        # United Nations Day.
-        self._add_observed(self._add_united_nations_day("United Nations Day"))
-
-        # Thanksgiving Day.
-        self._add_holiday_4th_thu_of_nov("Thanksgiving Day")
-
-        if self._year >= 2017:
-            # Family Day.
-            self._add_holiday_4th_fri_of_nov("Family Day")
-
-        # Christmas Day.
-        self._add_observed(self._add_christmas_day("Christmas Day"))
 
 
 class PW(Palau):

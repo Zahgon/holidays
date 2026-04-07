@@ -62,46 +62,7 @@ class SaoTomeAndPrincipe(ObservedHolidayBase, ChristianHolidays, InternationalHo
         kwargs.setdefault("observed_since", 2020)
         super().__init__(*args, **kwargs)
 
-    def _populate_public_holidays(self):
-        # New Year's Day.
-        name = tr("Ano Novo")
-        self._add_observed(self._add_new_years_day(name))
-        self._add_observed(self._next_year_new_years_day, name=name, rule=SAT_TO_PREV_FRI)
 
-        # Day of King Amador.
-        self._add_observed(self._add_holiday_jan_4(tr("Dia do Rei Amador")))
-
-        # Martyrs' Day.
-        self._add_observed(self._add_holiday_feb_3(tr("Dia dos Mártires")))
-
-        # Worker's Day.
-        self._add_observed(self._add_labor_day(tr("Dia do Trabalhador")))
-
-        # Independence Day.
-        self._add_observed(self._add_holiday_jul_12(tr("Dia da Independência")))
-
-        # Armed Forces Day.
-        self._add_observed(self._add_holiday_sep_6(tr("Dia das Forças Armadas")))
-
-        # Agricultural Reform Day.
-        self._add_observed(self._add_holiday_sep_30(tr("Dia da Reforma Agrária")))
-
-        if self._year >= 2019:
-            # São Tomé Day.
-            self._add_observed(self._add_holiday_dec_21(tr("Dia de São Tomé")))
-
-        # Christmas Day.
-        self._add_observed(self._add_christmas_day(tr("Natal")))
-
-    def _populate_subdiv_p_public_holidays(self):
-        # Discovery of Príncipe Island.
-        self._add_observed(self._add_holiday_jan_17(tr("Descobrimento da Ilha do Príncipe")))
-
-        # Autonomy Day.
-        self._add_observed(self._add_holiday_apr_29(tr("Dia da Autonomia do Príncipe")))
-
-        # São Lourenço Day.
-        self._add_observed(self._add_holiday_aug_15(tr("Dia de São Lourenço")))
 
 
 class ST(SaoTomeAndPrincipe):

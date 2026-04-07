@@ -37,52 +37,7 @@ class Belgium(HolidayBase, ChristianHolidays, InternationalHolidays):
         InternationalHolidays.__init__(self)
         super().__init__(*args, **kwargs)
 
-    def _populate_public_holidays(self):
-        # New Year's Day.
-        self._add_new_years_day(tr("Nieuwjaar"))
 
-        # Easter Sunday.
-        self._add_easter_sunday(tr("Pasen"))
-
-        # Easter Monday.
-        self._add_easter_monday(tr("Paasmaandag"))
-
-        # Labor Day.
-        self._add_labor_day(tr("Dag van de Arbeid"))
-
-        # Ascension Day.
-        self._add_ascension_thursday(tr("O. L. H. Hemelvaart"))
-
-        # Whit Sunday.
-        self._add_whit_sunday(tr("Pinksteren"))
-
-        # Whit Monday.
-        self._add_whit_monday(tr("Pinkstermaandag"))
-
-        # National Day.
-        self._add_holiday_jul_21(tr("Nationale feestdag"))
-
-        # Assumption Day.
-        self._add_assumption_of_mary_day(tr("O. L. V. Hemelvaart"))
-
-        # All Saints' Day.
-        self._add_all_saints_day(tr("Allerheiligen"))
-
-        # Armistice Day.
-        self._add_remembrance_day(tr("Wapenstilstand"))
-
-        # Christmas Day.
-        self._add_christmas_day(tr("Kerstmis"))
-
-    def _populate_bank_holidays(self):
-        # Good Friday.
-        self._add_good_friday(tr("Goede Vrijdag"))
-
-        # Friday after Ascension Day.
-        self._add_holiday_40_days_past_easter(tr("Vrijdag na O. L. H. Hemelvaart"))
-
-        # Bank Holiday.
-        self._add_christmas_day_two(tr("Banksluitingsdag"))
 
 
 class BE(Belgium):

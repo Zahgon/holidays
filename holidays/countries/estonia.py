@@ -44,74 +44,7 @@ class Estonia(HolidayBase, ChristianHolidays, InternationalHolidays):
         InternationalHolidays.__init__(self)
         super().__init__(*args, **kwargs)
 
-    def _populate_public_holidays(self):
-        # New Year's Day.
-        self._add_new_years_day(tr("uusaasta"))
 
-        # Independence Day.
-        self._add_holiday_feb_24(tr("iseseisvuspäev"))
-
-        if self._year >= 1994:
-            # Good Friday.
-            self._add_good_friday(tr("suur reede"))
-
-            # Easter Sunday.
-            self._add_easter_sunday(tr("ülestõusmispühade 1. püha"))
-
-            # Whit Sunday.
-            self._add_whit_sunday(tr("nelipühade 1. püha"))
-
-        self._add_holiday_may_1(
-            # May Day.
-            tr("kevadpüha")
-            if self._year >= 1994
-            # International Workers' Solidarity Day.
-            else tr("töörahva rahvusvahelise solidaarsuse päev")
-        )
-
-        # Victory Day.
-        self._add_holiday_jun_23(tr("võidupüha"))
-
-        # Midsummer Day.
-        self._add_saint_johns_day(tr("jaanipäev"))
-
-        if self._year >= 1998:
-            # Independence Restoration Day.
-            self._add_holiday_aug_20(tr("taasiseseisvumispäev"))
-
-        if self._year <= 1993:
-            # Day of Declaration of Sovereignty.
-            self._add_holiday_nov_16(tr("taassünnipäev"))
-
-        # Act amending § 2 of the Holidays and Anniversaries Act
-        # and § 25 of the Working and Rest Hours Act.
-        if self._year >= 2005:
-            # Christmas Eve.
-            self._add_christmas_eve(tr("jõululaupäev"))
-
-        # Christmas Day.
-        self._add_christmas_day(tr("esimene jõulupüha"))
-
-        # Second Day of Christmas.
-        self._add_christmas_day_two(tr("teine jõulupüha"))
-
-    def _populate_half_day_holidays(self):
-        # Working and Rest Hours Act (24.01.2001), § 25.
-        # Employment Contracts Act (17.12.2008, in force since 01.07.2009), § 53.
-
-        if self._year <= 2000:
-            return None
-
-        # Pre-holiday day (workday shortened by 3 hours).
-        name = tr("pühade-eelne päev (tööpäev lüheneb 3 tunni võrra)")
-        self._add_holiday_feb_23(name)
-        self._add_holiday_jun_22(name)
-        self._add_holiday_dec_31(name)
-
-        if self._year >= 2005:
-            self._add_holiday_dec_23(name)
-        else:
-            self._add_holiday_dec_24(name)
 
 
 class EE(Estonia):

@@ -426,17 +426,8 @@ class _BuddhistLunisolar:
         2100: (MAY, 23),
     }
 
-    def _get_holiday(self, holiday: str, year: int) -> tuple[date | None, bool]:
-        estimated_dates = getattr(self, f"{holiday}_DATES", {})
-        exact_dates = getattr(self, f"{holiday}_DATES_{_CustomCalendar.CUSTOM_ATTR_POSTFIX}", {})
-        dt = exact_dates.get(year, estimated_dates.get(year, ()))
-        return date(year, *dt) if dt else None, year not in exact_dates
 
-    def vesak_date(self, year: int) -> tuple[date | None, bool]:
-        return self._get_holiday(VESAK, year)
 
-    def vesak_may_date(self, year: int) -> tuple[date | None, bool]:
-        return self._get_holiday(VESAK_MAY, year)
 
 
 class _CustomBuddhistHolidays(_CustomCalendar, _BuddhistLunisolar):

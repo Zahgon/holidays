@@ -32,36 +32,6 @@ class Mozambique(ObservedHolidayBase, ChristianHolidays, InternationalHolidays):
         kwargs.setdefault("observed_rule", SUN_TO_NEXT_MON)
         super().__init__(*args, **kwargs)
 
-    def _populate_public_holidays(self):
-        # International Fraternalism Day.
-        self._add_observed(self._add_new_years_day(tr("Dia da Fraternidade universal")))
-
-        # Heroes' Day.
-        self._add_observed(self._add_holiday_feb_3(tr("Dia dos Heróis Moçambicanos")))
-
-        # Women's Day.
-        self._add_observed(self._add_holiday_apr_7(tr("Dia da Mulher Moçambicana")))
-
-        # International Workers' Day.
-        self._add_observed(self._add_labor_day(tr("Dia Internacional dos Trabalhadores")))
-
-        # Independence Day.
-        self._add_observed(self._add_holiday_jun_25(tr("Dia da Independência Nacional")))
-
-        # Victory Day.
-        self._add_observed(self._add_holiday_sep_7(tr("Dia da Vitória")))
-
-        self._add_observed(
-            # Armed Forces Day.
-            self._add_holiday_sep_25(tr("Dia das Forças Armadas de Libertação Nacional"))
-        )
-
-        if self._year >= 1993:
-            # Peace and Reconciliation Day.
-            self._add_observed(self._add_holiday_oct_4(tr("Dia da Paz e Reconciliação")))
-
-        # Family Day.
-        self._add_observed(self._add_christmas_day(tr("Dia da Família")))
 
 
 class MZ(Mozambique):

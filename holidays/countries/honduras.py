@@ -33,48 +33,6 @@ class Honduras(HolidayBase, ChristianHolidays, InternationalHolidays):
         InternationalHolidays.__init__(self)
         super().__init__(*args, **kwargs)
 
-    def _populate_public_holidays(self):
-        # New Year's Day.
-        self._add_new_years_day(tr("Año Nuevo"))
-
-        # Maundy Thursday.
-        self._add_holy_thursday(tr("Jueves Santo"))
-
-        # Good Friday.
-        self._add_good_friday(tr("Viernes Santo"))
-
-        # Holy Saturday.
-        self._add_holy_saturday(tr("Sábado de Gloria"))
-
-        # Panamerican Day.
-        self._add_holiday_apr_14(tr("Día de las Américas"))
-
-        # Labor Day.
-        self._add_labor_day(tr("Día del Trabajo"))
-
-        # Independence Day.
-        self._add_holiday_sep_15(tr("Día de la Independencia"))
-
-        # Decree 78-2015.
-        if self._year <= 2014:
-            # Morazan's Day.
-            self._add_holiday_oct_3(tr("Día de Morazán"))
-
-            # Columbus Day.
-            self._add_columbus_day(tr("Día de la Raza"))
-
-            # Army Day.
-            self._add_holiday_oct_21(tr("Día de las Fuerzas Armadas"))
-        else:
-            # Morazan Weekend.
-            name = tr("Semana Morazánica")
-            # First Wednesday of October from 12 noon to Saturday 12 noon.
-            self._add_holiday_1st_wed_of_oct(name)
-            self._add_holiday_1_day_past_1st_wed_of_oct(name)
-            self._add_holiday_2_days_past_1st_wed_of_oct(name)
-
-        # Christmas Day.
-        self._add_christmas_day(tr("Navidad"))
 
 
 class HN(Honduras):

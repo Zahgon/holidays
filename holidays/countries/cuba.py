@@ -62,41 +62,6 @@ class Cuba(ObservedHolidayBase, ChristianHolidays, InternationalHolidays):
         kwargs.setdefault("observed_rule", SUN_TO_NEXT_MON)
         super().__init__(*args, **kwargs)
 
-    def _populate_public_holidays(self):
-        # Liberation Day.
-        jan_1 = self._add_holiday_jan_1(tr("Triunfo de la Revolución"))
-        if self._year <= 2013:
-            self._add_observed(jan_1)
-
-        if self._year >= 2008:
-            #  Victory Day.
-            self._add_holiday_jan_2(tr("Día de la Victoria"))
-
-        if self._year >= 2012:
-            # Good Friday.
-            self._add_good_friday(tr("Viernes Santo"))
-
-        # International Workers' Day.
-        self._add_observed(self._add_labor_day(tr("Día Internacional de los Trabajadores")))
-
-        # Commemoration of the Assault of the Moncada garrison.
-        name = tr("Conmemoración del asalto a Moncada")
-        self._add_holiday_jul_25(name)
-        self._add_holiday_jul_27(name)
-
-        # Day of the National Rebellion.
-        self._add_holiday_jul_26(tr("Día de la Rebeldía Nacional"))
-
-        # Independence Day.
-        self._add_observed(self._add_holiday_oct_10(tr("Inicio de las Guerras de Independencia")))
-
-        if self._year <= 1968 or self._year >= 1997:
-            # Christmas Day.
-            self._add_christmas_day(tr("Día de Navidad"))
-
-        if self._year >= 2007:
-            # New Year's Eve.
-            self._add_new_years_eve(tr("Fiesta de Fin de Año"))
 
 
 class CU(Cuba):

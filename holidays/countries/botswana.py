@@ -42,39 +42,6 @@ class Botswana(ObservedHolidayBase, ChristianHolidays, InternationalHolidays, St
         kwargs.setdefault("observed_since", 1995)
         super().__init__(*args, **kwargs)
 
-    def _populate_public_holidays(self):
-        self._add_observed(self._add_new_years_day("New Year's Day"), rule=SUN_TO_NEXT_TUE)
-        self._add_observed(self._add_new_years_day_two("New Year's Day Holiday"))
-
-        self._add_good_friday("Good Friday")
-
-        self._add_holy_saturday("Holy Saturday")
-
-        self._add_easter_monday("Easter Monday")
-
-        self._add_observed(may_1 := self._add_labor_day("Labour Day"))
-        if self._year >= 2016:
-            self._add_observed(
-                may_1, name="Labour Day Holiday", rule=SAT_TO_NEXT_MON, show_observed_label=False
-            )
-
-        self._add_ascension_thursday("Ascension Day")
-
-        self._add_observed(self._add_holiday_jul_1("Sir Seretse Khama Day"))
-
-        self._add_holiday_3rd_mon_of_jul("President's Day")
-        self._add_holiday_1_day_past_3rd_mon_of_jul("President's Day Holiday")
-
-        self._add_observed(self._add_holiday_sep_30("Botswana Day"), rule=SUN_TO_NEXT_TUE)
-        self._add_observed(self._add_holiday_oct_1("Botswana Day Holiday"))
-
-        self._add_observed(self._add_christmas_day("Christmas Day"), rule=SUN_TO_NEXT_TUE)
-        self._add_observed(dec_26 := self._add_christmas_day_two("Boxing Day"))
-
-        if self._year >= 2016:
-            self._add_observed(
-                dec_26, name="Boxing Day Holiday", rule=SAT_TO_NEXT_MON, show_observed_label=False
-            )
 
 
 class BW(Botswana):

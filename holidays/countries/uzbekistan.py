@@ -54,54 +54,7 @@ class Uzbekistan(ObservedHolidayBase, InternationalHolidays, IslamicHolidays, St
         kwargs.setdefault("observed_rule", SAT_SUN_TO_NEXT_WORKDAY)
         super().__init__(*args, **kwargs)
 
-    def _is_observed(self, dt: date) -> bool:
-        # Commencement of the new Labor Code.
-        return dt >= date(2023, APR, 30)
 
-    def _populate_public_holidays(self):
-        dts_observed = set()
-
-        # New Year's Day.
-        dts_observed.add(self._add_new_years_day(tr("Yangi yil")))
-
-        # Women's Day.
-        dts_observed.add(self._add_womens_day(tr("Xotin-qizlar kuni")))
-
-        # Nowruz.
-        dts_observed.add(self._add_holiday_mar_21(tr("Navro‘z bayrami")))
-
-        dts_observed.add(
-            self._add_world_war_two_victory_day(
-                # Day of Memory and Honor.
-                tr("Xotira va qadrlash kuni")
-                if self._year >= 1999
-                # Victory Day.
-                else tr("G‘alaba kuni"),
-                is_western=False,
-            )
-        )
-
-        # Independence Day.
-        dts_observed.add(self._add_holiday_sep_1(tr("Mustaqillik kuni")))
-
-        if self._year >= 1997:
-            # Teachers and Instructors Day.
-            dts_observed.add(self._add_holiday_oct_1(tr("O‘qituvchi va murabbiylar kuni")))
-
-        if self._year >= 1993:
-            dts_observed.add(
-                # Constitution Day.
-                self._add_holiday_dec_8(tr("O‘zbekiston Respublikasi Konstitutsiyasi kuni"))
-            )
-
-        # Eid al-Fitr.
-        dts_observed.update(self._add_eid_al_fitr_day(tr("Ro‘za hayit")))
-
-        # Eid al-Adha.
-        dts_observed.update(self._add_eid_al_adha_day(tr("Qurbon hayit")))
-
-        if self.observed and self._year >= 2023:
-            self._populate_observed(dts_observed)
 
 
 class UZ(Uzbekistan):

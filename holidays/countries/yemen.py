@@ -62,76 +62,9 @@ class Yemen(ObservedHolidayBase, InternationalHolidays, IslamicHolidays):
         kwargs.setdefault("observed_rule", FRI_TO_NEXT_WORKDAY)
         super().__init__(*args, **kwargs)
 
-    def _get_weekend(self, dt: date) -> set[int]:
-        # Yemen switches from THU-FRI to FRI-SAT on Aug 15, 2013.
-        return {FRI, SAT} if dt >= date(2013, AUG, 15) else {THU, FRI}
 
-    def _populate_public_holidays(self):
-        dts_observed = set()
 
-        # Hijri New Year.
-        dts_observed.update(self._add_islamic_new_year_day(tr("عيد رأس السنة الهجرية")))
 
-        if self._year <= 1999:
-            # Prophet's Birthday.
-            dts_observed.update(self._add_mawlid_day(tr("المولد النبوي")))
-
-        # Eid al-Fitr.
-        name = tr("عيد الفطر")
-        dts_observed.update(self._add_eid_al_fitr_day(name))
-        dts_observed.update(self._add_eid_al_fitr_day_two(name))
-        dts_observed.update(self._add_eid_al_fitr_day_three(name))
-        ramadan_29_holidays = self._add_holiday_29_ramadan(name)
-        dts_observed.update(ramadan_29_holidays)
-        for dt in ramadan_29_holidays:
-            if _timedelta(dt, +1) not in self:
-                dts_observed.update(self._add_eid_al_fitr_eve(name))
-
-        # Eid al-Adha.
-        name = tr("عيد الأضحى")
-        dts_observed.update(self._add_arafah_day(name))
-        dts_observed.update(self._add_eid_al_adha_day(name))
-        dts_observed.update(self._add_eid_al_adha_day_two(name))
-        dts_observed.update(self._add_eid_al_adha_day_three(name))
-        dts_observed.update(self._add_eid_al_adha_day_four(name))
-
-        # Labor Day.
-        dts_observed.add(self._add_labor_day(tr("عيد العمال")))
-
-        # Unity Day.
-        dts_observed.add(self._add_holiday_may_22(tr("اليوم الوطني للجمهورية اليمنية")))
-
-        if self._year <= 1999:
-            # Victory Day.
-            dts_observed.add(self._add_holiday_jul_7(tr("ذكرى 7 يوليو")))
-
-        # Revolution Day.
-        dts_observed.add(self._add_holiday_sep_26(tr("ثورة 26 سبتمبر المجيدة")))
-
-        # Liberation Day.
-        dts_observed.add(self._add_holiday_oct_14(tr("ثورة 14 أكتوبر المجيدة")))
-
-        # Independence Day.
-        dts_observed.add(self._add_holiday_nov_30(tr("عيد الجلاء")))
-
-        if self.observed:
-            self._populate_observed(dts_observed)
-
-    def _populate_school_holidays(self):
-        if self._year >= 2013:
-            # Teacher's Day.
-            self._add_holiday_may_5(tr("عيد المعلم"))
-
-    def _populate_workday_holidays(self):
-        if self._year >= 2000:
-            # Prophet's Birthday.
-            self._add_mawlid_day(tr("المولد النبوي"))
-
-            # Isra' and Mi'raj.
-            self._add_isra_and_miraj_day(tr("ذكرى الإسراء والمعراج"))
-
-            # Victory Day.
-            self._add_holiday_jul_7(tr("ذكرى 7 يوليو"))
 
 
 class YE(Yemen):

@@ -111,225 +111,30 @@ class France(HolidayBase, ChristianHolidays, InternationalHolidays):
         InternationalHolidays.__init__(self)
         super().__init__(*args, **kwargs)
 
-    def _populate_public_holidays(self):
-        # Established on March 28th, 1810.
-        if self._year >= 1811:
-            # New Year's Day.
-            self._add_new_years_day(tr("Jour de l'an"))
-
-        # Established on March 8th, 1886.
-        if self._year >= 1886:
-            # Easter Monday.
-            self._add_easter_monday(tr("Lundi de Pâques"))
-
-            # Removed on June 30th, 2004.
-            # Readded on April 16th, 2008.
-            if self._year not in {2005, 2006, 2007}:
-                # Whit Monday.
-                self._add_whit_monday(tr("Lundi de Pentecôte"))
-
-        # Made unofficial public holiday with no name on April 23rd, 1919.
-        # Included in official list by Vichy France with new name on April 24th, 1941.
-        # Confirmed for 1946 with no name on April 26th, 1946.
-        # Added annually from 1947 onwards with no name on April 30th, 1947.
-        # Got its current name on April 29th, 1948.
-        if self._year >= 1919:
-            if self._year >= 1948:
-                # Labor Day.
-                name = tr("Fête du Travail")
-            elif 1941 <= self._year <= 1945:
-                # Labor and Social Concord Day.
-                name = tr("Fête du Travail et de la Concorde sociale")
-            else:
-                # May Day.
-                name = tr("1er mai")
-            self._add_labor_day(name)
-
-        # Commemorated on May 7th, 1946 as 1st Sunday after May 7th.
-        # Upgraded to Public Holiday on May 8th directly on March 20th, 1953.
-        # Removed from 1960 onwards per April 11th, 1959 decree.
-        # Readded on October 2nd, 1981.
-        if 1953 <= self._year <= 1959 or self._year >= 1982:
-            # Victory Day.
-            self._add_world_war_two_victory_day(tr("Fête de la Victoire"))
-
-        # Ascension Day.
-        self._add_ascension_thursday(tr("Ascension"))
-
-        # Established on July 6th, 1880.
-        if self._year >= 1880:
-            # National Day.
-            self._add_holiday_jul_14(tr("Fête nationale"))
-
-        # Assumption Day.
-        self._add_assumption_of_mary_day(tr("Assomption"))
-
-        # All Saints' Day.
-        self._add_all_saints_day(tr("Toussaint"))
-
-        # Established on October 24th, 1922.
-        if self._year >= 1922:
-            # Armistice Day.
-            self._add_remembrance_day(tr("Armistice"))
-
-        # Christmas Day.
-        self._add_christmas_day(tr("Noël"))
-
-        if self.subdiv == "Alsace-Moselle":
-            self._populate_subdiv_6ae_public_holidays()
-        elif self.subdiv == "Saint-Barthélémy":
-            self._populate_subdiv_bl_public_holidays()
 
     # Moselle.
-    def _populate_subdiv_57_public_holidays(self):
-        # Established on August 16th, 1892.
-        if self._year >= 1893:
-            # Good Friday.
-            self._add_good_friday(tr("Vendredi saint"))
-
-        # Established on August 16th, 1892.
-        if self._year >= 1892:
-            # Saint Stephen's Day.
-            self._add_christmas_day_two(tr("Saint Étienne"))
 
     # Alsace.
-    def _populate_subdiv_6ae_public_holidays(self):
-        # Established on August 16th, 1892.
-        if self._year >= 1893:
-            # Good Friday.
-            self._add_good_friday(tr("Vendredi saint"))
-
-        # Established on August 16th, 1892.
-        if self._year >= 1892:
-            # Saint Stephen's Day.
-            self._add_christmas_day_two(tr("Saint Étienne"))
 
     # Guadeloupe.
-    def _populate_subdiv_971_public_holidays(self):
-        # Good Friday.
-        self._add_good_friday(tr("Vendredi saint"))
-
-        # Mi-Careme.
-        self._add_holiday_24_days_prior_easter(tr("Mi-Carême"))
-
-        # Provision for Public Holidays decreed on June 30th, 1983.
-        # Date for each DOM declared on November 23rd, 1983.
-        # Victor Schoelcher Day is based on June 30th, 1983 provision.
-        if self._year >= 1984:
-            # Abolition of Slavery.
-            self._add_holiday_may_27(tr("Abolition de l'esclavage"))
-
-            # Victor Schoelcher Day.
-            self._add_holiday_jul_21(tr("Fête de Victor Schoelcher"))
 
     # Martinique.
-    def _populate_subdiv_972_public_holidays(self):
-        # Good Friday.
-        self._add_good_friday(tr("Vendredi saint"))
-
-        # Provision for Public Holidays decreed on June 30th, 1983.
-        # Date for each DOM declared on November 23rd, 1983.
-        # Victor Schoelcher Day is based on June 30th, 1983 provision.
-        if self._year >= 1984:
-            # Abolition of Slavery.
-            self._add_holiday_may_22(tr("Abolition de l'esclavage"))
-
-            # Victor Schoelcher Day.
-            self._add_holiday_jul_21(tr("Fête de Victor Schoelcher"))
 
     # Guyane.
-    def _populate_subdiv_973_public_holidays(self):
-        # Provision for Public Holidays decreed on June 30th, 1983.
-        # Date for each DOM declared on November 23rd, 1983.
-        if self._year >= 1984:
-            # Abolition of Slavery.
-            self._add_holiday_jun_10(tr("Abolition de l'esclavage"))
 
     # Reunion.
-    def _populate_subdiv_974_public_holidays(self):
-        # Provision for Public Holidays decreed on June 30th, 1983.
-        # Date for each DOM declared on November 23rd, 1983.
-        if self._year >= 1983:
-            # Abolition of Slavery.
-            self._add_holiday_dec_20(tr("Abolition de l'esclavage"))
 
     # Mayotte.
-    def _populate_subdiv_976_public_holidays(self):
-        # Provision for Public Holidays decreed on June 30th, 1983.
-        # Date for each DOM declared on November 23rd, 1983.
-        if self._year >= 1984:
-            # Abolition of Slavery.
-            self._add_holiday_apr_27(tr("Abolition de l'esclavage"))
 
     # Saint Barthelemy.
-    def _populate_subdiv_bl_public_holidays(self):
-        # Provision for Public Holidays decreed on June 30th, 1983.
-        # Date for each DOM declared on November 23rd, 1983.
-        # Amended to include Saint-Barthélemy and Saint-Martin subdivision on April 23rd, 2012.
-        if self._year >= 2012:
-            # Abolition of Slavery.
-            self._add_holiday_oct_9(tr("Abolition de l'esclavage"))
 
     # Saint Martin.
-    def _populate_subdiv_mf_public_holidays(self):
-        # Provision for Public Holidays decreed on June 30th, 1983.
-        # Date for each DOM declared on November 23rd, 1983.
-        # Amended to include Saint-Barthélemy and Saint-Martin subdivision on April 23rd, 2012.
-        # Victor Schoelcher Day is based on June 30th, 1983 provision.
-        if self._year >= 2012:
-            # Abolition of Slavery.
-            self._add_holiday_may_28(tr("Abolition de l'esclavage"))
-
-            # Victor Schoelcher Day.
-            self._add_holiday_jul_21(tr("Fête de Victor Schoelcher"))
 
     # New Caledonia.
-    def _populate_subdiv_nc_public_holidays(self):
-        # First observed in 1953.
-        # Renamed in 2004.
-        if self._year >= 1953:
-            self._add_holiday_sep_24(
-                # Citizenship Day.
-                tr("Fête de la Citoyenneté")
-                if self._year >= 2004
-                # Annexation Day.
-                else tr("Fête de la prise de possession")
-            )
 
     # French Polynesia.
-    def _populate_subdiv_pf_public_holidays(self):
-        # Good Friday.
-        self._add_good_friday(tr("Vendredi saint"))
-
-        # Established on February 1st, 1978.
-        if self._year >= 1978:
-            # Missionary Day.
-            self._add_holiday_mar_5(tr("Arrivée de l'Évangile"))
-
-        # Established on May 30th, 1985.
-        # Replaced by Matāri'i on April 30th, 2024.
-        if 1985 <= self._year <= 2024:
-            # Internal Autonomy Day.
-            self._add_holiday_jun_29(tr("Fête de l'autonomie"))
-
-        # Established on April 30th, 2024.
-        if self._year >= 2025:
-            # Matāri'i.
-            self._add_holiday_nov_20(tr("Matāri'i"))
 
     #  Wallis and Futuna.
-    def _populate_subdiv_wf_public_holidays(self):
-        # While it's not clear when these holidays were added,
-        # they're likely added after local autonomy was granted on July 29th, 1961.
-        if self._year >= 1962:
-            # Feast of Saint Peter Chanel.
-            self._add_holiday_apr_28(tr("Saint Pierre Chanel"))
-
-            # Saints Peter and Paul Day.
-            self._add_saints_peter_and_paul_day(tr("Saints Pierre et Paul"))
-
-            # Territory Day.
-            self._add_holiday_jul_29(tr("Fête du Territoire"))
 
 
 class FR(France):

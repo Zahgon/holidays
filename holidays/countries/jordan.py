@@ -45,49 +45,7 @@ class Jordan(HolidayBase, ChristianHolidays, InternationalHolidays, IslamicHolid
         IslamicHolidays.__init__(self, show_estimated=islamic_show_estimated)
         super().__init__(*args, **kwargs)
 
-    def _get_weekend(self, dt: date) -> set[int]:
-        # The resting days are Friday and Saturday since Jan 6, 2000.
-        # https://web.archive.org/web/20241226195649/http://archive.wfn.org/2000/01/msg00078.html
-        return {FRI, SAT} if dt >= date(2000, JAN, 6) else {THU, FRI}
 
-    def _populate_public_holidays(self):
-        # New Year's Day.
-        self._add_new_years_day(tr("رأس السنة الميلادية"))
-
-        # Labor Day.
-        self._add_labor_day(tr("عيد العمال"))
-
-        # Independence Day.
-        self._add_holiday_may_25(tr("عيد الإستقلال"))
-
-        # Christmas Day.
-        self._add_christmas_day(tr("عيد الميلاد المجيد"))
-
-        # Islamic New Year.
-        self._add_islamic_new_year_day(tr("رأس السنة الهجرية"))
-
-        # Prophet's Birthday.
-        self._add_mawlid_day(tr("عيد المولد النبوي"))
-
-        # Isra' and Mi'raj.
-        self._add_isra_and_miraj_day(tr("ليلة المعراج"))
-
-        # Eid al-Fitr.
-        self._add_eid_al_fitr_day(tr("عيد الفطر"))
-        # Eid al-Fitr Holiday.
-        name = tr("عطلة عيد الفطر")
-        self._add_eid_al_fitr_day_two(name)
-        self._add_eid_al_fitr_day_three(name)
-
-        # Arafat Day.
-        self._add_arafah_day(tr("يوم عرفة"))
-
-        # Eid al-Adha.
-        self._add_eid_al_adha_day(tr("عيد الأضحى"))
-        # Eid al-Adha Holiday.
-        name = tr("عطلة عيد الأضحى")
-        self._add_eid_al_adha_day_two(name)
-        self._add_eid_al_adha_day_three(name)
 
 
 class JO(Jordan):

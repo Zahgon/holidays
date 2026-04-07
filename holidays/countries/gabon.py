@@ -65,69 +65,6 @@ class Gabon(
         StaticHolidays.__init__(self, cls=GabonStaticHolidays)
         super().__init__(*args, **kwargs)
 
-    def _populate_public_holidays(self):
-        # New Year's Day.
-        self._add_new_years_day(tr("Jour de l'an"))
-
-        if self._year <= 1992:
-            # Renovation Day.
-            self._add_holiday_mar_12(tr("Journée de la rénovation"))
-
-        # Easter Sunday.
-        self._add_easter_sunday(tr("Pâques"))
-
-        # Easter Monday.
-        self._add_easter_monday(tr("Lundi de Pâques"))
-
-        if self._year >= 2015:
-            # Women's Rights Day.
-            self._add_holiday_apr_17(tr("Journée des droits de la femme"))
-
-        # Labor Day.
-        self._add_labor_day(tr("Fête du Travail"))
-
-        if self._year <= 1991:
-            # Youth Day.
-            self._add_holiday_2nd_sun_of_may(tr("Fête de la Jeunesse"))
-
-        if self._year >= 2018:
-            # Ascension Day.
-            self._add_ascension_thursday(tr("Ascension"))
-
-        # Whit Sunday.
-        self._add_whit_sunday(tr("Pentecôte"))
-
-        # Whit Monday.
-        self._add_whit_monday(tr("Lundi de Pentecôte"))
-
-        # Assumption Day.
-        self._add_assumption_of_mary_day(tr("Assomption de Marie"))
-
-        # Independence Day.
-        self._add_holiday_aug_16(tr("Jour de l'indépendance"))
-
-        # Independence Day Holiday.
-        name = tr("Fête de l'indépendance")
-        self._add_holiday_aug_17(name)
-
-        if self._year <= 1991:
-            self._add_holiday_aug_18(name)
-
-        if self._year >= 2024:
-            # Liberation Day.
-            self._add_holiday_aug_30(tr("Journée de la Libération"))
-
-        # All Saints' Day.
-        self._add_all_saints_day(tr("Toussaint"))
-
-        # Christmas Day.
-        self._add_christmas_day(tr("Noël"))
-
-        # Eid al-Fitr.
-        self._add_eid_al_fitr_day(tr("Fin du Ramadan"))
-
-        # Eid al-Adha.
-        self._add_eid_al_adha_day(tr("Fête du sacrifice"))
 
 
 class GA(Gabon):

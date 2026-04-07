@@ -52,45 +52,6 @@ class Comoros(
         StaticHolidays.__init__(self, ComorosStaticHolidays)
         super().__init__(*args, **kwargs)
 
-    def _populate_public_holidays(self):
-        # New Year's Day.
-        self._add_new_years_day("New Year's Day")
-
-        # Cheikh al Maarouf Day.
-        self._add_holiday_mar_18("Cheikh al Maarouf Day")
-
-        # Labor Day.
-        self._add_labor_day("Labour Day")
-
-        # National Day.
-        self._add_holiday_jul_6("National Day")
-
-        if self._year >= 2006:
-            # Maore Day.
-            self._add_holiday_nov_12("Maore Day")
-
-        # Christmas Day.
-        self._add_christmas_day("Christmas Day")
-
-        # Islamic New Year.
-        self._add_islamic_new_year_day("Islamic New Year")
-
-        # Prophet's Birthday.
-        self._add_mawlid_day("Prophet's Birthday")
-
-        # Isra' and Mi'raj.
-        self._add_isra_and_miraj_day("Isra' and Mi'raj")
-
-        # Eid al-Fitr.
-        name = "Eid al-Fitr"
-        self._add_eid_al_fitr_day(name)
-        self._add_eid_al_fitr_day_two(name)
-        self._add_eid_al_fitr_day_three(name)
-
-        # Eid al-Adha.
-        name = "Eid al-Adha"
-        self._add_eid_al_adha_day(name)
-        self._add_eid_al_adha_day_two(name)
 
 
 class KM(Comoros):

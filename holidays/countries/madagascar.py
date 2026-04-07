@@ -35,60 +35,6 @@ class Madagascar(HolidayBase, ChristianHolidays, InternationalHolidays):
         InternationalHolidays.__init__(self)
         super().__init__(*args, **kwargs)
 
-    def _populate_public_holidays(self):
-        # New Year's Day.
-        self._add_new_years_day(tr("Taom-baovao"))
-
-        # Women's Day.
-        self._add_womens_day(tr("Fetin'ny vehivavy"))
-
-        # Martyrs' Day.
-        self._add_holiday_mar_29(tr("Fetin'ny mahery fo"))
-
-        # Easter Sunday.
-        self._add_easter_sunday(tr("Fetin'ny paska"))
-
-        # Easter Monday.
-        self._add_easter_monday(tr("Alatsinain'ny paska"))
-
-        # Labor Day.
-        self._add_labor_day(tr("Fetin'ny asa"))
-
-        # Ascension Day.
-        self._add_ascension_thursday(tr("Fiakaran'ny Jesosy kristy tany an-danitra"))
-
-        # Whit Sunday.
-        whit_sunday = self._add_whit_sunday(tr("Pentekosta"))
-
-        # Whit Monday.
-        self._add_whit_monday(tr("Alatsinain'ny pentekosta"))
-
-        last_sun_of_may = _get_nth_weekday_of_month(-1, SUN, MAY, self._year)
-        self._add_holiday(
-            # Mother's Day.
-            tr("Fetin'ny reny"),
-            _timedelta(last_sun_of_may, +7) if last_sun_of_may == whit_sunday else last_sun_of_may,
-        )
-
-        # Father's Day.
-        self._add_holiday_3rd_sun_of_jun(tr("Fetin'ny ray"))
-
-        if self._year >= 1960:
-            # Independence Day.
-            self._add_holiday_jun_26(tr("Fetin'ny fahaleovantena"))
-
-        # Assumption Day.
-        self._add_assumption_of_mary_day(tr("Fiakaran'ny Masina Maria tany an-danitra"))
-
-        # All Saints' Day.
-        self._add_all_saints_day(tr("Fetin'ny olo-masina"))
-
-        if self._year >= 2011:
-            # Republic Day.
-            self._add_holiday_dec_11(tr("Fetin'ny Repoblika"))
-
-        # Christmas Day.
-        self._add_christmas_day(tr("Fetin'ny noely"))
 
 
 class MG(Madagascar):

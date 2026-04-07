@@ -100,101 +100,14 @@ class Micronesia(ObservedHolidayBase, ChristianHolidays, InternationalHolidays):
         kwargs.setdefault("observed_rule", SAT_TO_PREV_FRI + SUN_TO_NEXT_MON)
         super().__init__(*args, **kwargs)
 
-    def _populate_public_holidays(self):
-        # New Year's Day.
-        name = tr("New Year's Day")
-        self._add_observed(self._add_new_years_day(name))
-        self._add_observed(self._next_year_new_years_day, name=name, rule=SAT_TO_PREV_FRI)
-
-        if self._year >= 2011:
-            self._add_observed(
-                # Micronesian Culture and Tradition Day.
-                self._add_holiday_mar_31(tr("Micronesian Culture and Tradition Day"))
-            )
-
-        # Federated States of Micronesia Day.
-        self._add_observed(self._add_holiday_may_10(tr("Federated States of Micronesia Day")))
-
-        if self._year >= 1991:
-            # United Nations Day.
-            self._add_observed(self._add_united_nations_day(tr("United Nations Day")))
-
-        # Independence Day.
-        self._add_observed(self._add_holiday_nov_3(tr("Independence Day")))
-
-        if self._year >= 2004:
-            # FSM Veterans of Foreign Wars Day.
-            self._add_observed(self._add_remembrance_day(tr("FSM Veterans of Foreign Wars Day")))
-
-        if self._year >= 2021:
-            # Presidents Day.
-            self._add_observed(self._add_holiday_nov_23(tr("Presidents Day")))
-
-        # Christmas Day.
-        self._add_observed(self._add_christmas_day(tr("Christmas Day")))
 
     # Kosrae.
-    def _populate_subdiv_ksa_public_holidays(self):
-        if self._year >= 1991:
-            # Kosrae State Constitution Day.
-            self._add_observed(self._add_holiday_jan_11(tr("Kosrae State Constitution Day")))
-
-        if self._year >= 2000:
-            # Good Friday.
-            self._add_good_friday(tr("Good Friday"))
-
-            # Gospel Day.
-            self._add_observed(self._add_holiday_aug_21(tr("Gospel Day")))
-
-        if self._year >= 1991:
-            # Kosrae Liberation Day.
-            self._add_observed(self._add_holiday_sep_8(tr("Kosrae Liberation Day")))
-
-        # Self Government Day.
-        self._add_observed(self._add_holiday_nov_3(tr("Self Government Day")))
-
-        if self._year >= 2011:
-            # Thanksgiving Day.
-            self._add_holiday_4th_thu_of_nov(tr("Thanksgiving Day"))
-
-        if self._year >= 2024:
-            # Kosrae Disability Day.
-            self._add_observed(self._add_holiday_dec_3(tr("Kosrae Disability Day")))
 
     # Pohnpei.
-    def _populate_subdiv_pni_public_holidays(self):
-        if self._year >= 2022:
-            # Women's Day.
-            self._add_observed(self._add_womens_day(tr("Women's Day")))
-
-        # Pohnpei Cultural Day.
-        self._add_observed(self._add_holiday_mar_31(tr("Pohnpei Cultural Day")))
-
-        # Good Friday.
-        self._add_good_friday(tr("Good Friday"))
-
-        # Liberation Day.
-        self._add_observed(self._add_holiday_sep_11(tr("Liberation Day")))
-
-        # Pohnpei Constitution Day.
-        self._add_observed(self._add_holiday_nov_8(tr("Pohnpei Constitution Day")))
 
     # Chuuk.
-    def _populate_subdiv_trk_public_holidays(self):
-        # State Charter Day.
-        self._add_observed(self._add_holiday_sep_26(tr("State Charter Day")))
-
-        if self._year >= 1990:
-            # Chuuk State Constitution Day.
-            self._add_observed(self._add_holiday_oct_1(tr("Chuuk State Constitution Day")))
 
     # Yap.
-    def _populate_subdiv_yap_public_holidays(self):
-        # Yap Day.
-        self._add_observed(self._add_holiday_mar_1(tr("Yap Day")))
-
-        # Yap State Constitution Day.
-        self._add_observed(self._add_holiday_dec_24(tr("Yap State Constitution Day")))
 
 
 class FM(Micronesia):

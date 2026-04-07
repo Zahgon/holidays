@@ -39,9 +39,7 @@ class IslamicHolidays(EasternCalendarHolidays):
 
         https://en.wikipedia.org/wiki/Ali_al-Rida
         """
-        return self._add_islamic_calendar_holiday_set(
-            name, self._islamic_calendar.ali_al_rida_death_dates(self._year)
-        )
+        pass
 
     def _add_ali_birthday_day(self, name) -> set[date]:
         """
@@ -49,9 +47,7 @@ class IslamicHolidays(EasternCalendarHolidays):
 
         https://en.wikipedia.org/wiki/Ali
         """
-        return self._add_islamic_calendar_holiday_set(
-            name, self._islamic_calendar.ali_birthday_dates(self._year)
-        )
+        pass
 
     def _add_ali_death_day(self, name) -> set[date]:
         """
@@ -59,9 +55,7 @@ class IslamicHolidays(EasternCalendarHolidays):
 
         https://en.wikipedia.org/wiki/Ali
         """
-        return self._add_islamic_calendar_holiday_set(
-            name, self._islamic_calendar.ali_death_dates(self._year)
-        )
+        pass
 
     def _add_arbaeen_day(self, name) -> set[date]:
         """
@@ -69,9 +63,7 @@ class IslamicHolidays(EasternCalendarHolidays):
 
         https://en.wikipedia.org/wiki/Arbaeen
         """
-        return self._add_islamic_calendar_holiday_set(
-            name, self._islamic_calendar.arbaeen_dates(self._year)
-        )
+        pass
 
     def _add_arafah_day(self, name) -> set[date]:
         """
@@ -82,9 +74,7 @@ class IslamicHolidays(EasternCalendarHolidays):
         Arafat.
         https://en.wikipedia.org/wiki/Day_of_Arafah
         """
-        return self._add_islamic_calendar_holiday_set(
-            name, self._islamic_calendar.eid_al_adha_dates(self._year), days_delta=-1
-        )
+        pass
 
     def _add_ashura_day(self, name) -> set[date]:
         """
@@ -94,9 +84,7 @@ class IslamicHolidays(EasternCalendarHolidays):
         10th of Muharram, the first month of the Islamic calendar.
         https://en.wikipedia.org/wiki/Ashura
         """
-        return self._add_islamic_calendar_holiday_set(
-            name, self._islamic_calendar.ashura_dates(self._year)
-        )
+        pass
 
     def _add_ashura_eve(self, name) -> set[date]:
         """
@@ -106,9 +94,7 @@ class IslamicHolidays(EasternCalendarHolidays):
         10th of Muharram, the first month of the Islamic calendar.
         https://en.wikipedia.org/wiki/Ashura
         """
-        return self._add_islamic_calendar_holiday_set(
-            name, self._islamic_calendar.ashura_dates(self._year), days_delta=-1
-        )
+        pass
 
     def _add_eid_al_adha_day(self, name) -> set[date]:
         """
@@ -119,9 +105,7 @@ class IslamicHolidays(EasternCalendarHolidays):
         to Allah's command.
         https://en.wikipedia.org/wiki/Eid_al-Adha
         """
-        return self._add_islamic_calendar_holiday_set(
-            name, self._islamic_calendar.eid_al_adha_dates(self._year)
-        )
+        pass
 
     def _add_eid_al_adha_day_two(self, name) -> set[date]:
         """
@@ -129,9 +113,7 @@ class IslamicHolidays(EasternCalendarHolidays):
 
         https://en.wikipedia.org/wiki/Eid_al-Adha
         """
-        return self._add_islamic_calendar_holiday_set(
-            name, self._islamic_calendar.eid_al_adha_dates(self._year), days_delta=+1
-        )
+        pass
 
     def _add_eid_al_adha_day_three(self, name) -> set[date]:
         """
@@ -139,9 +121,7 @@ class IslamicHolidays(EasternCalendarHolidays):
 
         https://en.wikipedia.org/wiki/Eid_al-Adha
         """
-        return self._add_islamic_calendar_holiday_set(
-            name, self._islamic_calendar.eid_al_adha_dates(self._year), days_delta=+2
-        )
+        pass
 
     def _add_eid_al_adha_day_four(self, name) -> set[date]:
         """
@@ -149,9 +129,7 @@ class IslamicHolidays(EasternCalendarHolidays):
 
         https://en.wikipedia.org/wiki/Eid_al-Adha
         """
-        return self._add_islamic_calendar_holiday_set(
-            name, self._islamic_calendar.eid_al_adha_dates(self._year), days_delta=+3
-        )
+        pass
 
     def _add_eid_al_fitr_day(self, name) -> set[date]:
         """
@@ -162,9 +140,7 @@ class IslamicHolidays(EasternCalendarHolidays):
         dawn-to-sunset fasting of Ramadan.
         https://en.wikipedia.org/wiki/Eid_al-Fitr
         """
-        return self._add_islamic_calendar_holiday_set(
-            name, self._islamic_calendar.eid_al_fitr_dates(self._year)
-        )
+        pass
 
     def _add_eid_al_fitr_day_two(self, name) -> set[date]:
         """
@@ -172,9 +148,7 @@ class IslamicHolidays(EasternCalendarHolidays):
 
         https://en.wikipedia.org/wiki/Eid_al-Fitr
         """
-        return self._add_islamic_calendar_holiday_set(
-            name, self._islamic_calendar.eid_al_fitr_dates(self._year), days_delta=+1
-        )
+        pass
 
     def _add_eid_al_fitr_day_three(self, name) -> set[date]:
         """
@@ -182,9 +156,7 @@ class IslamicHolidays(EasternCalendarHolidays):
 
         https://en.wikipedia.org/wiki/Eid_al-Fitr
         """
-        return self._add_islamic_calendar_holiday_set(
-            name, self._islamic_calendar.eid_al_fitr_dates(self._year), days_delta=+2
-        )
+        pass
 
     def _add_eid_al_fitr_day_four(self, name) -> set[date]:
         """
@@ -192,9 +164,7 @@ class IslamicHolidays(EasternCalendarHolidays):
 
         https://en.wikipedia.org/wiki/Eid_al-Fitr
         """
-        return self._add_islamic_calendar_holiday_set(
-            name, self._islamic_calendar.eid_al_fitr_dates(self._year), days_delta=+3
-        )
+        pass
 
     def _add_eid_al_fitr_eve(self, name) -> set[date]:
         """
@@ -202,9 +172,7 @@ class IslamicHolidays(EasternCalendarHolidays):
 
         https://en.wikipedia.org/wiki/Eid_al-Fitr
         """
-        return self._add_islamic_calendar_holiday_set(
-            name, self._islamic_calendar.eid_al_fitr_dates(self._year), days_delta=-1
-        )
+        pass
 
     def _add_eid_al_ghadir_day(self, name) -> set[date]:
         """
@@ -212,9 +180,7 @@ class IslamicHolidays(EasternCalendarHolidays):
 
         https://en.wikipedia.org/wiki/Eid_al-Ghadeer
         """
-        return self._add_islamic_calendar_holiday_set(
-            name, self._islamic_calendar.eid_al_ghadir_dates(self._year)
-        )
+        pass
 
     def _add_fatima_death_day(self, name) -> set[date]:
         """
@@ -222,9 +188,7 @@ class IslamicHolidays(EasternCalendarHolidays):
 
         https://en.wikipedia.org/wiki/Fatima
         """
-        return self._add_islamic_calendar_holiday_set(
-            name, self._islamic_calendar.fatima_death_dates(self._year)
-        )
+        pass
 
     def _add_grand_magal_of_touba(self, name) -> set[date]:
         """
@@ -232,9 +196,7 @@ class IslamicHolidays(EasternCalendarHolidays):
 
         https://en.wikipedia.org/wiki/Grand_Magal_of_Touba
         """
-        return self._add_islamic_calendar_holiday_set(
-            name, self._islamic_calendar.grand_magal_of_touba_dates(self._year)
-        )
+        pass
 
     def _add_hari_hol_johor(self, name) -> set[date]:
         """
@@ -242,9 +204,7 @@ class IslamicHolidays(EasternCalendarHolidays):
 
         https://web.archive.org/web/20241202170507/https://publicholidays.com.my/hari-hol-almarhum-sultan-iskandar/
         """
-        return self._add_islamic_calendar_holiday_set(
-            name, self._islamic_calendar.hari_hol_johor_dates(self._year)
-        )
+        pass
 
     def _add_hasan_al_askari_death_day(self, name) -> set[date]:
         """
@@ -252,9 +212,7 @@ class IslamicHolidays(EasternCalendarHolidays):
 
         https://en.wikipedia.org/wiki/Hasan_al-Askari
         """
-        return self._add_islamic_calendar_holiday_set(
-            name, self._islamic_calendar.hasan_al_askari_death_dates(self._year)
-        )
+        pass
 
     def _add_holiday_29_ramadan(self, name) -> set[date]:
         """
@@ -262,9 +220,7 @@ class IslamicHolidays(EasternCalendarHolidays):
 
         https://web.archive.org/web/20250323065556/https://decree.om/2022/rd20220088/
         """
-        return self._add_islamic_calendar_holiday_set(
-            name, self._islamic_calendar.ramadan_beginning_dates(self._year), days_delta=+28
-        )
+        pass
 
     def _add_imam_mahdi_birthday_day(self, name) -> set[date]:
         """
@@ -272,9 +228,7 @@ class IslamicHolidays(EasternCalendarHolidays):
 
         https://en.wikipedia.org/wiki/Muhammad_al-Mahdi
         """
-        return self._add_islamic_calendar_holiday_set(
-            name, self._islamic_calendar.imam_mahdi_birthday_dates(self._year)
-        )
+        pass
 
     def _add_islamic_calendar_holiday_set(
         self, name: str, dts_estimated: Iterable[tuple[date, bool]], days_delta: int = 0
@@ -285,12 +239,7 @@ class IslamicHolidays(EasternCalendarHolidays):
         Appends customizable estimation label at the end of holiday name if
         holiday date is an estimation.
         """
-        return self._add_eastern_calendar_holiday_set(
-            name,
-            dts_estimated,
-            show_estimated=self._islamic_calendar_show_estimated,
-            days_delta=days_delta,
-        )
+        pass
 
     def _add_islamic_new_year_day(self, name) -> set[date]:
         """
@@ -302,9 +251,7 @@ class IslamicHolidays(EasternCalendarHolidays):
         observed by most Muslims on the first day of the month of Muharram.
         https://en.wikipedia.org/wiki/Islamic_New_Year
         """
-        return self._add_islamic_calendar_holiday_set(
-            name, self._islamic_calendar.hijri_new_year_dates(self._year)
-        )
+        pass
 
     def _add_isra_and_miraj_day(self, name):
         """
@@ -313,9 +260,7 @@ class IslamicHolidays(EasternCalendarHolidays):
         The Prophet's Ascension.
         https://en.wikipedia.org/wiki/Isra'_and_Mi'raj
         """
-        return self._add_islamic_calendar_holiday_set(
-            name, self._islamic_calendar.isra_and_miraj_dates(self._year)
-        )
+        pass
 
     def _add_laylat_al_qadr_day(self, name):
         """
@@ -324,9 +269,7 @@ class IslamicHolidays(EasternCalendarHolidays):
         The Night of Power.
         https://en.wikipedia.org/wiki/Night_of_Power
         """
-        return self._add_islamic_calendar_holiday_set(
-            name, self._islamic_calendar.laylat_al_qadr_dates(self._year)
-        )
+        pass
 
     def _add_maldives_embraced_islam_day(self, name) -> set[date]:
         """
@@ -334,9 +277,7 @@ class IslamicHolidays(EasternCalendarHolidays):
 
         https://en.wikipedia.org/wiki/Islam_in_Maldives
         """
-        return self._add_islamic_calendar_holiday_set(
-            name, self._islamic_calendar.maldives_embraced_islam_day_dates(self._year)
-        )
+        pass
 
     def _add_mawlid_day(self, name) -> set[date]:
         """
@@ -346,9 +287,7 @@ class IslamicHolidays(EasternCalendarHolidays):
         Muhammad.
         https://en.wikipedia.org/wiki/Mawlid
         """
-        return self._add_islamic_calendar_holiday_set(
-            name, self._islamic_calendar.mawlid_dates(self._year)
-        )
+        pass
 
     def _add_mawlid_day_two(self, name) -> set[date]:
         """
@@ -358,9 +297,7 @@ class IslamicHolidays(EasternCalendarHolidays):
         Muhammad.
         https://en.wikipedia.org/wiki/Mawlid
         """
-        return self._add_islamic_calendar_holiday_set(
-            name, self._islamic_calendar.mawlid_dates(self._year), days_delta=+1
-        )
+        pass
 
     def _add_nuzul_al_quran_day(self, name) -> set[date]:
         """
@@ -371,9 +308,7 @@ class IslamicHolidays(EasternCalendarHolidays):
         the holy Quran.
         https://web.archive.org/web/20241012115752/https://zamzam.com/blog/nuzul-al-quran/
         """
-        return self._add_islamic_calendar_holiday_set(
-            name, self._islamic_calendar.nuzul_al_quran_dates(self._year)
-        )
+        pass
 
     def _add_prophet_baptism_day(self, name) -> set[date]:
         """
@@ -388,9 +323,7 @@ class IslamicHolidays(EasternCalendarHolidays):
         ritual akin to Christian baptism.
         https://web.archive.org/web/20240722052111/https://www.officeholidays.com/holidays/mali/prophets-baptism
         """
-        return self._add_islamic_calendar_holiday_set(
-            name, self._islamic_calendar.mawlid_dates(self._year), days_delta=+7
-        )
+        pass
 
     def _add_prophet_death_day(self, name) -> set[date]:
         """
@@ -398,9 +331,7 @@ class IslamicHolidays(EasternCalendarHolidays):
 
         https://en.wikipedia.org/wiki/Hasan_ibn_Ali
         """
-        return self._add_islamic_calendar_holiday_set(
-            name, self._islamic_calendar.prophet_death_dates(self._year)
-        )
+        pass
 
     def _add_quamee_dhuvas_day(self, name) -> set[date]:
         """
@@ -408,9 +339,7 @@ class IslamicHolidays(EasternCalendarHolidays):
 
         https://en.wikipedia.org/wiki/Qaumee_Dhuvas_(Maldives_National_Day)
         """
-        return self._add_islamic_calendar_holiday_set(
-            name, self._islamic_calendar.quamee_dhuvas_dates(self._year)
-        )
+        pass
 
     def _add_ramadan_beginning_day(self, name) -> set[date]:
         """
@@ -420,9 +349,7 @@ class IslamicHolidays(EasternCalendarHolidays):
         worldwide as a month of fasting, prayer, reflection, and community
         https://en.wikipedia.org/wiki/Ramadan
         """
-        return self._add_islamic_calendar_holiday_set(
-            name, self._islamic_calendar.ramadan_beginning_dates(self._year)
-        )
+        pass
 
     def _add_sadiq_birthday_day(self, name) -> set[date]:
         """
@@ -430,9 +357,7 @@ class IslamicHolidays(EasternCalendarHolidays):
 
         https://en.wikipedia.org/wiki/Ja'far_al-Sadiq
         """
-        return self._add_islamic_calendar_holiday_set(
-            name, self._islamic_calendar.sadiq_birthday_dates(self._year)
-        )
+        pass
 
     def _add_sadiq_death_day(self, name) -> set[date]:
         """
@@ -440,9 +365,7 @@ class IslamicHolidays(EasternCalendarHolidays):
 
         https://en.wikipedia.org/wiki/Ja'far_al-Sadiq
         """
-        return self._add_islamic_calendar_holiday_set(
-            name, self._islamic_calendar.sadiq_death_dates(self._year)
-        )
+        pass
 
     def _add_tasua_day(self, name) -> set[date]:
         """
@@ -450,6 +373,4 @@ class IslamicHolidays(EasternCalendarHolidays):
 
         https://en.wikipedia.org/wiki/Tasua
         """
-        return self._add_islamic_calendar_holiday_set(
-            name, self._islamic_calendar.tasua_dates(self._year)
-        )
+        pass

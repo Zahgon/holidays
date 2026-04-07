@@ -89,200 +89,29 @@ class CaboVerde(HolidayBase, ChristianHolidays, InternationalHolidays):
         InternationalHolidays.__init__(self)
         super().__init__(*args, **kwargs)
 
-    def _populate_public_holidays(self):
-        # New Year's Day.
-        self._add_new_years_day(tr("Ano Novo"))
 
-        # Law # 95/V/99 of March 22nd.
-        if self._year >= 2000:
-            # Democracy and Freedom Day.
-            self._add_holiday_jan_13(tr("Dia da Liberdade e da Democracia"))
 
-        # National Heroes Day.
-        self._add_holiday_jan_20(tr("Dia da Nacionalidade e dos Heróis Nacionais"))
 
-        # Ash Wednesday.
-        self._add_ash_wednesday(tr("Quarta-feira de Cinzas"))
 
-        # Good Friday.
-        self._add_good_friday(tr("Sexta-feira Santa"))
 
-        # Easter Sunday.
-        self._add_easter_sunday(tr("Páscoa"))
 
-        # Worker's Day.
-        self._add_labor_day(tr("Dia do Trabalhador"))
 
-        # Law # 69/VI/2005 of May 31st.
-        if self._year >= 2005:
-            # International Children's Day.
-            self._add_childrens_day(tr("Dia Mundial da Criança"))
 
-        # Independence Day.
-        self._add_holiday_jul_5(tr("Dia da Independência Nacional"))
 
-        # Assumption Day.
-        self._add_assumption_of_mary_day(tr("Dia da Assunção"))
 
-        # All Saints' Day.
-        self._add_all_saints_day(tr("Dia de Todos os Santos"))
 
-        # Christmas Day.
-        self._add_christmas_day(tr("Dia do Natal"))
 
-    def _populate_optional_holidays(self):
-        # Holy Thursday.
-        self._add_holy_thursday(tr("Quinta-Feira Santa"))
 
-        # Mother's Day.
-        self._add_holiday_2nd_sun_of_may(tr("Dia das Mães"))
 
-        # Father's Day.
-        self._add_holiday_3rd_sun_of_jun(tr("Dia dos Pais"))
 
-    def _populate_subdiv_br_public_holidays(self):
-        # Law # 93/82 of November 6th.
-        if self._year >= 1983:
-            # Brava Municipality Day.
-            self._add_holiday_jun_24(tr("Dia do Município da Brava"))
 
-    def _populate_subdiv_bv_public_holidays(self):
-        # Law # 93/82 of November 6th.
-        if self._year >= 1983:
-            # Boa Vista Municipality Day.
-            self._add_holiday_jul_4(tr("Dia do Município da Boa Vista"))
 
-    def _populate_subdiv_ca_public_holidays(self):
-        # Law # 93/82 of November 6th.
-        if self._year >= 1982:
-            # Santa Catarina de Santiago Municipality Day.
-            self._add_holiday_nov_25(tr("Dia do Município de Santa Catarina de Santiago"))
 
-    def _populate_subdiv_cf_public_holidays(self):
-        # Law # 66/VI/2005 of May 9th.
-        if self._year >= 2005:
-            # Santa Catarina do Fogo Municipality Day.
-            self._add_holiday_nov_25(tr("Dia do Município de Santa Catarina do Fogo"))
 
-    def _populate_subdiv_cr_public_holidays(self):
-        # Law # 93/82 of November 6th.
-        if self._year >= 1983:
-            # Santa Cruz Municipality Day.
-            self._add_holiday_jul_25(tr("Dia do Município de Santa Cruz"))
 
-    def _populate_subdiv_ma_public_holidays(self):
-        # Law # 93/82 of November 6th.
-        if self._year >= 1983:
-            # Maio Municipality Day.
-            self._add_holiday_sep_8(tr("Dia do Município do Maio"))
 
-    def _populate_subdiv_mo_public_holidays(self):
-        # Law # 23/IV/91 of December 30th.
-        if self._year >= 1992:
-            # Mosteiros Municipality Day.
-            self._add_holiday_aug_15(tr("Dia do Município dos Mosteiros"))
 
-    def _populate_subdiv_pa_public_holidays(self):
-        # Law # 93/82 of November 6th.
-        if self._year >= 1983:
-            # Santo Antão Island Day.
-            self._add_holiday_jan_17(tr("Dia da Ilha de Santo Antão"))
 
-            # Paúl Municipality Day.
-            self._add_holiday_jun_13(tr("Dia do Município do Paúl"))
-
-    def _populate_subdiv_pn_public_holidays(self):
-        # Law # 93/82 of November 6th.
-        if self._year >= 1983:
-            # Santo Antão Island Day.
-            self._add_holiday_jan_17(tr("Dia da Ilha de Santo Antão"))
-
-            # Porto Novo Municipality Day.
-            self._add_holiday_sep_2(tr("Dia do Município do Porto Novo"))
-
-    def _populate_subdiv_pr_public_holidays(self):
-        # Law # 93/82 of November 6th.
-        if self._year >= 1983:
-            # Praia Municipality Day.
-            self._add_holiday_may_19(tr("Dia do Município da Praia"))
-
-    def _populate_subdiv_rb_public_holidays(self):
-        # Law # 67/VI/2005 of May 9th.
-        if self._year >= 2005:
-            # Ribeira Brava Municipality Day.
-            self._add_holiday_dec_6(tr("Dia do Município de Ribeira Brava"))
-
-    def _populate_subdiv_rg_public_holidays(self):
-        # Law # 93/82 of November 6th.
-        if self._year >= 1983:
-            # Santo Antão Island Day.
-            self._add_holiday_jan_17(tr("Dia da Ilha de Santo Antão"))
-
-            # Ribeira Grande Municipality Day.
-            self._add_holiday_may_7(tr("Dia do Município de Ribeira Grande"))
-
-    def _populate_subdiv_rs_public_holidays(self):
-        # Law # 63/VI/2005 of May 9th.
-        if self._year >= 2006:
-            # Ribeira Grande de Santiago Municipality Day.
-            self._add_holiday_jan_31(tr("Dia do Município de Ribeira Grande de Santiago"))
-
-    def _populate_subdiv_sd_public_holidays(self):
-        # Law # 96/IV/93 of December 31st.
-        if self._year >= 1994:
-            # São Domingos Municipality Day.
-            self._add_holiday_mar_13(tr("Dia do Município de São Domingos"))
-
-    def _populate_subdiv_sf_public_holidays(self):
-        # Law # 23/IV/91 of December 30th.
-        if self._year >= 1992:
-            # São Filipe Municipality Day.
-            self._add_holiday_may_1(tr("Dia do Município de São Filipe"))
-
-    def _populate_subdiv_sl_public_holidays(self):
-        # Law # 93/82 of November 6th.
-        if self._year >= 1983:
-            # Sal Municipality Day.
-            self._add_holiday_sep_15(tr("Dia do Município do Sal"))
-
-    def _populate_subdiv_sm_public_holidays(self):
-        # Law # 11/V/96 of November 11th.
-        if self._year >= 1997:
-            # São Miguel Municipality Day.
-            self._add_holiday_sep_29(tr("Dia do Município de São Miguel"))
-
-    def _populate_subdiv_so_public_holidays(self):
-        # Law # 64/VI/2005 of May 9th.
-        if self._year >= 2005:
-            # São Lourenço dos Órgãos Municipality Day.
-            self._add_holiday_may_9(tr("Dia do Município de São Lourenço dos Órgãos"))
-
-    def _populate_subdiv_ss_public_holidays(self):
-        # Law # 65/VI/2005 of May 9th.
-        if self._year >= 2005:
-            # São Salvador do Mundo Municipality Day.
-            self._add_holiday_jul_19(tr("Dia do Município de São Salvador do Mundo"))
-
-    def _populate_subdiv_sv_public_holidays(self):
-        # Law # 93/82 of November 6th.
-        if self._year >= 1983:
-            # São Vicente Municipality Day.
-            self._add_holiday_jan_22(tr("Dia do Município de São Vicente"))
-
-            # Carnival Tuesday.
-            self._add_carnival_tuesday(tr("Terça-feira de Carnaval"))
-
-    def _populate_subdiv_ta_public_holidays(self):
-        # Law # 93/82 of November 6th.
-        if self._year >= 1983:
-            # Tarrafal de Santiago Municipality Day.
-            self._add_holiday_jan_15(tr("Dia do Município do Tarrafal de Santiago"))
-
-    def _populate_subdiv_ts_public_holidays(self):
-        # Law # 67/VI/2005 of May 9th.
-        if self._year >= 2005:
-            # Tarrafal de São Nicolau Municipality Day.
-            self._add_holiday_aug_2(tr("Dia do Município do Tarrafal de São Nicolau"))
 
 
 class CV(CaboVerde):

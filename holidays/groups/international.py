@@ -27,7 +27,7 @@ class InternationalHolidays:
         """
         Return New Year's Day of next year.
         """
-        return date(self._year + 1, JAN, 1)
+        pass
 
     def _add_africa_day(self, name):
         """
@@ -38,7 +38,7 @@ class InternationalHolidays:
         of African Unity on 25 May 1963.
         https://en.wikipedia.org/wiki/Africa_Day
         """
-        return self._add_holiday_may_25(name)
+        pass
 
     def _add_anzac_day(self, name):
         """
@@ -53,7 +53,7 @@ class InternationalHolidays:
         used to be a public holiday in Samoa up until 2008.
         https://en.wikipedia.org/wiki/Anzac_Day
         """
-        return self._add_holiday_apr_25(name)
+        pass
 
     def _add_childrens_day(self, name, variation="JUN"):
         """
@@ -67,15 +67,7 @@ class InternationalHolidays:
         supports another internationally adopted variant, November 20th.
         https://en.wikipedia.org/wiki/Children's_Day
         """
-        if variation == "JUN":
-            return self._add_holiday_jun_1(name)
-        elif variation == "NOV":
-            return self._add_holiday_nov_20(name)
-        else:
-            raise ValueError(
-                f"Unknown variation name: {variation}. "
-                "This entry currently supports `JUN` and `NOV` variation only."
-            )
+        pass
 
     def _add_columbus_day(self, name):
         """
@@ -85,7 +77,7 @@ class InternationalHolidays:
         anniversary of Christopher Columbus's arrival in the Americas.
         https://en.wikipedia.org/wiki/Columbus_Day
         """
-        return self._add_holiday_oct_12(name)
+        pass
 
     def _add_ethiopian_new_year(self, name) -> date:
         """
@@ -96,10 +88,7 @@ class InternationalHolidays:
         Ethiopia and Eritrea.
         https://en.wikipedia.org/wiki/Enkutatash
         """
-        dt = _timedelta(date(self._year, SEP, 11), julian_calendar_drift(self._year))
-        return self._add_holiday(
-            name, _timedelta(dt, +1) if is_ethiopian_leap_year(self._year) else dt
-        )
+        pass
 
     def _add_europe_day(self, name):
         """
@@ -110,7 +99,7 @@ class InternationalHolidays:
         and on 9 May by the European Union.
         https://en.wikipedia.org/wiki/Europe_Day
         """
-        return self._add_holiday_may_9(name)
+        pass
 
     def _add_labor_day(self, name):
         """
@@ -121,7 +110,7 @@ class InternationalHolidays:
         international labour movement.
         https://en.wikipedia.org/wiki/International_Workers'_Day
         """
-        return self._add_holiday_may_1(name)
+        pass
 
     def _add_labor_day_two(self, name):
         """
@@ -129,7 +118,7 @@ class InternationalHolidays:
 
         https://en.wikipedia.org/wiki/International_Workers'_Day
         """
-        return self._add_holiday_may_2(name)
+        pass
 
     def _add_labor_day_three(self, name):
         """
@@ -137,7 +126,7 @@ class InternationalHolidays:
 
         https://en.wikipedia.org/wiki/International_Workers'_Day
         """
-        return self._add_holiday_may_3(name)
+        pass
 
     def _add_new_years_day(self, name) -> date:
         """
@@ -147,7 +136,7 @@ class InternationalHolidays:
         1 January, the first day of the year in the modern Gregorian calendar.
         https://en.wikipedia.org/wiki/New_Year's_Day
         """
-        return self._add_holiday_jan_1(name)
+        pass
 
     def _add_new_years_day_two(self, name) -> date:
         """
@@ -157,7 +146,7 @@ class InternationalHolidays:
         1 January, the first day of the year in the modern Gregorian calendar.
         https://en.wikipedia.org/wiki/New_Year's_Day
         """
-        return self._add_holiday_jan_2(name)
+        pass
 
     def _add_new_years_day_three(self, name) -> date:
         """
@@ -167,7 +156,7 @@ class InternationalHolidays:
         1 January, the first day of the year in the modern Gregorian calendar.
         https://en.wikipedia.org/wiki/New_Year's_Day
         """
-        return self._add_holiday_jan_3(name)
+        pass
 
     def _add_remembrance_day(self, name):
         """
@@ -177,7 +166,7 @@ class InternationalHolidays:
         to honour armed forces members who have died in the line of duty.
         https://en.wikipedia.org/wiki/Remembrance_Day
         """
-        return self._add_holiday_nov_11(name)
+        pass
 
     def _add_new_years_eve(self, name) -> date:
         """
@@ -188,7 +177,7 @@ class InternationalHolidays:
         entire day of the last day of the year, on 31 December.
         https://en.wikipedia.org/wiki/New_Year's_Eve
         """
-        return self._add_holiday_dec_31(name)
+        pass
 
     def _add_womens_day(self, name):
         """
@@ -200,7 +189,7 @@ class InternationalHolidays:
         against women.
         https://en.wikipedia.org/wiki/International_Women's_Day
         """
-        return self._add_holiday_mar_8(name)
+        pass
 
     def _add_world_war_two_victory_day(self, name, *, is_western=True):
         """
@@ -210,10 +199,7 @@ class InternationalHolidays:
         Some Eastern European countries celebrate Victory Day on May 9.
         https://en.wikipedia.org/wiki/Victory_Day_(9_May)
         """
-        if is_western:
-            return self._add_holiday_may_8(name)
-        else:
-            return self._add_holiday_may_9(name)
+        pass
 
     def _add_united_nations_day(self, name):
         """
@@ -223,4 +209,4 @@ class InternationalHolidays:
         official creation of the United Nations on 24 October 1945.
         https://en.wikipedia.org/wiki/United_Nations_Day
         """
-        return self._add_holiday_oct_24(name)
+        pass

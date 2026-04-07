@@ -1349,50 +1349,14 @@ class _ChineseLunisolar:
     @staticmethod
     def __verify_calendar(calendar):
         """Verify calendar type."""
+        pass
 
-        supported_calendars = {CHINESE_CALENDAR, KOREAN_CALENDAR, VIETNAMESE_CALENDAR}
-        if calendar not in supported_calendars:
-            raise ValueError(
-                f"Unknown calendar name: {calendar}. "
-                f"Supported calendars: {', '.join(sorted(supported_calendars))}"
-            )
 
-    def _get_holiday(self, holiday: str, year: int, calendar=None) -> tuple[date | None, bool]:
-        calendar = calendar or self.__calendar
-        self.__verify_calendar(calendar)
-        confirmed_dates = getattr(
-            self, f"{holiday}_DATES_{_CustomCalendar.CUSTOM_ATTR_POSTFIX}", {}
-        )
-        confirmed_years = getattr(
-            self, f"{holiday}_DATES_CONFIRMED_YEARS_{_CustomCalendar.CUSTOM_ATTR_POSTFIX}", (0, 0)
-        )
-        estimated_dates = getattr(self, f"{holiday}_DATES", {})
-        custom_calendar_dates = getattr(self, f"{calendar}_{holiday}_DATES", {})
-        dt = confirmed_dates.get(
-            year, custom_calendar_dates.get(year, estimated_dates.get(year, ()))
-        )
-        is_confirmed = year in confirmed_dates or (
-            confirmed_years[0] <= year <= confirmed_years[1]
-        )
-        return date(year, *dt) if dt else None, not is_confirmed
 
-    def buddha_birthday_date(self, year: int, calendar=None) -> tuple[date | None, bool]:
-        return self._get_holiday(BUDDHA_BIRTHDAY, year, calendar)
 
-    def double_ninth_date(self, year: int) -> tuple[date | None, bool]:
-        return self._get_holiday(DOUBLE_NINTH, year)
 
-    def dragon_boat_date(self, year: int) -> tuple[date | None, bool]:
-        return self._get_holiday(DRAGON_BOAT, year)
 
-    def hung_kings_date(self, year: int, calendar=None) -> tuple[date | None, bool]:
-        return self._get_holiday(HUNG_KINGS, year, calendar)
 
-    def lunar_new_year_date(self, year: int, calendar=None) -> tuple[date | None, bool]:
-        return self._get_holiday(LUNAR_NEW_YEAR, year, calendar)
-
-    def mid_autumn_date(self, year: int, calendar=None) -> tuple[date | None, bool]:
-        return self._get_holiday(MID_AUTUMN, year, calendar)
 
     def qingming_date(self, year: int, calendar=None) -> tuple[date, bool]:
         """Return Qingming Festival (5th solar term of the Chinese lunisolar calendar) date.
@@ -1400,19 +1364,7 @@ class _ChineseLunisolar:
         !!! note "Note"
             This approximation is reliable for 1901-2099 years.
         """
-        calendar = calendar or self.__calendar
-        self.__verify_calendar(calendar)
-
-        thresholds = self.QINGMING_THRESHOLDS[calendar]
-        year_mod = year % 4
-        if year >= thresholds["apr_4"][year_mod]:
-            day = 4
-        elif year <= thresholds["apr_6"].get(year_mod, 0):
-            day = 6
-        else:
-            day = 5
-
-        return date(year, APR, day), not (1901 <= year <= 2099)
+        pass
 
     def winter_solstice_date(self, year: int, calendar=None) -> tuple[date, bool]:
         """Return Winter Solstice (22nd solar term in Chinese Lunisolar calendar) date.
@@ -1420,19 +1372,7 @@ class _ChineseLunisolar:
         !!! note "Note"
             This approximation is reliable for 1901-2099 years.
         """
-        calendar = calendar or self.__calendar
-        self.__verify_calendar(calendar)
-
-        thresholds = self.WINTER_SOLSTICE_THRESHOLDS[calendar]
-        year_mod = year % 4
-        if year >= thresholds["dec_21"][year_mod]:
-            day = 21
-        elif year <= thresholds["dec_23"].get(year_mod, 0):
-            day = 23
-        else:
-            day = 22
-
-        return date(year, DEC, day), not (1901 <= year <= 2099)
+        pass
 
 
 class _CustomChineseHolidays(_CustomCalendar, _ChineseLunisolar):

@@ -30,10 +30,7 @@ class _Mandaean:
         """
         Return Gregorian date of Mandaean new year (1 Dowla) in a given Gregorian year.
         """
-        if year < _Mandaean.START_YEAR or year > _Mandaean.END_YEAR:
-            return None
-
-        return _timedelta(_Mandaean.START_DATE, 365 * (year - _Mandaean.START_YEAR))
+        pass
 
     def mandaean_to_gregorian(self, year: int, month: int, day: int) -> date | None:
         """
@@ -41,18 +38,4 @@ class _Mandaean:
         Gregorian year.
         Extra 5 days inserted after 8th month are considered as 13th month.
         """
-        start_date = self.new_year_date(year)
-        if not start_date:
-            return None
-
-        if not (1 <= month <= 13) or not (1 <= day <= 30) or (month == 13 and not (1 <= day <= 5)):
-            return None
-
-        if month < 9:
-            delta = 30 * (month - 1)
-        elif month == 13:
-            delta = 30 * 8
-        else:
-            delta = 30 * (month - 1) + 5
-
-        return _timedelta(start_date, delta + day - 1)
+        pass

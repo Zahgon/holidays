@@ -23,5 +23,4 @@ def julian_calendar_drift(year: int) -> int:
     Returns:
         Number of days to add/subtract relative to the 1899–2099 baseline.
     """
-
-    return -13 if year <= 1582 else (year // 100) - (year // 400) - 15
+    pass

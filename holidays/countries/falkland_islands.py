@@ -58,64 +58,8 @@ class FalklandIslands(
         kwargs.setdefault("observed_rule", SAT_SUN_TO_NEXT_MON)
         super().__init__(*args, **kwargs)
 
-    def _populate_public_holidays(self):
-        # New Year's Day.
-        self._add_observed(self._add_new_years_day(tr("New Year's Day")))
 
-        # Good Friday.
-        self._add_good_friday(tr("Good Friday"))
 
-        if self._year <= 2022:
-            # Queen's Birthday.
-            self._add_observed(self._add_holiday_apr_21(tr("HM The Queen's Birthday")))
-
-        # Liberation Day.
-        self._add_observed(self._add_holiday_jun_14(tr("Liberation Day")))
-
-        if self._year <= 2001:
-            # Falkland Day.
-            self._add_observed(self._add_holiday_aug_14(tr("Falkland Day")))
-        else:
-            # Peat Cutting Day.
-            self._add_holiday_1st_mon_of_oct(tr("Peat Cutting Day"))
-
-        if self._year >= 2022:
-            # King's Birthday.
-            self._add_observed(self._add_holiday_nov_14(tr("HM The King's Birthday")))
-
-        self._add_observed(
-            # Christmas Day.
-            self._add_christmas_day(tr("Christmas Day")),
-            rule=SAT_TO_NEXT_TUE + SUN_TO_NEXT_WED,
-        )
-
-        self._add_observed(
-            # Boxing Day.
-            self._add_christmas_day_two(tr("Boxing Day")),
-            rule=SAT_TO_NEXT_MON + SUN_TO_NEXT_WED,
-        )
-
-        self._add_observed(
-            # Christmas Holiday.
-            self._add_christmas_day_three(tr("Christmas Holiday")),
-            rule=SAT_TO_NEXT_MON + SUN_TO_NEXT_TUE,
-        )
-
-    def _populate_government_holidays(self):
-        # Government Holiday.
-        name = tr("Government Holiday")
-        last_workday = self._add_holiday(
-            name, self._get_next_workday(self._next_year_new_years_day, -1)
-        )
-        self._add_holiday(name, self._get_next_workday(last_workday, -1))
-
-    def _populate_workday_holidays(self):
-        # Margaret Thatcher Day.
-        self._add_holiday_jan_10(tr("Margaret Thatcher Day"))
-
-        if self._year >= 2002:
-            # Falkland Day.
-            self._add_holiday_aug_14(tr("Falkland Day"))
 
 
 class FK(FalklandIslands):

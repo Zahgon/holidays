@@ -55,67 +55,7 @@ class Ethiopia(HolidayBase, ChristianHolidays, InternationalHolidays, IslamicHol
         )
         super().__init__(*args, **kwargs)
 
-    def _populate_public_holidays(self):
-        # Christmas Day.
-        self._add_christmas_day(tr("የገና ወይም የልደት በዓል"))
 
-        # Epiphany.
-        self._add_epiphany_day(tr("የጥምቀት በዓል"))
-
-        if self._year >= 1996:
-            # Adwa Victory Day.
-            self._add_holiday_mar_2(tr("የአድዋ ድል በዓል"))
-
-        # Good Friday.
-        self._add_good_friday(tr("የስቅለት በዓል"))
-
-        # Easter Sunday.
-        self._add_easter_sunday(tr("የትንሳኤ(ፋሲካ) በዓል"))
-
-        # International Workers' Day.
-        self._add_labor_day(tr("የዓለም የሠራተኞች (የላብአደሮች) ቀን"))
-
-        # Ethiopian Patriots' Victory Day.
-        self._add_holiday_may_5(tr("የአርበኞች (የድል) ቀን በዓል"))
-
-        if self._year >= 1992:
-            # Downfall of the Dergue Regime Day.
-            self._add_holiday_may_28(tr("ደርግ የወደቀበት ቀን"))
-
-        # Ethiopian New Year.
-        self._add_ethiopian_new_year(tr("የዘመን መለወጫ (እንቁጣጣሽ) በዓል"))
-
-        # Finding of True Cross.
-        self._add_finding_of_true_cross(tr("የመስቀል በዓል"))
-
-        if self._year <= 1990:
-            # Julian Date Drift shouldn't affect this one.
-            self._add_holiday(
-                # Popular Revolution Commemoration Day.
-                tr("የአብዮት ቀን"),
-                SEP,
-                13 if is_ethiopian_leap_year(self._year) else 12,
-            )
-
-            # October Revolution Day.
-            self._add_holiday_nov_7(tr("የጥቅምት አብዮት ቀን"))
-
-        # Eid al-Fitr.
-        self._add_eid_al_fitr_day(tr("የኢድ አልፈጥር"))
-
-        # Eid al-Adha.
-        self._add_eid_al_adha_day(tr("የኢድ አልአድሃ (አረፋ)"))
-
-        # Prophet's Birthday.
-        self._add_mawlid_day(tr("የመውሊድ በዓል"))
-
-    def _populate_workday_holidays(self):
-        # Ethiopian Martyrs' Day.
-        self._add_holiday_feb_20(tr("የሰማዕታት ቀን"))
-
-        if self._year >= 2006:
-            # Nations, Nationalities and Peoples Day.
-            self._add_holiday_dec_9(tr("የብሔር ብሔረሰቦች ቀን"))
 
 
 class ET(Ethiopia):

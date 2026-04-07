@@ -33,27 +33,8 @@ class HongKongStockExchange(HongKong):
     supported_categories = (HALF_DAY, PUBLIC)
     weekend = {SAT, SUN}
 
-    def _add_holiday(self, name, *args):
-        if self._is_weekend(*args):
-            return None
 
-        return super()._add_holiday(name, *args)
 
-    def _populate_public_holidays(self):
-        super()._populate_optional_holidays()
-
-    def _populate_half_day_holidays(self):
-        # %s (Half-Day Trading Day).
-        half_day_label = self.tr("%s（半日交易日）")
-
-        # Chinese New Year's Eve.
-        self._add_chinese_new_years_eve(half_day_label % self.tr("農曆年初一的前一日"))
-
-        # Christmas Eve.
-        self._add_christmas_eve(half_day_label % self.tr("平安夜"))
-
-        # New Year's Eve.
-        self._add_new_years_eve(half_day_label % self.tr("新年前夕"))
 
 
 class XHKG(HongKongStockExchange):

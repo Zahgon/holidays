@@ -77,88 +77,12 @@ class SaintHelenaAscensionAndTristanDaCunha(
         kwargs.setdefault("observed_rule", SAT_SUN_TO_NEXT_MON)
         super().__init__(*args, **kwargs)
 
-    def _populate_public_holidays(self):
-        # Good Friday.
-        self._add_good_friday(tr("Good Friday"))
 
-        # Easter Monday.
-        self._add_easter_monday(tr("Easter Monday"))
 
-        if self._year <= 2022:
-            # Queen's Birthday.
-            name = tr("Queen's Birthday")
-            if self._year <= 2019:
-                self._add_holiday_3rd_mon_of_jun(name)
-            else:
-                self._add_holiday_2nd_mon_of_jun(name)
-        else:
-            # King's Birthday.
-            name = tr("King's Birthday")
-            if self._year == 2023:
-                self._add_holiday_jun_19(name)
-            else:
-                self._add_holiday_1st_fri_from_nov_11(name)
 
-        self._add_observed(
-            # Christmas Day.
-            self._add_christmas_day(tr("Christmas Day")),
-            rule=SAT_SUN_TO_NEXT_MON_TUE,
-        )
 
-        self._add_observed(
-            # Boxing Day.
-            self._add_christmas_day_two(tr("Boxing Day")),
-            rule=SAT_SUN_TO_NEXT_MON_TUE,
-        )
 
-    def _populate_subdiv_ac_public_holidays(self):
-        # Ascension Day.
-        self._add_ascension_thursday(tr("Ascension Day"))
 
-    def _populate_subdiv_hl_public_holidays(self):
-        self._add_observed(
-            # Saint Helena Day.
-            self._add_holiday_may_21(tr("Saint Helena Day")),
-            rule=SAT_TO_PREV_FRI + SUN_TO_NEXT_MON,
-        )
-
-    def _populate_subdiv_ta_public_holidays(self):
-        # Ascension Day.
-        self._add_ascension_thursday(tr("Ascension Day"))
-
-        ratting_day_dates = {
-            2015: (MAY, 16),
-            2016: (APR, 30),
-            2017: (MAY, 26),
-            2018: (JUN, 2),
-            2019: (MAY, 24),
-            2020: (APR, 25),
-            2021: (APR, 9),
-            2023: (JUN, 2),
-            2025: (MAY, 30),
-        }
-        # Ratting Day.
-        name = tr("Ratting Day")
-        if dt := ratting_day_dates.get(self._year):
-            self._add_holiday(name, dt)
-
-        # Anniversary Day.
-        self._add_holiday_aug_14(tr("Anniversary Day"))
-
-    def _populate_government_holidays(self):
-        # New Year's Day.
-        self._add_observed(self._add_new_years_day(tr("New Year's Day")))
-
-        # Whit Monday.
-        self._add_whit_monday(tr("Whit Monday"))
-
-    def _populate_subdiv_ac_government_holidays(self):
-        # August Bank Holiday.
-        self._add_holiday_last_mon_of_aug(tr("August Bank Holiday"))
-
-    def _populate_subdiv_hl_government_holidays(self):
-        # August Bank Holiday.
-        self._add_holiday_last_mon_of_aug(tr("August Bank Holiday"))
 
 
 class SH(SaintHelenaAscensionAndTristanDaCunha):

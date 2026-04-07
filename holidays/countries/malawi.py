@@ -36,28 +36,6 @@ class Malawi(ObservedHolidayBase, ChristianHolidays, InternationalHolidays):
         kwargs.setdefault("observed_rule", SAT_SUN_TO_NEXT_MON)
         super().__init__(*args, **kwargs)
 
-    def _populate_public_holidays(self):
-        self._add_observed(self._add_new_years_day("New Year's Day"))
-
-        self._add_observed(self._add_holiday_jan_15("John Chilembwe Day"))
-
-        self._add_observed(self._add_holiday_mar_3("Martyrs Day"))
-
-        self._add_good_friday("Good Friday")
-
-        self._add_easter_monday("Easter Monday")
-
-        self._add_observed(self._add_labor_day("Labour Day"))
-
-        self._add_observed(self._add_holiday_may_14("Kamuzu Day"))
-
-        self._add_observed(self._add_holiday_jul_6("Independence Day"))
-
-        self._add_observed(self._add_holiday_oct_15("Mother's Day"))
-
-        self._add_observed(self._add_christmas_day("Christmas Day"), rule=SAT_SUN_TO_NEXT_MON_TUE)
-
-        self._add_observed(self._add_christmas_day_two("Boxing Day"), rule=SAT_SUN_TO_NEXT_MON_TUE)
 
 
 class MW(Malawi):

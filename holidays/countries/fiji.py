@@ -86,61 +86,7 @@ class Fiji(
         kwargs.setdefault("observed_rule", SAT_SUN_TO_NEXT_MON)
         super().__init__(*args, **kwargs)
 
-    def _populate_public_holidays(self):
-        # New Year's Day.
-        self._add_observed(self._add_new_years_day("New Year's Day"))
 
-        # Good Friday.
-        self._add_good_friday("Good Friday")
-
-        # Easter Saturday.
-        self._add_holy_saturday("Easter Saturday")
-
-        # Easter Monday.
-        self._add_easter_monday("Easter Monday")
-
-        # National Sports Day.
-        if self._year <= 2018:
-            self._add_holiday_last_fri_of_jun("National Sports Day")
-
-        if self._year <= 2022:
-            # Constitution Day.
-            self._add_observed(self._add_holiday_sep_7("Constitution Day"))
-
-        if self._year >= 2023:
-            self._move_holiday_forced(
-                # Girmit Day.
-                self._add_holiday_may_14("Girmit Day"),
-                rule=ALL_TO_NEAREST_MON,
-            )
-
-        # Ratu Sir Lala Sukuna Day.
-        name = "Ratu Sir Lala Sukuna Day"
-        if self._year == 2023:
-            self._add_holiday_last_mon_of_may(name)
-        elif self._year >= 2024:
-            self._add_holiday_last_fri_of_may(name)
-
-        # Fiji Day.
-        self._add_holiday_oct_10("Fiji Day")
-
-        # Diwali.
-        self._add_observed(self._add_diwali_india("Diwali"))
-
-        # Christmas Day.
-        self._add_observed(self._add_christmas_day("Christmas Day"), rule=SAT_SUN_TO_NEXT_MON_TUE)
-
-        # Boxing Day.
-        self._add_observed(self._add_christmas_day_two("Boxing Day"), rule=SAT_SUN_TO_NEXT_MON_TUE)
-
-        # Prophet Mohammed's Birthday.
-        for dt in self._add_mawlid_day("Prophet Mohammed's Birthday"):
-            self._add_observed(dt)
-
-    def _populate_workday_holidays(self):
-        if self._year >= 2023:
-            # Constitution Day.
-            self._add_holiday_sep_7("Constitution Day")
 
 
 class FJ(Fiji):

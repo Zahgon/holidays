@@ -65,53 +65,7 @@ class Oman(HolidayBase, IslamicHolidays):
         )
         super().__init__(*args, **kwargs)
 
-    def _get_weekend(self, dt: date) -> set[int]:
-        # Oman switches from THU-FRI to FRI-SAT on May 1, 2013.
-        return {FRI, SAT} if dt >= date(2013, MAY, 1) else {THU, FRI}
 
-    def _populate_public_holidays(self):
-        if self._year >= 2020:
-            # Sultan's Accession Day.
-            self._add_holiday_jan_11(tr("اليوم الوطني لتولي السلطان"))
-
-        if self._year <= 2019:
-            # Renaissance Day.
-            self._add_holiday_jul_23(tr("يوم النهضة"))
-
-        if self._year >= 2020:
-            # National Day.
-            name = tr("يوم وطني")
-            if self._year <= 2024:
-                self._add_holiday_nov_18(name)
-                self._add_holiday_nov_19(name)
-            else:
-                self._add_holiday_nov_20(name)
-                self._add_holiday_nov_21(name)
-
-        # Islamic New Year.
-        self._add_islamic_new_year_day(tr("رأس السنة الهجرية"))
-
-        # Prophet's Birthday.
-        self._add_mawlid_day(tr("مولد النبي"))
-
-        # Isra' and Mi'raj.
-        self._add_isra_and_miraj_day(tr("الإسراء والمعراج"))
-
-        # Eid al-Fitr.
-        name = tr("عيد الفطر")
-        self._add_eid_al_fitr_day(name)
-        self._add_eid_al_fitr_day_two(name)
-        self._add_eid_al_fitr_day_three(name)
-        for dt in self._add_holiday_29_ramadan(name):
-            if _timedelta(dt, +1) not in self:
-                self._add_eid_al_fitr_eve(name)
-
-        # Eid al-Adha.
-        name = tr("عيد الأضحى")
-        self._add_arafah_day(name)
-        self._add_eid_al_adha_day(name)
-        self._add_eid_al_adha_day_two(name)
-        self._add_eid_al_adha_day_three(name)
 
 
 class OM(Oman):

@@ -52,65 +52,9 @@ class BonaireSintEustatiusAndSaba(
         StaticHolidays.__init__(self, cls=BonaireSintEustatiusAndSabaStaticHolidays)
         super().__init__(*args, **kwargs)
 
-    def _populate_public_holidays(self):
-        # New Year's Day.
-        self._add_new_years_day(tr("Nieuwjaarsdag"))
 
-        # Good Friday.
-        self._add_good_friday(tr("Goede Vrijdag"))
 
-        # Easter Sunday.
-        self._add_easter_sunday(tr("Eerste Paasdag"))
 
-        # Easter Monday.
-        self._add_easter_monday(tr("Tweede Paasdag"))
-
-        self._move_holiday(
-            # King's Day.
-            self._add_holiday_apr_27(tr("Koningsdag"))
-            if self._year >= 2014
-            # Queen's Day.
-            else self._add_holiday_apr_30(tr("Koninginnedag")),
-            rule=SUN_TO_PREV_SAT,
-        )
-
-        # Labor Day.
-        self._add_labor_day(tr("Dag van de Arbeid"))
-
-        # Ascension Day.
-        self._add_ascension_thursday(tr("Hemelvaartsdag"))
-
-        # Whit Sunday.
-        self._add_whit_sunday(tr("Eerste Pinksterdag"))
-
-        # Christmas Day.
-        self._add_christmas_day(tr("Eerste Kerstdag"))
-
-        # Second Day of Christmas.
-        self._add_christmas_day_two(tr("Tweede Kerstdag"))
-
-    def _populate_subdiv_bon_public_holidays(self):
-        if self._year >= 2020:
-            # Rincon Day.
-            self._add_holiday_apr_30(tr("Rincondag"))
-
-        # Bonaire Day.
-        self._add_holiday_sep_6(tr("Bonairedag"))
-
-    def _populate_subdiv_sab_public_holidays(self):
-        # Carnival Monday.
-        self._add_holiday_last_mon_of_jul(tr("Dag na de carnavalsoptocht"))
-
-        # Saba Day.
-        self._add_holiday_1st_fri_of_dec(tr("Sabadag"))
-
-    def _populate_subdiv_sta_public_holidays(self):
-        if self._year >= 2022:
-            # Emancipation Day.
-            self._add_holiday_jul_1(tr("Emancipatiedag"))
-
-        # Statia Day.
-        self._add_holiday_nov_16(tr("Statiadag"))
 
 
 class BQ(BonaireSintEustatiusAndSaba):

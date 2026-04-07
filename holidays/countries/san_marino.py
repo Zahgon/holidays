@@ -39,72 +39,7 @@ class SanMarino(HolidayBase, ChristianHolidays, InternationalHolidays):
         InternationalHolidays.__init__(self)
         super().__init__(*args, **kwargs)
 
-    def _populate_public_holidays(self) -> None:
-        # New Year's Day.
-        self._add_new_years_day(tr("Capodanno"))
 
-        # Epiphany.
-        self._add_epiphany_day(tr("Epifania"))
-
-        self._add_holiday_feb_5(
-            # Anniversary of the Liberation of the Republic and Feast of Saint Agatha.
-            tr("Anniversario della Liberazione della Repubblica e Festa di Sant'Agata")
-        )
-
-        # Anniversary of the Arengo.
-        self._add_holiday_mar_25(tr("Anniversario dell'Arengo"))
-
-        # Easter Sunday.
-        self._add_easter_sunday(tr("Pasqua"))
-
-        # Easter Monday.
-        self._add_easter_monday(tr("Lunedì dell'angelo"))
-
-        # Investiture of Captains Regent.
-        name = tr("Investitura Capitani Reggenti")
-        self._add_holiday_apr_1(name)
-        self._add_holiday_oct_1(name)
-
-        # Workers' Day.
-        self._add_labor_day(tr("Festa dei lavoratori"))
-
-        # Corpus Christi.
-        self._add_corpus_christi_day(tr("Corpus Domini"))
-
-        self._add_holiday_jul_28(
-            # Anniversary of the Fall of Fascism and Freedom Day.
-            tr("Anniversario della Caduta del Fascismo e Festa della Libertà")
-        )
-
-        # Assumption Day.
-        self._add_assumption_of_mary_day(tr("Assunzione della B.V. Maria"))
-
-        self._add_holiday_sep_3(
-            # Saint Marinus' Day, Anniversary of the Founding of the Republic.
-            tr("San Marino, Anniversario di Fondazione della Repubblica")
-        )
-
-        # All Saints' Day.
-        self._add_all_saints_day(tr("Tutti i Santi"))
-
-        # Commemoration of the Dead.
-        self._add_all_souls_day(tr("Commemorazione dei defunti"))
-
-        # Immaculate Conception.
-        self._add_immaculate_conception_day(tr("Immacolata Concezione"))
-
-        # Christmas Day.
-        self._add_christmas_day(tr("Natale"))
-
-        # Saint Stephen's Day.
-        self._add_christmas_day_two(tr("Santo Stefano"))
-
-    def _populate_bank_holidays(self):
-        # Christmas Eve.
-        self._add_christmas_eve(tr("Vigilia di Natale"))
-
-        # New Year's Eve.
-        self._add_new_years_eve(tr("Ultimo dell'anno"))
 
 
 class SM(SanMarino):

@@ -63,65 +63,6 @@ class Albania(
         kwargs.setdefault("observed_rule", SAT_SUN_TO_NEXT_WORKDAY)
         super().__init__(*args, **kwargs)
 
-    def _populate_public_holidays(self):
-        dts_observed = set()
-
-        # New Year's Day.
-        name = tr("Festat e Vitit të Ri")
-        dts_observed.add(self._add_new_years_day(name))
-        dts_observed.add(self._add_new_years_day_two(name))
-
-        if self._year >= 2004:
-            # Summer Day.
-            dts_observed.add(self._add_holiday_mar_14(tr("Dita e Verës")))
-
-        if self._year >= 1996:
-            # Nowruz Day.
-            dts_observed.add(self._add_holiday_mar_22(tr("Dita e Nevruzit")))
-
-        # Catholic Easter Sunday.
-        dts_observed.add(self._add_easter_sunday(tr("E diela e Pashkëve Katolike")))
-
-        dts_observed.add(
-            # Orthodox Easter Sunday.
-            self._add_easter_sunday(tr("E diela e Pashkëve Ortodokse"), JULIAN_CALENDAR)
-        )
-
-        # International Workers' Day.
-        dts_observed.add(self._add_labor_day(tr("Dita Ndërkombëtare e Punëtorëve")))
-
-        if 2004 <= self._year <= 2017:
-            # Mother Teresa Beatification Day.
-            dts_observed.add(self._add_holiday_oct_19(tr("Dita e Lumturimit të Shenjt Terezës")))
-        elif self._year >= 2018:
-            # Mother Teresa Canonization Day.
-            dts_observed.add(self._add_holiday_sep_5(tr("Dita e Shenjtërimit të Shenjt Terezës")))
-
-        if self._year >= 2024:
-            # Alphabet Day.
-            dts_observed.add(self._add_holiday_nov_22(tr("Dita e Alfabetit")))
-
-        # Flag and Independence Day.
-        dts_observed.add(self._add_holiday_nov_28(tr("Dita Flamurit dhe e Pavarësisë")))
-
-        # Liberation Day.
-        dts_observed.add(self._add_holiday_nov_29(tr("Dita e Çlirimit")))
-
-        if self._year >= 2009:
-            # National Youth Day.
-            dts_observed.add(self._add_holiday_dec_8(tr("Dita Kombëtare e Rinisë")))
-
-        # Christmas Day.
-        dts_observed.add(self._add_christmas_day(tr("Krishtlindjet")))
-
-        # Eid al-Fitr.
-        dts_observed.update(self._add_eid_al_fitr_day(tr("Dita e Bajramit të Madh")))
-
-        # Eid al-Adha.
-        dts_observed.update(self._add_eid_al_adha_day(tr("Dita e Kurban Bajramit")))
-
-        if self.observed:
-            self._populate_observed(dts_observed)
 
 
 class AL(Albania):

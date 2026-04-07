@@ -27,5 +27,4 @@ def is_ethiopian_leap_year(year: int) -> bool:
     Returns:
         `True` if an Ethiopian leap year starts in the given Gregorian year, `False` otherwise.
     """
-
-    return (year + 1) % 4 == 0
+    pass

@@ -63,57 +63,6 @@ class Guinea(ObservedHolidayBase, ChristianHolidays, InternationalHolidays, Isla
         kwargs.setdefault("observed_rule", SUN_TO_NEXT_MON)
         super().__init__(*args, **kwargs)
 
-    def _populate_public_holidays(self):
-        # New Year's Day.
-        dt = self._add_new_years_day(tr("Fête du Nouvel an"))
-        if self._year >= 2023:
-            self._add_observed(dt)
-
-        if 1985 <= self._year <= 2021:
-            # Second Republic Day.
-            self._add_holiday_apr_3(tr("Jour de la Deuxième République"))
-
-        # Easter Monday.
-        self._add_easter_monday(tr("Lundi de Pâques"))
-
-        # Labor Day.
-        self._add_labor_day(tr("Fête du Travail"))
-
-        # Africa Day.
-        self._add_africa_day(tr("Anniversaire de l'Union Africaine"))
-
-        # Assumption Day.
-        self._add_assumption_of_mary_day(tr("Assomption"))
-
-        # Independence Day.
-        dt = self._add_holiday_oct_2(tr("Fête anniversaire de l'indépendance de la Guinée"))
-        if self._year >= 2023:
-            self._add_observed(dt)
-
-        if self._year <= 2021:
-            # All Saints' Day.
-            self._add_all_saints_day(tr("Toussaint"))
-
-        # Christmas Day.
-        self._add_christmas_day(tr("Fête de Noël"))
-
-        # Day after Prophet's Birthday.
-        self._add_mawlid_day(tr("Lendemain de la nuit du Maoloud"))
-
-        # Day after Night of Power.
-        self._add_laylat_al_qadr_day(tr("Lendemain de la nuit Lailatoul Qadr"))
-
-        # Eid al-Fitr.
-        for dt in self._add_eid_al_fitr_day(tr("Jour de l'Aïd el-Fitr")):
-            if self._year >= 2023:
-                self._add_observed(dt)
-
-        # Eid al-Adha.
-        self._add_eid_al_adha_day(tr("Jour de la Tabaski"))
-
-        if self._year >= 2023:
-            # Day after Eid al-Adha.
-            self._add_eid_al_adha_day_two(tr("Lendemain de la Tabaski"))
 
 
 class GN(Guinea):

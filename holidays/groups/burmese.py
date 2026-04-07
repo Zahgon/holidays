@@ -26,14 +26,7 @@ class BurmeseCalendarHolidays:
         self, name: str, dt: date | None = None, days_delta: int = 0
     ) -> date | None:
         """Add Burmese calendar holiday."""
-
-        if dt is None:
-            return None
-
-        if days_delta:
-            dt = _timedelta(dt, days_delta)
-
-        return self._add_holiday(name, dt)
+        pass
 
     def _add_karen_new_year(self, name: str) -> set[date]:
         """Add Karen New Year holiday.
@@ -50,15 +43,7 @@ class BurmeseCalendarHolidays:
         Returns:
             Set of dates of added holiday, empty if there is no holiday date for the current year.
         """
-        return {
-            dt
-            for y in (self._year - 1, self._year)
-            if (
-                dt := self._add_burmese_calendar_holiday(
-                    name, self._burmese_calendar.pyatho_waxing_moon_date(y)
-                )
-            )
-        }
+        pass
 
     def _add_kason_full_moon_day(self, name: str) -> date | None:
         """Add Full Moon Day of Kason holiday.
@@ -74,9 +59,7 @@ class BurmeseCalendarHolidays:
         Returns:
             Date of added holiday, `None` if there is no holiday date for the current year.
         """
-        return self._add_burmese_calendar_holiday(
-            name, self._burmese_calendar.kason_full_moon_date(self._year)
-        )
+        pass
 
     def _add_myanmar_diwali(self, name: str) -> date | None:
         """Add Myanmar Diwali holiday.
@@ -93,9 +76,7 @@ class BurmeseCalendarHolidays:
         Returns:
             Date of added holiday, `None` if there is no holiday date for the current year.
         """
-        return self._add_burmese_calendar_holiday(
-            name, self._burmese_calendar.tazaungmon_waxing_moon_date(self._year)
-        )
+        pass
 
     def _add_myanmar_national_day(self, name: str) -> date | None:
         """Add Myanmar National Day holiday.
@@ -113,9 +94,7 @@ class BurmeseCalendarHolidays:
         Returns:
             Date of added holiday, `None` if there is no holiday date for the current year.
         """
-        return self._add_burmese_calendar_holiday(
-            name, self._burmese_calendar.tazaungmon_full_moon_date(self._year), days_delta=+10
-        )
+        pass
 
     def _add_myanmar_new_year(
         self,
@@ -145,22 +124,7 @@ class BurmeseCalendarHolidays:
         Returns:
             Set of dates of added holiday, empty if there is no holiday date for the current year.
         """
-        akya, atat = self._burmese_calendar.thingyan_dates(self._year)
-        if akya is None or atat is None:
-            return set()
-
-        # Default length is from Thingyan Akyo (akya - 1) to New Year Day (atat + 1).
-        # Optional additional days:
-        # pre-Akya days (1 day in 2007-2016, 4 days in 2022-2023),
-        # post-Atat days (3 or 4 days).
-        begin = -1 - extra_days_before
-        end = extra_days_after or (atat - akya).days + 1
-
-        return {
-            dt
-            for delta in range(begin, end)
-            if (dt := self._add_holiday(name, _timedelta(akya, delta)))
-        }
+        pass
 
     def _add_tabaung_full_moon_day(self, name: str) -> date | None:
         """Add Full Moon Day of Tabaung holiday.
@@ -176,9 +140,7 @@ class BurmeseCalendarHolidays:
         Returns:
             Date of added holiday, `None` if there is no holiday date for the current year.
         """
-        return self._add_burmese_calendar_holiday(
-            name, self._burmese_calendar.tabaung_full_moon_date(self._year - 1)
-        )
+        pass
 
     def _add_tazaungmon_full_moon_day(self, name: str) -> date | None:
         """Add Full Moon Day of Tazaungmon holiday.
@@ -194,9 +156,7 @@ class BurmeseCalendarHolidays:
         Returns:
             Date of added holiday, `None` if there is no holiday date for the current year.
         """
-        return self._add_burmese_calendar_holiday(
-            name, self._burmese_calendar.tazaungmon_full_moon_date(self._year)
-        )
+        pass
 
     def _add_thadingyut_full_moon_eve(self, name: str) -> date | None:
         """Add Pre-Full Moon Day of Thadingyut holiday.
@@ -212,9 +172,7 @@ class BurmeseCalendarHolidays:
         Returns:
             Date of added holiday, `None` if there is no holiday date for the current year.
         """
-        return self._add_burmese_calendar_holiday(
-            name, self._burmese_calendar.thadingyut_full_moon_date(self._year), days_delta=-1
-        )
+        pass
 
     def _add_thadingyut_full_moon_day(self, name: str) -> date | None:
         """Add Full Moon Day of Thadingyut holiday.
@@ -230,9 +188,7 @@ class BurmeseCalendarHolidays:
         Returns:
             Date of added holiday, `None` if there is no holiday date for the current year.
         """
-        return self._add_burmese_calendar_holiday(
-            name, self._burmese_calendar.thadingyut_full_moon_date(self._year)
-        )
+        pass
 
     def _add_thadingyut_full_moon_day_two(self, name: str) -> date | None:
         """Add Post-Full Moon Day of Thadingyut holiday.
@@ -248,9 +204,7 @@ class BurmeseCalendarHolidays:
         Returns:
             Date of added holiday, `None` if there is no holiday date for the current year.
         """
-        return self._add_burmese_calendar_holiday(
-            name, self._burmese_calendar.thadingyut_full_moon_date(self._year), days_delta=+1
-        )
+        pass
 
     def _add_waso_full_moon_day(self, name: str) -> date | None:
         """Add Full Moon Day of Waso holiday.
@@ -267,6 +221,4 @@ class BurmeseCalendarHolidays:
         Returns:
             Date of added holiday, `None` if there is no holiday date for the current year.
         """
-        return self._add_burmese_calendar_holiday(
-            name, self._burmese_calendar.waso_full_moon_date(self._year)
-        )
+        pass

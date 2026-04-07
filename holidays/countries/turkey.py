@@ -52,75 +52,7 @@ class Turkey(HolidayBase, InternationalHolidays, IslamicHolidays, StaticHolidays
         StaticHolidays.__init__(self, TurkeyStaticHolidays)
         super().__init__(*args, **kwargs)
 
-    def _populate_public_holidays(self):
-        # New Year's Day.
-        self._add_new_years_day(tr("Yılbaşı"))
 
-        self._add_holiday_apr_23(
-            # National Sovereignty and Children's Day.
-            tr("Ulusal Egemenlik ve Çocuk Bayramı")
-            if self._year >= 1981
-            # National Sovereignty Day.
-            else tr("Ulusal Egemenlik Bayramı")
-        )
-
-        if self._year <= 1980:
-            # Spring Day.
-            self._add_labor_day(tr("Bahar Bayramı"))
-        elif self._year >= 2009:
-            # Labour and Solidarity Day.
-            self._add_labor_day(tr("Emek ve Dayanışma Günü"))
-
-        self._add_holiday_may_19(
-            # Commemoration of Atatürk, Youth and Sports Day.
-            tr("Atatürk'ü Anma, Gençlik ve Spor Bayramı")
-            if self._year >= 1981
-            # Youth and Sports Day.
-            else tr("Gençlik ve Spor Bayramı")
-        )
-
-        if 1963 <= self._year <= 1980:
-            # Freedom and Constitution Day.
-            self._add_holiday_may_27(tr("Hürriyet ve Anayasa Bayramı"))
-
-        if self._year >= 2017:
-            # Democracy and National Unity Day.
-            self._add_holiday_jul_15(tr("Demokrasi ve Millî Birlik Günü"))
-
-        # Victory Day.
-        self._add_holiday_aug_30(tr("Zafer Bayramı"))
-
-        # Republic Day.
-        name = tr("Cumhuriyet Bayramı")
-        self._add_holiday_oct_29(name)
-        if self._year <= 1980:
-            self._add_holiday_oct_30(name)
-
-        # Eid al-Fitr.
-        name = tr("Ramazan Bayramı")
-        self._add_eid_al_fitr_day(name)
-        self._add_eid_al_fitr_day_two(name)
-        self._add_eid_al_fitr_day_three(name)
-
-        # Eid al-Adha.
-        name = tr("Kurban Bayramı")
-        self._add_eid_al_adha_day(name)
-        self._add_eid_al_adha_day_two(name)
-        self._add_eid_al_adha_day_three(name)
-        self._add_eid_al_adha_day_four(name)
-
-    def _populate_half_day_holidays(self):
-        # %s (from 1pm).
-        begin_time_label = self.tr("%s (saat 13.00'ten)")
-
-        # Republic Day.
-        self._add_holiday_oct_28(begin_time_label % self.tr("Cumhuriyet Bayramı"))
-
-        # Eid al-Fitr.
-        self._add_eid_al_fitr_eve(begin_time_label % self.tr("Ramazan Bayramı"))
-
-        # Eid al-Adha.
-        self._add_arafah_day(begin_time_label % self.tr("Kurban Bayramı"))
 
 
 class TR(Turkey):

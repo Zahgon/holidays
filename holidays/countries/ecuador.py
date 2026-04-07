@@ -62,51 +62,6 @@ class Ecuador(ObservedHolidayBase, ChristianHolidays, InternationalHolidays):
         kwargs.setdefault("observed_since", 2017)
         super().__init__(*args, **kwargs)
 
-    def _populate_public_holidays(self):
-        # New Year's Day.
-        name = self.tr("Año Nuevo")
-        self._add_observed(self._add_new_years_day(name), rule=SAT_TO_PREV_FRI + SUN_TO_NEXT_MON)
-        self._add_observed(self._next_year_new_years_day, name=name, rule=SAT_TO_PREV_FRI)
-
-        # Carnival.
-        name = tr("Carnaval")
-        self._add_carnival_monday(name)
-        self._add_carnival_tuesday(name)
-
-        # Good Friday.
-        self._add_good_friday(tr("Viernes Santo"))
-
-        # Labor Day.
-        self._add_observed(self._add_labor_day(tr("Día del Trabajo")))
-
-        # The Battle of Pichincha.
-        self._add_observed(self._add_holiday_may_24(tr("Batalla de Pichincha")))
-
-        # Declaration of Independence of Quito.
-        self._add_observed(self._add_holiday_aug_10(tr("Primer Grito de Independencia")))
-
-        # Independence of Guayaquil.
-        self._add_observed(self._add_holiday_oct_9(tr("Independencia de Guayaquil")))
-
-        self._add_observed(
-            # All Souls' Day.
-            self._add_all_souls_day(tr("Día de Difuntos")),
-            # Not observed the next day.
-            rule=TUE_TO_PREV_MON + WED_TO_NEXT_FRI + SAT_TO_PREV_FRI + SUN_TO_NEXT_TUE,
-        )
-
-        self._add_observed(
-            # Independence of Cuenca.
-            self._add_holiday_nov_3(tr("Independencia de Cuenca")),
-            # Not observed the previous day.
-            rule=SUN_TO_NEXT_MON,
-        )
-
-        self._add_observed(
-            # Christmas Day.
-            self._add_christmas_day(tr("Navidad")),
-            rule=SAT_TO_PREV_FRI + SUN_TO_NEXT_MON,
-        )
 
 
 class EC(Ecuador):

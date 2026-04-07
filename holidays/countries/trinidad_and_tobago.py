@@ -87,73 +87,8 @@ class TrinidadAndTobago(
         )
         super().__init__(*args, **kwargs)
 
-    def _populate_observed(self, dts: set[date], *, multiple: bool = False) -> None:
-        for dt in sorted(dts):
-            self._add_observed(
-                dt,
-                rule=WORKDAY_TO_NEXT_WORKDAY + SAT_SUN_TO_NEXT_WORKDAY
-                if len(self.get_list(dt)) > 1
-                else SUN_TO_NEXT_WORKDAY,
-            )
 
-    def _populate_public_holidays(self):
-        dts_observed = set()
 
-        # New Year's Day.
-        dts_observed.add(self._add_new_years_day(tr("New Year's Day")))
-
-        # Good Friday.
-        self._add_good_friday(tr("Good Friday"))
-
-        # Easter Monday.
-        self._add_easter_monday(tr("Easter Monday"))
-
-        if self._year >= 1996:
-            # Spiritual Baptist Liberation Day.
-            dts_observed.add(self._add_holiday_mar_30(tr("Spiritual Baptist Liberation Day")))
-
-            # Indian Arrival Day.
-            dts_observed.add(self._add_holiday_may_30(tr("Indian Arrival Day")))
-
-        # Corpus Christi.
-        dts_observed.add(self._add_corpus_christi_day(tr("Corpus Christi")))
-
-        if self._year >= 1973:
-            # Labor Day.
-            dts_observed.add(self._add_holiday_jun_19(tr("Labour Day")))
-
-        if self._year >= 1985:
-            # African Emancipation Day.
-            dts_observed.add(self._add_holiday_aug_1(tr("African Emancipation Day")))
-
-        # Independence Day.
-        dts_observed.add(self._add_holiday_aug_31(tr("Independence Day")))
-
-        if self._year >= 1976:
-            # Republic Day.
-            dts_observed.add(self._add_holiday_sep_24(tr("Republic Day")))
-
-        # Diwali.
-        dts_observed.add(self._add_diwali(tr("Divali")))
-
-        # Christmas Day.
-        dts_observed.add(self._add_christmas_day(tr("Christmas Day")))
-
-        # Boxing Day.
-        dts_observed.add(self._add_christmas_day_two(tr("Boxing Day")))
-
-        # Eid al-Fitr.
-        dts_observed.update(self._add_eid_al_fitr_day(tr("Eid-Ul-Fitr")))
-
-        if self.observed:
-            self._populate_observed(dts_observed)
-
-    def _populate_optional_holidays(self):
-        # Carnival Monday.
-        self._add_carnival_monday(tr("Carnival Monday"))
-
-        # Carnival Tuesday.
-        self._add_carnival_tuesday(tr("Carnival Tuesday"))
 
 
 class TT(TrinidadAndTobago):

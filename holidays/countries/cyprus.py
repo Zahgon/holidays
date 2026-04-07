@@ -37,63 +37,8 @@ class Cyprus(HolidayBase, ChristianHolidays, InternationalHolidays):
         InternationalHolidays.__init__(self)
         super().__init__(*args, **kwargs)
 
-    def _populate_public_holidays(self):
-        # New Year's Day.
-        self._add_new_years_day(tr("Πρωτοχρονιά"))
 
-        # Epiphany.
-        self._add_epiphany_day(tr("Ημέρα των Θεοφανίων"))
 
-        # Green Monday.
-        self._add_ash_monday(tr("Καθαρά Δευτέρα"))
-
-        # Greek Independence Day.
-        self._add_holiday_mar_25(tr("Ημέρα της Ελληνικής Ανεξαρτησίας"))
-
-        # Cyprus National Day.
-        self._add_holiday_apr_1(tr("Εθνική Ημέρα Κύπρου"))
-
-        # Good Friday.
-        self._add_good_friday(tr("Μεγάλη Παρασκευή"))
-
-        # Easter Sunday.
-        self._add_easter_sunday(tr("Κυριακή του Πάσχα"))
-
-        # Easter Monday.
-        self._add_easter_monday(tr("Δευτέρα της Διακαινησίμου"))
-
-        # Labor Day.
-        self._add_labor_day(tr("Πρωτομαγιά"))
-
-        # Whit Monday.
-        self._add_whit_monday(tr("Δευτέρα του Αγίου Πνεύματος"))
-
-        # Assumption Day.
-        self._add_assumption_of_mary_day(tr("Κοίμηση της Θεοτόκου"))
-
-        if self._year >= 1979:
-            # Cyprus Independence Day.
-            self._add_holiday_oct_1(tr("Ημέρα της Κυπριακής Ανεξαρτησίας"))
-
-        # Ochi Day.
-        self._add_holiday_oct_28(tr("Ημέρα του Όχι"))
-
-        # Christmas Day.
-        self._add_christmas_day(tr("Χριστούγεννα"))
-
-        # Day After Christmas.
-        self._add_christmas_day_two(tr("Επομένη Χριστουγέννων"))
-
-    def _populate_bank_holidays(self):
-        # Easter Tuesday.
-        self._add_easter_tuesday(tr("Τρίτη της Διακαινησίμου"))
-
-    def _populate_optional_holidays(self):
-        # Holy Saturday.
-        self._add_holy_saturday(tr("Μεγάλο Σάββατο"))
-
-        # Christmas Eve.
-        self._add_christmas_eve(tr("Παραμονή Χριστουγέννων"))
 
 
 class CY(Cyprus):

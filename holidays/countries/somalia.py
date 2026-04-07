@@ -39,36 +39,6 @@ class Somalia(HolidayBase, InternationalHolidays, IslamicHolidays):
         IslamicHolidays.__init__(self, show_estimated=islamic_show_estimated)
         super().__init__(*args, **kwargs)
 
-    def _populate_public_holidays(self):
-        # New Year's Day.
-        self._add_new_years_day("New Year's Day")
-
-        # Labor Day.
-        self._add_labor_day("Labour Day")
-
-        # Independence Day.
-        self._add_holiday_jun_26("Independence Day")
-
-        # Republic Day.
-        self._add_holiday_jul_1("Republic Day")
-
-        # Islamic New Year.
-        self._add_islamic_new_year_day("Islamic New Year")
-
-        # Ashura.
-        self._add_ashura_day("Ashura")
-
-        # Prophet's Birthday.
-        self._add_mawlid_day("Prophet's Birthday")
-
-        # Isra' and Mi'raj.
-        self._add_isra_and_miraj_day("Isra' and Mi'raj")
-
-        # Eid al-Fitr.
-        self._add_eid_al_fitr_day("Eid al-Fitr")
-
-        # Eid al-Adha.
-        self._add_eid_al_adha_day("Eid al-Adha")
 
 
 class SO(Somalia):

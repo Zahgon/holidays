@@ -32,51 +32,6 @@ class Zimbabwe(ObservedHolidayBase, ChristianHolidays, InternationalHolidays):
         kwargs.setdefault("observed_rule", SUN_TO_NEXT_MON)
         super().__init__(*args, **kwargs)
 
-    def _populate_public_holidays(self):
-        # New Year's Day.
-        self._add_observed(self._add_new_years_day("New Year's Day"))
-
-        if self._year >= 2018:
-            self._add_observed(
-                # Robert Gabriel Mugabe National Youth Day.
-                self._add_holiday_feb_21("Robert Gabriel Mugabe National Youth Day")
-            )
-
-        # Good Friday.
-        self._add_good_friday("Good Friday")
-
-        # Easter Saturday.
-        self._add_holy_saturday("Easter Saturday")
-
-        # Easter Monday.
-        self._add_easter_monday("Easter Monday")
-
-        self._add_observed(
-            # Independence Day.
-            apr_18 := self._add_holiday_apr_18("Independence Day"),
-            rule=SUN_TO_NEXT_TUE if apr_18 == self._easter_sunday else SUN_TO_NEXT_MON,
-        )
-
-        # Workers' Day.
-        self._add_observed(self._add_labor_day("Workers' Day"))
-
-        # Africa Day.
-        self._add_observed(self._add_africa_day("Africa Day"))
-
-        # Zimbabwe Heroes' Day.
-        self._add_holiday_2nd_mon_of_aug("Zimbabwe Heroes' Day")
-
-        # Defense Forces Day.
-        self._add_holiday_1_day_past_2nd_mon_of_aug("Defense Forces Day")
-
-        # Unity Day.
-        self._add_observed(self._add_holiday_dec_22("Unity Day"))
-
-        # Christmas Day.
-        self._add_observed(self._add_christmas_day("Christmas Day"), rule=SUN_TO_NEXT_TUE)
-
-        # Boxing Day.
-        self._add_observed(self._add_christmas_day_two("Boxing Day"))
 
 
 class ZW(Zimbabwe):

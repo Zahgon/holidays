@@ -55,49 +55,6 @@ class SierraLeone(ObservedHolidayBase, ChristianHolidays, InternationalHolidays,
         kwargs.setdefault("observed_rule", SAT_SUN_TO_NEXT_WORKDAY)
         super().__init__(*args, **kwargs)
 
-    def _populate_public_holidays(self):
-        dts_observed = set()
-
-        # New Year's Day.
-        dts_observed.add(self._add_new_years_day(tr("New Year's Day")))
-
-        if self._year >= 2002:
-            # Armed Forces Day.
-            dts_observed.add(self._add_holiday_feb_18(tr("Armed Forces Day")))
-
-        if self._year >= 2018:
-            # International Women's Day.
-            dts_observed.add(self._add_womens_day(tr("International Women's Day")))
-
-        # Good Friday.
-        self._add_good_friday(tr("Good Friday"))
-
-        # Easter Monday.
-        self._add_easter_monday(tr("Easter Monday"))
-
-        # Independence Day.
-        dts_observed.add(self._add_holiday_apr_27(tr("Independence Day")))
-
-        # International Worker's Day.
-        dts_observed.add(self._add_labor_day(tr("International Worker's Day")))
-
-        # Christmas Day.
-        dts_observed.add(self._add_christmas_day(tr("Christmas Day")))
-
-        # Boxing Day.
-        dts_observed.add(self._add_christmas_day_two(tr("Boxing Day")))
-
-        # Prophet's Birthday.
-        dts_observed.update(self._add_mawlid_day(tr("Prophet's Birthday")))
-
-        # Eid al-Fitr.
-        dts_observed.update(self._add_eid_al_fitr_day(tr("Eid al-Fitr")))
-
-        # Eid al-Adha.
-        dts_observed.update(self._add_eid_al_adha_day(tr("Eid al-Adha")))
-
-        if self.observed:
-            self._populate_observed(dts_observed)
 
 
 class SL(SierraLeone):

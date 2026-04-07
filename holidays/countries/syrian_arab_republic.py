@@ -52,63 +52,6 @@ class SyrianArabRepublic(HolidayBase, ChristianHolidays, InternationalHolidays, 
         )
         super().__init__(*args, **kwargs)
 
-    def _populate_public_holidays(self):
-        # New Year's Day.
-        self._add_new_years_day(tr("عيد رأس السنة الميلادية"))
-
-        # Revolution Day.
-        self._add_holiday_mar_8(tr("الثورة السورية"))
-
-        # Mother's Day.
-        self._add_holiday_mar_21(tr("عيد الأم"))
-
-        # Gregorian Easter Sunday.
-        self._add_easter_sunday(tr("عيد الفصح حسب التقويم الغربي"), calendar=GREGORIAN_CALENDAR)
-
-        # Julian Easter Sunday.
-        self._add_easter_sunday(tr("عيد الفصح حسب التقويم الشرقي"))
-
-        # Independence Day.
-        self._add_holiday_apr_17(tr("عيد الاستقلال"))
-
-        # Labor Day.
-        self._add_labor_day(tr("عيد العمال"))
-
-        # Martyrs' Day.
-        self._add_holiday_may_6(tr("عيد الشهداء"))
-
-        # Tishreen Liberation War Day.
-        self._add_holiday_oct_6(tr("ذكرى حرب تشرين التحريرية"))
-
-        if self._year >= 2025:
-            # Liberation Day.
-            self._add_holiday_dec_8(tr("عيد التحرير"))
-
-        if self._year >= 2024:
-            # Christmas Day.
-            self._add_christmas_day(tr("عيد الميلاد"), calendar=GREGORIAN_CALENDAR)
-
-            # Boxing Day.
-            self._add_christmas_day_two(tr("يوم الصناديق"), calendar=GREGORIAN_CALENDAR)
-
-        # Islamic New Year.
-        self._add_islamic_new_year_day(tr("رأس السنة الهجرية"))
-
-        # Prophet's Birthday.
-        self._add_mawlid_day(tr("عيد المولد النبوي الشريف"))
-
-        # Eid al-Fitr.
-        name = tr("عيد الفطر")
-        self._add_eid_al_fitr_day(name)
-        self._add_eid_al_fitr_day_two(name)
-        self._add_eid_al_fitr_day_three(name)
-
-        # Eid al-Adha.
-        name = tr("عيد الأضحى")
-        self._add_arafah_day(name)
-        self._add_eid_al_adha_day(name)
-        self._add_eid_al_adha_day_two(name)
-        self._add_eid_al_adha_day_three(name)
 
 
 class SY(SyrianArabRepublic):

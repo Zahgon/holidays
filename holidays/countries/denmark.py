@@ -43,58 +43,7 @@ class Denmark(HolidayBase, ChristianHolidays, InternationalHolidays):
         InternationalHolidays.__init__(self)
         super().__init__(*args, **kwargs)
 
-    def _populate_public_holidays(self):
-        # New Year's Day.
-        self._add_new_years_day(tr("Nytårsdag"))
 
-        # Maundy Thursday.
-        self._add_holy_thursday(tr("Skærtorsdag"))
-
-        # Good Friday.
-        self._add_good_friday(tr("Langfredag"))
-
-        # Easter Sunday.
-        self._add_easter_sunday(tr("Påskedag"))
-
-        # Easter Monday.
-        self._add_easter_monday(tr("Anden påskedag"))
-
-        # Removed via Act no. 214 of 06/03/2023, in effect January 1st, 2024.
-        if self._year <= 2023:
-            # Great Day of Prayers.
-            self._add_holiday_26_days_past_easter(tr("Store bededag"))
-
-        # Ascension Day.
-        self._add_ascension_thursday(tr("Kristi himmelfartsdag"))
-
-        # Whit Sunday.
-        self._add_whit_sunday(tr("Pinsedag"))
-
-        # Whit Monday.
-        self._add_whit_monday(tr("Anden pinsedag"))
-
-        # Christmas Day.
-        self._add_christmas_day(tr("Juledag"))
-
-        # Second Day of Christmas.
-        self._add_christmas_day_two(tr("Anden juledag"))
-
-    def _populate_optional_holidays(self):
-        # First observance in 1890.
-        if self._year >= 1890:
-            # Workers' Day.
-            self._add_labor_day(tr("Arbejdernes kampdag"))
-
-        # Gained its statutory day-off status in 1891.
-        if self._year >= 1891:
-            # Constitution Day.
-            self._add_holiday_jun_5(tr("Grundlovsdag"))
-
-        # Christmas Eve.
-        self._add_christmas_eve(tr("Juleaftensdag"))
-
-        # New Year's Eve.
-        self._add_new_years_eve(tr("Nytårsaften"))
 
 
 class DK(Denmark):

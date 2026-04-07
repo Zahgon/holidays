@@ -52,12 +52,6 @@ class ShanghaiStockExchange(China, ChinaStaticHolidays):
         kwargs.setdefault("observed_since", 2000)
         ObservedHolidayBase.__init__(self, *args, **kwargs)
 
-    def _populate_common_holidays(self):
-        super()._populate_common_holidays()
-
-        # SSE keeps national makeup work weekends closed and publishes its own
-        # holiday calendar instead of inheriting China weekend workdays.
-        self.weekend_workdays.clear()
 
 
 class XSHG(ShanghaiStockExchange):

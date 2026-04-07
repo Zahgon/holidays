@@ -31,11 +31,7 @@ class HebrewCalendarHolidays:
         """
         Add Hebrew calendar holiday.
         """
-        return {
-            dt
-            for delta in ((days_delta,) if isinstance(days_delta, int) else days_delta)
-            if (dt := self._add_holiday(name, _timedelta(holiday_date, delta)))
-        }
+        pass
 
     def _add_hanukkah(self, name: str, days_delta: int | Iterable[int] = 0) -> set[date]:
         """
@@ -46,11 +42,7 @@ class HebrewCalendarHolidays:
         and subsequent rededication of the Second Temple.
         https://en.wikipedia.org/wiki/Hanukkah
         """
-        return {
-            dt
-            for hanukkah_dt in self._hebrew_calendar.hanukkah_date(self._year)
-            for dt in self._add_hebrew_calendar_holiday(name, hanukkah_dt, days_delta)
-        }
+        pass
 
     def _add_lag_baomer(self, name: str, days_delta: int | Iterable[int] = 0) -> set[date]:
         """
@@ -61,11 +53,7 @@ class HebrewCalendarHolidays:
         the Hebrew month of Iyar.
         https://en.wikipedia.org/wiki/Lag_BaOmer
         """
-        return self._add_hebrew_calendar_holiday(
-            name,
-            self._hebrew_calendar.lag_baomer_date(self._year),  # type: ignore[arg-type]
-            days_delta,
-        )
+        pass
 
     def _add_passover(self, name: str, days_delta: int | Iterable[int] = 0) -> set[date]:
         """
@@ -75,11 +63,7 @@ class HebrewCalendarHolidays:
         Festivals. It celebrates the Exodus of the Israelites from slavery in Egypt.
         https://en.wikipedia.org/wiki/Passover
         """
-        return self._add_hebrew_calendar_holiday(
-            name,
-            self._hebrew_calendar.passover_date(self._year),  # type: ignore[arg-type]
-            days_delta,
-        )
+        pass
 
     def _add_purim(self, name: str) -> set[date]:
         """
@@ -90,10 +74,7 @@ class HebrewCalendarHolidays:
         as it is recounted in the Book of Esther.
         https://en.wikipedia.org/wiki/Purim
         """
-        return self._add_hebrew_calendar_holiday(
-            name,
-            self._hebrew_calendar.purim_date(self._year),  # type: ignore[arg-type]
-        )
+        pass
 
     def _add_rosh_hashanah(self, name: str, days_delta: int | Iterable[int] = 0) -> set[date]:
         """
@@ -102,11 +83,7 @@ class HebrewCalendarHolidays:
         Rosh Hashanah is the New Year in Judaism.
         https://en.wikipedia.org/wiki/Rosh_Hashanah
         """
-        return self._add_hebrew_calendar_holiday(
-            name,
-            self._hebrew_calendar.rosh_hashanah_date(self._year),  # type: ignore[arg-type]
-            days_delta,
-        )
+        pass
 
     def _add_shavuot(self, name: str) -> set[date]:
         """
@@ -116,10 +93,7 @@ class HebrewCalendarHolidays:
         Three Pilgrimage Festivals. It occurs on the sixth day of the Hebrew month of Sivan.
         https://en.wikipedia.org/wiki/Shavuot
         """
-        return self._add_hebrew_calendar_holiday(
-            name,
-            self._hebrew_calendar.shavuot_date(self._year),  # type: ignore[arg-type]
-        )
+        pass
 
     def _add_sukkot(self, name: str, days_delta: int | Iterable[int] = 0) -> set[date]:
         """
@@ -129,11 +103,7 @@ class HebrewCalendarHolidays:
         holiday celebrated for seven days, beginning on the 15th day of the month of Tishrei.
         https://en.wikipedia.org/wiki/Sukkot
         """
-        return self._add_hebrew_calendar_holiday(
-            name,
-            self._hebrew_calendar.sukkot_date(self._year),  # type: ignore[arg-type]
-            days_delta,
-        )
+        pass
 
     def _add_yom_kippur(self, name: str, days_delta: int | Iterable[int] = 0) -> set[date]:
         """
@@ -143,8 +113,4 @@ class HebrewCalendarHolidays:
         It occurs annually on the 10th of Tishrei.
         https://en.wikipedia.org/wiki/Yom_Kippur
         """
-        return self._add_hebrew_calendar_holiday(
-            name,
-            self._hebrew_calendar.yom_kippur_date(self._year),  # type: ignore[arg-type]
-            days_delta,
-        )
+        pass

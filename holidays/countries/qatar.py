@@ -53,38 +53,8 @@ class Qatar(HolidayBase, InternationalHolidays, IslamicHolidays, StaticHolidays)
         StaticHolidays.__init__(self, QatarStaticHolidays)
         super().__init__(*args, **kwargs)
 
-    def _get_weekend(self, dt: date) -> set[int]:
-        # Qatar switches from THU-FRI to FRI-SAT on Aug 1, 2003.
-        return {FRI, SAT} if dt >= date(2003, AUG, 1) else {THU, FRI}
 
-    def _populate_public_holidays(self):
-        if self._year >= 2012:
-            # National Sports Day.
-            self._add_holiday_2nd_tue_of_feb(tr("اليوم الوطني للرياضة"))
 
-        if self._year >= 2007:
-            # Qatar National Day.
-            self._add_holiday_dec_18(tr("اليوم الوطني لقطر"))
-
-        # Eid al-Fitr.
-        name = tr("عيد الفطر")
-        self._add_eid_al_fitr_day(name)
-        self._add_eid_al_fitr_day_two(name)
-        self._add_eid_al_fitr_day_three(name)
-
-        # Eid al-Adha.
-        name = tr("عيد الأضحى")
-        self._add_eid_al_adha_day(name)
-        self._add_eid_al_adha_day_two(name)
-        self._add_eid_al_adha_day_three(name)
-
-    def _populate_bank_holidays(self):
-        # New Year's Day.
-        self._add_new_years_day(tr("رأس السنة الميلادية"))
-
-        if self._year >= 2010:
-            # March Bank Holiday.
-            self._add_holiday_1st_sun_of_mar(tr("عطلة البنك"))
 
 
 class QA(Qatar):

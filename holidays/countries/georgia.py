@@ -38,61 +38,6 @@ class Georgia(HolidayBase, ChristianHolidays, InternationalHolidays, StaticHolid
         StaticHolidays.__init__(self, GeorgiaStaticHolidays)
         super().__init__(*args, **kwargs)
 
-    def _populate_public_holidays(self):
-        # New Year's Day.
-        name = tr("ახალი წელი")
-        self._add_new_years_day(name)
-        self._add_new_years_day_two(name)
-
-        # Christmas Day.
-        self._add_christmas_day(tr("ქრისტეშობა"))
-
-        # Epiphany.
-        self._add_epiphany_day(tr("ნათლისღება"))
-
-        # Mother's Day.
-        self._add_holiday_mar_3(tr("დედის დღე"))
-
-        # International Women's Day.
-        self._add_womens_day(tr("ქალთა საერთაშორისო დღე"))
-
-        # National Unity Day.
-        self._add_holiday_apr_9(tr("ეროვნული ერთიანობის დღე"))
-
-        # Good Friday.
-        self._add_good_friday(tr("წითელი პარასკევი"))
-
-        # Holy Saturday.
-        self._add_holy_saturday(tr("დიდი შაბათი"))
-
-        # Easter Sunday.
-        self._add_easter_sunday(tr("აღდგომა"))
-
-        # Easter Monday.
-        self._add_easter_monday(tr("შავი ორშაბათი"))
-
-        # Day of Victory over Fascism.
-        self._add_world_war_two_victory_day(tr("ფაშიზმზე გამარჯვების დღე"), is_western=False)
-
-        # Saint Andrew's Day.
-        self._add_holiday_may_12(tr("წმინდა ანდრია პირველწოდებულის დღე"))
-
-        # Established by Organic Law 4455-XVIმს-Xმპ.
-        if self._year >= 2025:
-            # Day of Family Sanctity and Respect for Parents.
-            self._add_holiday_may_17(tr("ოჯახის სიწმინდისა და მშობლების პატივისცემის დღე"))
-
-        # Independence Day.
-        self._add_holiday_may_26(tr("დამოუკიდებლობის დღე"))
-
-        # Dormition of the Mother of God.
-        self._add_assumption_of_mary_day(tr("მარიამობა"))
-
-        # Holiday of Svetitskhovloba, Robe of Jesus.
-        self._add_holiday_oct_14(tr("მცხეთობის"))
-
-        # Saint George's Day.
-        self._add_holiday_nov_23(tr("გიორგობა"))
 
 
 class GE(Georgia):

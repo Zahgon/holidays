@@ -72,81 +72,14 @@ class Kenya(
         kwargs.setdefault("observed_since", 1985)
         super().__init__(*args, **kwargs)
 
-    def _populate_public_holidays(self):
-        dts_observed = set()
-
-        # New Year's Day.
-        dts_observed.add(self._add_new_years_day(tr("New Year's Day")))
-
-        # Good Friday.
-        self._add_good_friday(tr("Good Friday"))
-
-        # Easter Monday.
-        self._add_easter_monday(tr("Easter Monday"))
-
-        # Labor Day.
-        dts_observed.add(self._add_labor_day(tr("Labour Day")))
-
-        if self._year >= 2011:
-            # Madaraka Day.
-            dts_observed.add(self._add_holiday_jun_1(tr("Madaraka Day")))
-
-        if 1990 <= self._year <= 2009 or self._year >= 2018:
-            if self._year >= 2025:
-                # Mazingira Day.
-                name = tr("Mazingira Day")
-            elif self._year >= 2021:
-                # Utamaduni Day.
-                name = tr("Utamaduni Day")
-            else:
-                # Moi Day.
-                name = tr("Moi Day")
-            dts_observed.add(self._add_holiday_oct_10(name))
-
-        dts_observed.add(
-            self._add_holiday_oct_20(
-                # Mashujaa Day.
-                tr("Mashujaa Day")
-                if self._year >= 2011
-                # Kenyatta Day.
-                else tr("Kenyatta Day")
-            )
-        )
-
-        dts_observed.add(
-            self._add_holiday_dec_12(
-                # Jamhuri Day.
-                tr("Jamhuri Day")
-                if self._year >= 2011
-                # Independence Day.
-                else tr("Independence Day")
-            )
-        )
-
-        # Christmas Day.
-        dts_observed.add(self._add_christmas_day(tr("Christmas Day")))
-
-        # Boxing Day.
-        dts_observed.add(self._add_christmas_day_two(tr("Boxing Day")))
-
-        # Eid-al-Fitr.
-        dts_observed.update(self._add_eid_al_fitr_day(tr("Idd-ul-Fitr")))
-
-        if self.observed:
-            self._populate_observed(dts_observed)
 
     def _populate_hindu_holidays(self):
         """Additional Hindu public holidays."""
-
-        if self._year >= 1984:
-            # Diwali.
-            self._add_diwali(tr("Diwali"))
+        pass
 
     def _populate_islamic_holidays(self):
         """Additional Islamic public holidays."""
-
-        # Eid-al-Adha.
-        self._add_eid_al_adha_day(tr("Idd-ul-Azha"))
+        pass
 
 
 class KE(Kenya):

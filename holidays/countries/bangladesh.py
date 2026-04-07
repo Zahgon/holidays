@@ -34,27 +34,6 @@ class Bangladesh(HolidayBase, InternationalHolidays):
         InternationalHolidays.__init__(self)
         super().__init__(*args, **kwargs)
 
-    def _populate_public_holidays(self):
-        # Martyrs' Day and International Mother Language Day.
-        self._add_holiday_feb_21(tr("শহীদ দিবস ও আন্তর্জাতিক মাতৃভাষা দিবস"))
-
-        # Sheikh Mujibur Rahman's Birthday.
-        self._add_holiday_mar_17(tr("জাতির পিতা বঙ্গবন্ধু শেখ মুজিবুর রহমান এর জন্মদিবস"))
-
-        # Independence Day.
-        self._add_holiday_mar_26(tr("স্বাধীনতা দিবস"))
-
-        # Bengali New Year's Day.
-        self._add_holiday_apr_14(tr("পহেলা বৈশাখ"))
-
-        # May Day.
-        self._add_labor_day(tr("মে দিবস"))
-
-        # National Mourning Day.
-        self._add_holiday_aug_15(tr("জাতীয় শোক দিবস"))
-
-        # Victory Day.
-        self._add_holiday_dec_16(tr("বিজয় দিবস"))
 
 
 class BD(Bangladesh):

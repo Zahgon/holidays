@@ -50,51 +50,6 @@ class Dominica(ObservedHolidayBase, ChristianHolidays, InternationalHolidays, St
         kwargs.setdefault("observed_rule", SUN_TO_NEXT_MON)
         super().__init__(*args, **kwargs)
 
-    def _populate_public_holidays(self):
-        # New Year's Day.
-        self._add_observed(self._add_new_years_day("New Year's Day"))
-
-        # Carnival Monday.
-        self._add_carnival_monday("Carnival Monday")
-
-        # Carnival Tuesday.
-        self._add_carnival_tuesday("Carnival Tuesday")
-
-        # Good Friday.
-        self._add_good_friday("Good Friday")
-
-        # Easter Monday.
-        self._add_easter_monday("Easter Monday")
-
-        # Labour Day.
-        labour_day_name = "Labour Day"
-        if self._year >= 2010:
-            self._add_holiday_1st_mon_of_may(labour_day_name)
-        else:
-            self._add_observed(self._add_labor_day(labour_day_name))
-
-        # Whit Monday.
-        self._add_whit_monday("Whit Monday")
-
-        self._add_holiday_1st_mon_of_aug(
-            # Emancipation Day.
-            "Emancipation Day"
-            if self._year >= 1998
-            # First Monday of August.
-            else "First Monday of August"
-        )
-
-        # Independence Day.
-        self._add_observed(self._add_holiday_nov_3("Independence Day"), rule=SUN_TO_NEXT_TUE)
-
-        # National Day of Community Service	.
-        self._add_observed(self._add_holiday_nov_4("National Day of Community Service"))
-
-        # Christmas Day.
-        self._add_observed(self._add_christmas_day("Christmas Day"), rule=SUN_TO_NEXT_TUE)
-
-        # Boxing Day.
-        self._add_observed(self._add_christmas_day_two("Boxing Day"))
 
 
 class DM(Dominica):
